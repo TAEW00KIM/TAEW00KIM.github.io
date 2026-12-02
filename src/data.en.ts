@@ -35,7 +35,7 @@ export const experience: { tabs: ExpTab[] } = {
           period: "2026.07 ~ 2026.12",
           bullets: [
             "I work on the frontend of Vling, a SaaS for YouTube channel and video data, and shipped the video search and channel search redesigns with teammates.",
-            ["I handled the list query split, the channel cards, and URL search; teammates built the curation sections and the favorites folder feature."],
+            ["I handled the list query split, the channel cards, and URL search error messages and loading; teammates built the curation sections and the favorites folder feature."],
             "In the design system, I consolidated the filter popover and modal components.",
           ],
           tags: ["TypeScript", "React", "Next.js", "GraphQL (Apollo Client)"],
@@ -113,7 +113,7 @@ export const experience: { tabs: ExpTab[] } = {
       label: "Awards",
       items: [
         {
-          title: "H-UP First Place (최우수상)",
+          title: "H-UP Excellence Award (최우수상)",
           org: "HUFS career exploration credit program",
           period: "2022",
           bullets: ["I received the award for an educational iOS app that uses games to teach basic operations to people who struggle with smartphones."],
@@ -263,7 +263,7 @@ export const projects: Project[] = [
         paras: [
           "CI times varied because TRUNCATE ran for every test and because of the runner disk. The deploy job had been running the full test suite a second time, so I kept only the documentation tests there.",
           "Before a day when 2 tournaments overlapped, I considered whether to run a load test. Looking at 14 days of Prometheus data, **CPU peaked at 32% and heap at 44%**.",
-          "Even on May 6, when abnormal requests flooded in, CPU stayed in **single digits (3.4 to 7.6%)**. I decided not to do a load test, which I estimated would take 5 to 10 days.",
+          "Even on May 6, when abnormal requests flooded in, CPU stayed in **single digits** (3.4% and 7.6% in two records). I decided not to do a load test, which I estimated would take 5 to 10 days.",
         ],
       },
       {
@@ -447,7 +447,7 @@ export const projects: Project[] = [
     key: "2 search screens shipped",
     problem: "During the channel search redesign, I found that a field used only after unlocking was in the list query, so depending on the plan, searches returned nothing or deducted views incorrectly.",
     solution: "The value is not displayed while locked, so I removed it from the list query and now fetch it one channel at a time when the lock is lifted.",
-    result: "Shipped the video search (**Sep 8**) and channel search (**Sep 9**) redesigns to production. I did the list query split, channel cards, URL search, and moving favorites between folders; teammates did the curation sections and the folder feature; we built the video results grid and the channel attribute filters together.",
+    result: "Shipped the video search (**Sep 8**) and channel search (**Sep 9**) redesigns to production. I did the list query split, channel cards, URL search error messages and loading, and moving favorites between folders; teammates did the curation sections and the folder feature; we built the video results grid and the channel attribute filters together.",
     bullets: [
       "Fixed autocomplete Enter running a channel jump and a search together",
       "Restored search usage tracking that a refactor broke during the redesign",
@@ -470,7 +470,7 @@ export const projects: Project[] = [
       {
         heading: "Role",
         paras: [
-          "As a frontend intern, I split the channel search (started July 20) and video search (started August 5) redesigns with teammates.",
+          "As a frontend intern, I split the channel search (started July 20) and video search (started August 20) redesigns with teammates.",
         ],
       },
     ],
@@ -598,16 +598,16 @@ export const projects: Project[] = [
     title: "Hanpan: Game Alert iOS App",
     org: "Personal, server and iOS app", period: "2026.11 ~ present",
     summary:
-      "An app that tells someone close to you when your League of Legends game starts and ends. Before 1.0, a separate security review found a way to hijack another person's account verification; I closed it and submitted 1.0 to App Store review on November 23.",
+      "An app that tells someone close to you when your League of Legends game starts and ends. Before 1.0, a separate security review found a way to hijack another person's account verification; I closed it, and 1.0 passed App Store review on November 25.",
     stat: { value: "13 → 0", label: "successful hijacks in 20 runs of the reproduced attack (before the fix → after)" },
-    key: "1.0 submitted to App Store review",
+    key: "1.0 passed App Store review",
     problem: "An app that announces game starts becomes a stalking tool if you can register someone else's account. So alerts go only to accounts whose owner verified them, but the security review found that someone who pre-registered another person's Riot ID could take over that account the moment the real owner verified it.",
     solution: "I changed the server so only the latest registrant of an account can attempt verification, and only a challenge issued after the owner's verification can change the owner. The 10 new tests fail on the code before the fix.",
-    result: "In 20 runs of the same attack script, successful hijacks went **from 13 to 0**. 1.0 was submitted to App Store review on November 23 with manual release, so I publish it myself even after approval.",
+    result: "In 20 runs of the same attack script, successful hijacks went **from 13 to 0**. 1.0 passed App Store review on November 25; it is set to manual release, so I publish it myself.",
     bullets: [
       "Found and closed an account verification hijack in a security review (13 of 20 reproduced attacks succeeded before, 0 after)",
       "Deployed only after fixing the 2 defects for which the QA agent blocked round 1, rerunning 212 server tests and 126 app tests",
-      "Submitted to App Store review on November 23, manual release",
+      "Passed App Store review on November 25, manual release",
     ],
     tags: ["Swift", "SwiftUI", "Node.js", "SQLite", "APNs", "Riot API"],
     links: [{ label: "About and privacy policy (Korean)", href: "/hanpan/" }],
