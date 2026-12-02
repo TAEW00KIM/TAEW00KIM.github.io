@@ -102,8 +102,8 @@ export const experience: { tabs: ExpTab[] } = {
           org: "KATUSA, 557th MP Company",
           period: "2023.04 ~ 2024.10",
           bullets: [
-            "Led **about 20 KATUSA soldiers** in the platoon, reporting directly to the ROK Army support NCO and the US platoon leader (SSG).",
-            "Coordinated work and schedules between the US side and the ROK staff, and interpreted in person.",
+            "I led **about 20 KATUSA soldiers** in the platoon, reporting directly to the ROK Army support NCO and the US platoon leader (SSG).",
+            "I coordinated work and schedules between the US side and the ROK Army support NCO, and interpreted.",
           ],
         },
       ],
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     key: "Spam blocked, award rule rethought",
     problem: "At 2 a.m., a match that had not started was flooded with identical cheer messages at **up to about 600 per minute**, reaching **7,617** copies of the same message in under two hours. This could distort the team ranking based on cheer counts.",
     solution: "I kept the IP limit high enough for shared school IPs so it only stops floods, and added a sliding-window limit per visitor cookie: 120 messages per 60 seconds, with the 4th identical message within 3 seconds blocked.",
-    result: "The PM set the limit values, and I have not yet measured how many requests were blocked afterwards. I also found that **97%** of cheer messages from the preset launch to mid-May were sent with the three preset buttons, mostly in that one flooded match, so I asked the team how the award should be decided.",
+    result: "The PM set the cookie limit values, and I have not yet measured how many requests were blocked afterwards. I also found that **97%** of cheer messages from the preset launch to mid-May were sent with the three preset buttons, mostly in that one flooded match, so I asked the team how the award should be decided.",
     bullets: [
       "Block at 120 requests per 60 seconds per visitor (cookie), and from the 4th identical message within 3 seconds (Caffeine)",
       "Abnormal requests that tried to inflate the cheer count (57 per minute) were all rejected by input range validation",
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "Model responses vary in format even for the same input. That was the key constraint.",
+          "The hardest part was that model responses varied in format even for the same input.",
           "A regex profanity dictionary is fast and cheap but often masks normal sentences. So I left the judgment to the LLM and set the principle to not mask when in doubt.",
           "Rather than leaving this principle only in the prompt, I enforced it in code at the output stage: when a check fails, the original text is used as is.",
           ["Responses are rejected if they grew abnormally long, include the model's explanation, change the sentence without a mask marker, or drop the consonant-only cheers of the original."],
@@ -244,14 +244,14 @@ export const projects: Project[] = [
     title: "CI Speedup and Blue/Green Deployment",
     org: "Hufscheer, backend", period: "2026.02 ~ present",
     summary:
-      "CI took anywhere from 8 to 17 minutes, and every deployment interrupted the service while the container was recreated. I found the causes, reduced CI time, and switched deployment to Blue/Green.",
-    stat: { value: "510s → 132s", label: "time for one production deploy, mostly from dropping a full test suite that ran twice" },
+      "The CI build stage took anywhere from 8 to 17 minutes, and every deployment interrupted the service while the container was recreated. I found the causes, reduced CI time, and switched deployment to Blue/Green.",
+    stat: { value: "510s → 132s", label: "time for one production deploy, mostly from dropping a second full test run in the deploy job" },
     key: "Production deploy 510s → 132s (duplicate tests removed)",
-    problem: "CI swung between 8 and 17 minutes, and every deploy took the service down while the container was recreated.",
+    problem: "The CI build stage swung between 8 and 17 minutes, and every deploy took the service down while the container was recreated.",
     solution: "Put the test DB on tmpfs and removed duplicate tests from the deploy job. Switched deploys to Blue/Green.",
-    result: "nginx now switches to the new container only after it passes its health check. Real-time connections (WebSocket) drop at the switch and reconnect 5 seconds later. The deploy job went **from 510s to 132s**, mostly by removing the full test suite that ran twice in the deploy job.",
+    result: "nginx now switches to the new container only after it passes its health check. Real-time connections (WebSocket) drop at the switch and reconnect 5 seconds later. The deploy job went **from 510s to 132s**.",
     bullets: [
-      "Put MySQL on tmpfs, which cut test DB time **from 101 to 632 seconds down to 54 seconds**",
+      "Put MySQL on tmpfs, which cut test DB time **from between 101 and 632 seconds to 54 seconds**",
       "Kept only the documentation tests in the deploy job instead of a duplicate full test run, **510s → 132s**",
       "Blue/Green deployment that swaps the nginx upstream after a health check (WebSocket reconnects after 5 seconds)",
     ],
@@ -277,7 +277,7 @@ export const projects: Project[] = [
   {
     id: "manager-desktop",
     title: "Desktop Manager Web for Tournament Organizers",
-    org: "Hufscheer, frontend", period: "2026.08 ~ 11",
+    org: "Hufscheer, frontend", period: "2026.08 ~ 2026.11",
     summary: "The manager screens were available only on mobile, so tournament organizers had no desktop interface. I built 19 desktop manager screens and shipped them to production; in production logs from 11/02 to 11/26, 97.3% of match records came from these screens. When two devices recorded the same match, neither saw the other's records; I fixed this by subscribing to the server's STOMP notifications.",
     stat: { value: "97.3% of match records", label: "share of the 2,149 match records in production logs (11/02 ~ 11/26) sent from the desktop screens" },
     key: "97.3% of production match records from desktop",
@@ -298,7 +298,7 @@ export const projects: Project[] = [
           "I counted every nginx log line on the production API server from November 2 to 26, split by Referer path (/desktop).",
           [
             "Of 2,900 manager write requests, **2,775 (95.7%)** came from the desktop screens, as did **2,092 (97.3%)** of 2,149 in-match records; phones sent 0 writes apart from logins.",
-            "Records came in for **40 matches** across 3 tournaments. The desktop share of match records was **100%** for the 14 Gohwang Games basketball matches, **96.9%** for its 19 football matches, and 66.1% for the 7 Samgeonmul football matches.",
+            "Records came in for **40 matches** across 3 tournaments. The desktop share of match records was **100%** for the 14 Gohwang Games basketball matches, **96.9%** for its 19 soccer matches, and 66.1% for the 7 Samgeonmul soccer matches.",
             "Desktop match records had **0** server errors (5xx) and 15 failed requests (4xx, 0.7%).",
           ],
         ],
@@ -322,8 +322,8 @@ export const projects: Project[] = [
           "On 11/23 two devices recorded two basketball matches at the same time, but the match console fetched server data only on entry, so neither saw the other's records. In each match, one of the two devices reloaded that screen (51 and 43 times).",
           [
             "I first fixed it with 5-second polling, then switched to subscribing to server STOMP notifications because polling sent too many requests. In local measurements against polling, another device's record appeared in **0.9 s** instead of 3.9 ~ 4.8 s, and the viewing console's requests per 60 s fell from 72 to **18** ([PR #648](https://github.com/hufscheer/web/pull/648)).",
-            "Once another device's substitution arrived, the selected player could silently change and a goal could be saved to the wrong player; I reproduced this locally and blocked the save before release ([PR #645](https://github.com/hufscheer/web/pull/645), [#646](https://github.com/hufscheer/web/pull/646)).",
-            "After the production release ([PR #647](https://github.com/hufscheer/web/pull/647)), production logs showed one match console connection staying open for 1,241 s and reconnecting 4 s after it dropped.",
+            "Once another device's substitution arrived, the selected player could silently change and a score could be credited to the wrong player; I reproduced this locally and blocked the save before release ([PR #645](https://github.com/hufscheer/web/pull/645), [#646](https://github.com/hufscheer/web/pull/646)).",
+            "After the production release ([PR #647](https://github.com/hufscheer/web/pull/647)), production logs showed one match console connection that I opened staying open for 1,241 s and reconnecting 4 s after it dropped.",
           ],
           "Basketball fouls were counted by player name, so fouls of two same-named players on one team were combined. They are now counted by lineup id ([PR #642](https://github.com/hufscheer/web/pull/642)).",
         ],
@@ -437,11 +437,11 @@ export const projects: Project[] = [
   {
     id: "vling-search",
     images: [
-      { src: "/vling-video-search.webp", src2x: "/vling-video-search@2x.webp", width: 1440, height: 747, live: "https://vling.net/algorithm-score?na=KR", alt: "Vling video search screen", caption: "Video search. I built the results grid with teammates (the curation sections were a teammate's). Channel names are masked by the service; thumbnails and profile photos are blurred." },
+      { src: "/vling-video-search.webp", src2x: "/vling-video-search@2x.webp", width: 1440, height: 747, live: "https://vling.net/algorithm-score?na=KR", alt: "Vling video search screen", caption: "Video search. I built the results grid with teammates (teammates built the curation sections). Channel names are masked by the service; thumbnails and profile photos are blurred." },
       { src: "/vling-channel-search.webp", src2x: "/vling-channel-search@2x.webp", width: 1440, height: 934, live: "https://vling.net/search?na=KR&sort=trendsScorePercentile", alt: "Vling channel search screen", caption: "Channel search. I built the channel cards and part of the channel attribute filters. Channel names are masked by the service; thumbnails and profile photos are blurred." },
     ],
     title: "Vling Video Search and Channel Search Redesign",
-    org: "Buzz & Beyond internship", period: "2026.07 ~ 09",
+    org: "Buzz & Beyond internship", period: "2026.07 ~ 2026.09",
     summary: "During the channel search redesign, I found that the list query included a field used only after a channel is unlocked, so depending on the plan, searches returned nothing or deducted views incorrectly. I moved that field to a per-channel query and shipped the video search and channel search redesigns with teammates.",
     visual: true,
     key: "2 search screens shipped",
@@ -479,8 +479,8 @@ export const projects: Project[] = [
     id: "vling-perf",
     metric: "CLS 0.246 → 0.003",
     title: "Vling Search Page Performance Measurement and Improvement",
-    org: "Buzz & Beyond internship", period: "2026.08 ~ 09",
-    summary: "The search page was slow, and the layout shifted while loading. A measurement script showed that the skeleton keys caused the shift, and I fixed it by keying them to grid slot numbers. All numbers were measured in a sandbox environment.",
+    org: "Buzz & Beyond internship", period: "2026.08 ~ 2026.09",
+    summary: "The search page was slow, and the layout shifted while loading. A measurement script showed that only the search page shifted, a local reproduction traced it to the skeleton keys, and I fixed it by keying them to grid slot numbers. All numbers were measured in a sandbox environment.",
     bars: [
       { label: "Search screen CLS", before: 0.246, after: 0.003, unit: "" },
       { label: "Skeleton shown after a sort change", before: 2194, after: 40, unit: "ms" },
@@ -490,8 +490,8 @@ export const projects: Project[] = [
     ],
     key: "CLS 0.246 → 0.003 (sandbox)",
     problem: "Only the search screen shifted heavily while loading (CLS 0.246), and changing the sort froze it on the old results for over 2 seconds.",
-    solution: "Measurement scripts showed the cause was skeleton keys set to array indexes, which I changed to grid slot numbers. Sort changes no longer refetch server-rendered data unrelated to the results, thanks to shallow routing.",
-    result: "CLS **0.246 → 0.003**, skeleton after a sort change **2,194ms → 40ms**, 'vlog' search **8.6s → 2.4s** (sandbox measurements).",
+    solution: "A local reproduction showed the cause was skeleton keys set to array indexes, which I changed to grid slot numbers. Sort changes no longer refetch server-rendered data unrelated to the results, thanks to shallow routing.",
+    result: "CLS **0.246 → 0.003**, skeleton after a sort change **2,194ms → 40ms**, 'vlog' search **8.6s → 2.4s** (6-month default period), all measured in a sandbox.",
     bullets: [
       "Search page CLS **0.246 → 0.003** (changed the skeleton key to the grid slot number)",
       "Skeleton shown after a sort change **2,194ms → 40ms** (shallow routing)",
@@ -502,7 +502,7 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "The home page had a CLS of 0.002, but only the search page had 0.246. The cause of the CLS was that the skeleton key was the array index.",
+          "The home page had a CLS of 0.002, while the search page had 0.246. The cause of the CLS was that the skeleton key was the array index.",
           [
             "Each time a card was finalized, the remaining skeletons shifted to later slots.",
             "When several cards were finalized at once, the skeletons moved together, so a single shift exceeded 0.1.",
@@ -525,14 +525,14 @@ export const projects: Project[] = [
         heading: "Measurements",
         paras: [
           "With a one-line fix, CLS went from 0.161 → 0.001 in the local reproduction and **0.246 → 0.003** in the sandbox.",
-          "Loading time and search time stayed the same, so this is an improvement in stability, not speed.",
+          "Loading time and search time stayed the same; what changed is that the screen no longer shifts.",
         ],
       },
       {
         heading: "Limits",
         paras: [
           "All numbers were measured in a sandbox or locally; production was not measured because of access rules.",
-          "The sample size was 1 to 5 runs, and the same measurement log shows a ±30% cold and warm variation, so read these as direction and magnitude, not exact ratios.",
+          "The sample size was 1 to 5 runs, and the same measurement log shows a ±30% cold and warm variation, so the ratios are approximate.",
         ],
       },
     ],
@@ -548,7 +548,7 @@ export const projects: Project[] = [
     key: "Answer in top 10: 25 → 29 of 35",
     problem: "By default, Claude Code deletes conversations after 30 days, so past decisions and their reasons could not be found again.",
     solution: "Conversations, commits and documents are collected and indexed automatically when a work session starts or ends, and each day's decisions and reasons are extracted with their source records and served through a search server (MCP) that combines keyword and semantic search.",
-    result: "**About 540,000 records** in the full-text index as of November 17, 2026 (about 90,000 of them embedded), with **about 1,400 decision records** as of November 11. To reduce documents losing out to conversation messages on reworded questions, I added a channel that pulls document candidates separately: questions with the answer in the top 10 went **from 25 to 29 of 35**, and from 6 to 9 of 20 questions written after the design.",
+    result: "As of November 17, 2026, the full-text index held **about 540,000 records** (about 90,000 of them embedded), and there were **about 1,400 decision records** as of November 11. To reduce documents losing out to conversation messages on reworded questions, I added a channel that pulls document candidates separately: questions with the answer in the top 10 went **from 25 to 29 of 35**, and from 6 to 9 of 20 questions written after the design.",
     bullets: [
       "Indexes conversations, commits and documents automatically at every work session (as of November 17, 2026, **about 540,000** in full-text search, about 90,000 of them embedded) and extracts each day's decisions and reasons",
       "Serves **about 1,400 decision records** (as of November 11) through an MCP search server",
@@ -560,7 +560,7 @@ export const projects: Project[] = [
         heading: "Decisions and reasoning",
         paras: [
           "I solved the clustered similarity scores by taking the top 100 results by cosine similarity, then re-ranking them with a bonus for documents.",
-          "I also tried weight tuning, excluding short chunks, and switching to a larger model. The effect was small or none, so I did not include them.",
+          "I also tried weight tuning and excluding short chunks, which had no effect. A larger embedding model answered more document questions correctly, but queries were about 4 times slower and the model was much larger, so I did not include it.",
           "I measured the rate at which the answer is in the top 10, saved the baseline, and run the same benchmark every time I change search.",
           "In November, decision records and documents were still losing out to conversation messages on reworded questions. So I added a channel that pulls semantic search candidates from documents only and merges them in.",
         ],
@@ -579,7 +579,7 @@ export const projects: Project[] = [
           [
             "On the same day and database, questions with the answer in the top 10 went **from 25 to 29 of 35** and MRR from 0.677 to 0.709 (same values in 2 runs).",
             "Among 30 reworded questions (10 of the 35 plus the 20 new ones), found answers went **from 8 to 13**; on the 20 new ones alone, from 6 to 9.",
-            "The starting 25 already includes the 2-character index and semantic search, and response time did not increase.",
+            "The starting 25 already includes the 2-character index and semantic search, and response time stayed close to the baseline.",
           ],
         ],
       },
@@ -606,7 +606,7 @@ export const projects: Project[] = [
     result: "In 20 runs of the same attack script, successful hijacks went **from 13 to 0**. 1.0 was submitted to App Store review on November 23 with manual release, so I publish it myself even after approval.",
     bullets: [
       "Found and closed an account verification hijack in a security review (13 of 20 reproduced attacks succeeded before, 0 after)",
-      "Deployed only after fixing the 2 defects the QA agent blocked in round 1, rerunning 212 server tests and 126 app tests",
+      "Deployed only after fixing the 2 defects for which the QA agent blocked round 1, rerunning 212 server tests and 126 app tests",
       "Submitted to App Store review on November 23, manual release",
     ],
     tags: ["Swift", "SwiftUI", "Node.js", "SQLite", "APNs", "Riot API"],
@@ -639,7 +639,7 @@ export const projects: Project[] = [
     key: "First sentence first, long answers verbatim",
     problem: "Even for questions that needed no tools, Fetch, the research assistant bot, took a median 5.7 seconds before the first content appeared.",
     solution: "Sonnet answers first with one sentence, and questions that need research or tools go to the original bot. The original bot's answer is not rewritten; it is split into paragraphs and sent.",
-    result: "In a test setup, the first sentence of a knowledge question appeared in **about 1.9 seconds**. Since November 23 all 4 assistant bots use this front.",
+    result: "In a test setup, the first sentence of a knowledge question appeared in **about 1.9 seconds**. Since November 23, all 4 assistant bots have used this front model.",
     bullets: [
       "A front model sends the first sentence and hands research questions to the original bot (first sentence in about 1.9 seconds in a test setup)",
       "Dropped the step that rewrote long answers after all 3 rewritten answers out of 10 long ones lost content in QA",
@@ -651,8 +651,8 @@ export const projects: Project[] = [
         heading: "Decisions and reasoning",
         paras: [
           "At first the front model shortened long answers before sending them. When a separate agent that only checks the work tested 10 long answers, all 3 that were rewritten lost content (shortening dropped items, and restoring them duplicated items). So rewriting is off, and the original text is sent unchanged.",
-          "Code checks the one sentence the front sends first. If it has numbers or words that are not in the source, or claims something is done, it is not sent, and the reply waits for the full answer.",
-          "I compared Haiku and Sonnet on the same questions for the front and chose Sonnet. Haiku mixed its routing reason into the answer in 10 of 14 knowledge questions.",
+          "Code checks the one sentence the front model sends first. If it has numbers or words that are not in the source, or claims something is done, it is not sent, and the reply waits for the full answer.",
+          "I compared Haiku and Sonnet on the same questions for the front model and chose Sonnet. Haiku mixed its routing reason into the answer in 10 of 14 knowledge questions.",
         ],
       },
       {
@@ -665,7 +665,7 @@ export const projects: Project[] = [
         heading: "Limits",
         paras: [
           "The first sentence time was measured in a test setup.",
-          "On November 19 the agent building the front deployed to the production server before the QA verdict. The deployed code matched the passing version, so it was not rolled back, but deploying only after QA is still a written rule, not something a machine enforces.",
+          "On November 19 the agent building the front model deployed to the production server before the QA verdict. The deployed code matched the passing version, so it was not rolled back, but deploying only after QA is still a written rule, not something a machine enforces.",
         ],
       },
     ],

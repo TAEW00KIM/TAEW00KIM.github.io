@@ -12,7 +12,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Pretendard","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
 main{max-width:680px;margin:0 auto;padding:96px 24px}
-p{margin:0 0 8px}
+p,h1{margin:0 0 8px}
+h1{font-size:16px;font-weight:400}
 .sub{color:var(--sub)}
 nav{margin-top:32px;padding-top:16px;border-top:1px solid var(--rule);display:flex;gap:24px}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
@@ -20,9 +21,9 @@ a{color:inherit;text-decoration:underline;text-decoration-color:var(--faint);tex
 </head>
 <body>
 <main>
-<p>페이지를 찾을 수 없습니다.</p>
-<p class="sub">Page not found.</p>
-<nav><a href="/">홈으로</a><a href="/en/">English home</a></nav>
+<h1>페이지를 찾을 수 없습니다.</h1>
+<p class="sub" lang="en">Page not found.</p>
+<nav><a href="/">홈으로</a><a href="/en/" lang="en">English home</a></nav>
 </main>
 </body>
 </html>

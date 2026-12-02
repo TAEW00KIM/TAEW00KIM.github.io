@@ -104,7 +104,7 @@ ul, ol { list-style: none; }
 .related { font-size: var(--fs-xs); color: var(--sub); }
 .related .rel-label { margin-bottom: 2px; }
 /* 링크는 글자 폭만큼, 높이 28px 이상(데스크톱 누를 곳 24px 기준), 줄 사이 2px */
-.related a { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; text-decoration: none; color: var(--ink); line-height: 1.6; }
+.related a { display: inline-flex; align-items: baseline; gap: 8px; min-height: 28px; text-decoration: none; color: var(--ink); line-height: 1.6; }
 .related li + li { margin-top: 2px; }
 .related a:hover { text-decoration: underline; }
 .related a .mono { color: var(--sub); flex: none; }
@@ -170,6 +170,8 @@ ul, ol { list-style: none; }
 }
 @media (hover: hover) { .more:hover { background: var(--ink); color: var(--paper); } }
 .is-open .more { border-color: var(--faint); color: var(--sub); font-weight: 500; }
+/* 펼친 카드의 "접기"도 마우스를 올리면 채운 버튼과 같은 색(회색 글자가 검은 바탕에 남던 문제) */
+@media (hover: hover) { .is-open .more:hover { border-color: var(--ink); color: var(--paper); } }
 .more:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 /* 자세히 보기: 카드 안에서 버튼 아래로 이어서 열린다 */
 .detail { min-width: 0; margin-top: 8px; font-size: var(--fs-sm); color: var(--body); }
@@ -233,6 +235,7 @@ figcaption { font-size: var(--fs-xs); color: var(--sub); margin-top: 8px; line-h
   .navlink { display: none; }
   .topnav-m { display: flex; gap: 0 20px; overflow-x: auto; scrollbar-width: none; font-size: var(--fs-xs); color: var(--sub); border-top: 1px solid var(--rule); }
   .topnav-m::-webkit-scrollbar { display: none; }
+  .topnav-m a:focus-visible { outline-offset: -3px; }
   .topnav-m a { flex: none; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
   .topnav-m .is-active { color: var(--ink); font-weight: 600; }
   .hero { scroll-margin-top: 110px; }
@@ -247,7 +250,7 @@ figcaption { font-size: var(--fs-xs); color: var(--sub); margin-top: 8px; line-h
   .brand { display: inline-flex; align-items: center; min-height: 44px; }
   .more { min-height: 36px; margin-top: 12px; }
   .related a { align-items: center; min-height: 44px; }
-  .plinks a { display: inline-flex; align-items: center; min-height: 44px; }
+  .plinks a, .glinks a { display: inline-flex; align-items: center; min-height: 44px; }
   .topnav { gap: 0 4px; }
   .topnav a:not(.navlink), .theme-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
   .hero-links { gap: 0 24px; }
@@ -271,7 +274,8 @@ figcaption { font-size: var(--fs-xs); color: var(--sub); margin-top: 8px; line-h
 }
 @media print {
   @page { size: A4; margin: 16mm; }
-  :root { --paper: #fff; --ink: #000; --body: #222; --sub: #555; --faint: #777; --rule: #ddd; }
+  /* 다크 모드에서 인쇄해도 흰 종이에 검은 글자(다크 변수 선택자보다 명시도가 낮으면 덮지 못했다) */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --paper: #fff; --ink: #000; --body: #222; --sub: #555; --faint: #777; --rule: #ddd; color-scheme: light; }
   body { font-size: 10.5pt; }
   .topbar, .more { display: none; }
   a { text-decoration: none; }
