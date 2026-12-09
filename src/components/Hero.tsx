@@ -38,7 +38,7 @@ export default function Hero() {
             <Icon d={MAIL} />
             <span>{site.email}</span>
           </a>
-          <a href={site.resumePdf} download={ui.resumeFilename}>
+          <a href={site.resumePdf} target="_blank" rel="noopener noreferrer">
             <Icon d={DOWNLOAD} />
             <span>{resume.pdfLabel}</span>
           </a>

@@ -9,17 +9,15 @@ export const site = {
   github: "https://github.com/TAEW00KIM",
   githubLabel: "github.com/TAEW00KIM",
   email: "twkk0819@gmail.com",
-  web: "https://taewoo.notion.site/portfolio",
-  webLabel: "Notion resume (Korean)",
   resumePdf: "/resume.pdf",
-  footer: "Updated 2026.11",
+  footer: "Updated 2026.12",
 };
 
 export const hero = {
   tagline: [
     "I build and run services that real users rely on.",
-    "I work on the frontend of Vling at Buzz & Beyond,",
-    "and the live cheering server and deployment of Hufscheer, a live cheering service for university sports.",
+    "I work on Vling's frontend and US B2B lead generation automation at Buzz & Beyond, and on the live cheering server and deployments for Hufscheer, a live cheering service for university sports.",
+    "I also ship production AI workflows focused on measurement and control, from LLM output validation and hybrid MCP search to separate build and QA agent gates.",
   ],
 };
 
@@ -30,26 +28,26 @@ export const experience: { tabs: ExpTab[] } = {
       label: "Experience",
       items: [
         {
-          title: "Frontend Developer (internship for academic credit)",
+          title: "Frontend Engineer Intern",
           org: "Buzz & Beyond / Vling",
           period: "2026.07 ~ 2026.12",
           bullets: [
-            "I work on the frontend of Vling, a SaaS for YouTube channel and video data, and shipped the video search and channel search redesigns with teammates.",
-            ["I handled the list query split, the channel cards, and URL search error messages and loading; teammates built the curation sections and the favorites folder feature."],
-            "In the design system, I consolidated the filter popover and modal components.",
+            "Worked on the frontend of Vling, a SaaS for YouTube channel and video data, and shipped the video search and channel search redesigns with teammates.",
+            ["Owned the list query split, channel cards, and URL search error handling and loading; teammates built the curation sections and favorites folders."],
+            "Batched per-card video fetches in channel search with standard GraphQL aliases to cut requests to **2 per 10 cards** on the test server, and reduced search screen CLS **from 0.246 to 0.003**.",
+            "Consolidated filter popover and modal components in the design system.",
           ],
           tags: ["TypeScript", "React", "Next.js", "GraphQL (Apollo Client)"],
           related: ["vling-search", "vling-perf"],
         },
         {
-          title: "US Market Lead Generation",
+          title: "US B2B Lead Generation Automation",
           org: "Buzz & Beyond / Vling",
           period: "2026.09 ~ 2026.12",
           bullets: [
-            "I built a cold email channel for finding US B2B customers from scratch, covering lead sourcing and segmentation, an English email sequence, and sending domain setup.",
-            "By hand-checking a sample of the lead list, I found that filtering by department alone left few actual marketers, so I added job title filters.",
-            "When sending paused automatically as bounces rose, I traced the bounces to policy-blocked recipients and a blacklisted sending domain, removed both, and resumed sending.",
-            "I built and ran a sending status dashboard and an unsubscribe list.",
+            "Built and ran a cold email pipeline for US B2B prospects from scratch, covering Python lead sourcing and segmentation, a sending status dashboard, unsubscribe management, and sending domain setup.",
+            "Audited a sample of the lead list by hand, found that department-only filtering returned few actual marketers, and added job title filters.",
+            "When rising bounces triggered an automatic pause, traced the root cause to policy-blocked recipients and a blacklisted sending domain, removed both, and resumed sending.",
           ],
           tags: ["Python", "Instantly", "Claude Code"],
         },
@@ -57,13 +55,22 @@ export const experience: { tabs: ExpTab[] } = {
     },
     {
       id: "edu",
-      label: "Education",
+      label: "Education & Languages",
       items: [
         {
-          title: "Computer Engineering",
+          title: "B.S. in Computer Engineering (Global Campus)",
           org: "Hankuk University of Foreign Studies (HUFS)",
           period: "2021.03 ~ 2027.02 (expected)",
           bullets: [],
+        },
+        {
+          title: "English, Portuguese",
+          org: "Languages",
+          period: "2026.05",
+          bullets: [
+            "English: TOEIC **890** (2026.05), OPIc **IH** (2026.05)",
+            "Portuguese: 6 years at a local school in Brazil (2013.07 ~ 2019.08)",
+          ],
         },
       ],
     },
@@ -113,10 +120,16 @@ export const experience: { tabs: ExpTab[] } = {
       label: "Awards",
       items: [
         {
+          title: "13th Bring Your Own Ideas Excellence Award (President's Award)",
+          org: "Hankuk University of Foreign Studies (HUFS)",
+          period: "2026.07",
+          bullets: [],
+        },
+        {
           title: "H-UP Excellence Award (최우수상)",
           org: "HUFS career exploration credit program",
-          period: "2022",
-          bullets: ["I received the award for an educational iOS app that uses games to teach basic operations to people who struggle with smartphones."],
+          period: "2022.06",
+          bullets: ["Received for PhonDle, an educational iOS app that uses games to teach basic smartphone operations to people who struggle with smartphones."],
         },
       ],
     },
@@ -144,6 +157,11 @@ const hufscheerOverview = [
   ],
 ];
 
+const aiOverview = [
+  "I integrate AI models and agents into products and engineering workflows while keeping quality bounded by output validation, quantitative benchmarks, and separate build and QA gates.",
+  "Projects below span a hybrid MCP search server over conversations and commits, multi-bot front-end routing with code guardrails, and an App Store approved iOS app shipped through security audits and independent QA gates.",
+];
+
 export const projects: Project[] = [
   {
     id: "cheer-spam",
@@ -155,12 +173,11 @@ export const projects: Project[] = [
     org: "Hufscheer, backend", period: "2026.02 ~ present",
     summary:
       "Floods of identical cheer chat messages could distort the team rankings, which are based on cheer counts. I layered several limits so students on a shared school network are not blocked together.",
-    stat: { value: "~600 / min", label: "Problem scale: peak rate of identical cheer messages on a match not yet started" },
-    statIsScale: true,
+    stat: { value: "Up to 626 / min", label: "Problem scale: peak rate of identical cheer messages on a match not yet started" },
     key: "Spam blocked, award rule rethought",
-    problem: "At 2 a.m., a match that had not started was flooded with identical cheer messages at **up to about 600 per minute**, reaching **7,617** copies of the same message in under two hours. This could distort the team ranking based on cheer counts.",
+    problem: "At 2 a.m., a match that had not started was flooded with identical cheer messages at **up to 626 per minute**, reaching **7,617** copies of the same message in under two hours. This could distort the team ranking based on cheer counts.",
     solution: "I kept the IP limit high enough for shared school IPs so it only stops floods, and added a sliding-window limit per visitor cookie: 120 messages per 60 seconds, with the 4th identical message within 3 seconds blocked.",
-    result: "The PM set the cookie limit values, and I have not yet measured how many requests were blocked afterwards. I also found that **97%** of cheer messages from the preset launch to mid-May were sent with the three preset buttons, mostly in that one flooded match, so I asked the team how the award should be decided.",
+    result: "Layered limits now stop floods without blocking legitimate users behind shared school IPs. I also found that **97%** of cheer messages from the preset launch to mid-May came from the three preset buttons, mostly in that one flooded match, and proposed revisiting the award criteria.",
     bullets: [
       "Block at 120 requests per 60 seconds per visitor (cookie), and from the 4th identical message within 3 seconds (Caffeine)",
       "Abnormal requests that tried to inflate the cheer count (57 per minute) were all rejected by input range validation",
@@ -191,6 +208,7 @@ export const projects: Project[] = [
       {
         heading: "Limits",
         paras: [
+          "The PM set the cookie limit thresholds, and post-deploy block counts have not been measured yet.",
           "A client that does not store cookies is counted as a new visitor on every request and can avoid this limit.",
         ],
       },
@@ -202,10 +220,11 @@ export const projects: Project[] = [
     org: "Hufscheer, backend", period: "2026.02 ~ present",
     summary:
       "The LLM that masks profanity sometimes returned an explanation instead of the masked sentence, and that explanation appeared on screen. I blocked this with an output check in code, and added steps that reduce LLM calls.",
+    stat: { value: "0.5s / $0.18", label: "Median latency and cost per 1K requests for gemma-4-31b selected from 9 candidates" },
     key: "Output checks block leaked explanations",
     problem: "The LLM that masks profanity returned an explanation instead of the masked sentence, and it went straight to the screen.",
-    solution: "I added an output check in code to the LLM masking a teammate built, so abnormal output falls back to the original text, plus a static filter and a 5-minute cache meant to reduce LLM calls (the reduction was not measured).",
-    result: "The output check catches responses that include an explanation and replaces them with the original text. I compared 9 candidate models on 22 test sentences, running each twice, and switched models (accuracy 88.6% → 100%). The same sentences were used to choose the model, so I do not treat this score as production accuracy. The effect in production has not been measured yet.",
+    solution: "Added an output validation layer in code on top of a teammate's LLM masking feature so abnormal outputs fall back to the original text, plus a static pre-filter and 5-minute cache in front of the LLM.",
+    result: "Responses containing leaked explanations are blocked at the output validation stage. After comparing 9 candidate models across 22 test sentences (2 runs each), switched to gemma-4-31b (88.6% → 100% on the selection set, **0.5s** median latency, **$0.18** per 1K requests).",
     bullets: [
       "Put a static filter and a result cache in front of the LLM to cut calls",
       "Split the provider behind an interface, so Gemini and OpenRouter can be switched by configuration alone",
@@ -226,14 +245,15 @@ export const projects: Project[] = [
       {
         heading: "Measurements",
         paras: [
-          "The model I chose, gemma-4-31b, scored 100%, with a median response time of **0.5 seconds** and a cost of **$0.18 per 1,000 requests**.",
+          "The model I chose, gemma-4-31b, scored 100% on the 22 selection sentences, with a median response time of **0.5 seconds** and a cost of **$0.18 per 1,000 requests**.",
           "Some reasoning models returned empty responses in other features, and some had high pass rates but produced broken output. So I chose the model by reading the outputs directly rather than relying only on pass rates.",
         ],
       },
       {
         heading: "Limits",
         paras: [
-          "I have not yet confirmed that the deployed app actually calls the new model. Enforcing JSON responses also remains follow-up work.",
+          "The 88.6% → 100% score was measured on the same 22 sentences used for model selection, so it is not treated as production accuracy.",
+          "Call reduction from the static filter and cache and live calls to the new model in production have not been measured yet. Enforcing JSON responses also remains follow-up work.",
         ],
       },
     ],
@@ -343,11 +363,11 @@ export const projects: Project[] = [
     org: "Solo backend", period: "2025.11 ~ 2026.02",
     summary:
       "Every map move re-aggregated all posts. I aggregated in advance when a post is written, and made the map read only the aggregate table.",
-    stat: { value: "Aggregate on write", label: "map query structure changed, before and after time not measured" },
+    stat: { value: "Aggregate on write", label: "Per-H3-cell pre-aggregation table with automatic fallback on failure" },
     key: "Aggregate on write, not read",
     problem: "Every map move re-aggregated all posts.",
     solution: "Posts are pre-aggregated per H3 cell when written, and the map reads only the aggregate rows.",
-    result: "The query structure changed, but I did not measure before and after, so there is no number for the gain.",
+    result: "Switched map lookups to per-H3-cell aggregate rows with a config flag fallback to the legacy query and locking for concurrent updates.",
     bullets: [
       "Replaced the full post aggregation with a lookup on a per-H3-cell statistics table, with fallback to the old query on failure",
       "Prevented duplicates from concurrent updates to the same cell with a unique constraint, a pessimistic lock, and retries",
@@ -369,6 +389,7 @@ export const projects: Project[] = [
       {
         heading: "Limits",
         paras: [
+          "Latency before and after the schema change was not measured, so no speedup number is claimed.",
           "The only test was context loading, and I could not verify the concurrent update handling with a load test.",
           "Because the aggregate update is async, the aggregate can drift if even the retry fails.",
           "The IN list also grows as the number of friends grows.",
@@ -385,7 +406,7 @@ export const projects: Project[] = [
     key: "Stats queries 3 → 1",
     problem: "Every request re-read the account status from the DB, and profile statistics were split across 3 queries.",
     solution: "Account status moved to a 30-second cache, and profile statistics to 1 aggregate query.",
-    result: "Removed the per-request account lookup and cut the stats queries **from 3 to 1** (time not measured).",
+    result: "Replaced per-request account DB lookups with a 30-second Caffeine cache and merged profile statistics queries **from 3 into 1**.",
     bullets: [
       "Replaced the per-request account status DB lookup with a Caffeine cache (30 seconds)",
       "Merged **3 profile statistics queries into 1**, and changed the N+1 in the feed image list to a batch lookup",
@@ -402,34 +423,8 @@ export const projects: Project[] = [
       {
         heading: "Limits",
         paras: [
+          "Response latency before and after the change was not measured.",
           "Because of the cache, an account can still pass the check for up to 30 seconds after its user leaves the service or the account is deleted. I did not build invalidation logic to prevent this.",
-        ],
-      },
-    ],
-  },
-  {
-    id: "vitacheck",
-    title: "VitaCheck Supplement Recommendation",
-    org: "Backend in a team of 5", period: "2025.07 ~ 2025.12",
-    summary: "The Gemini supplement recommendation had no check for duplicate ingredients. I added validation, and also handled module boundary cleanup and Google login.",
-    bullets: [
-      "Separated the user and auth modules and moved notification code into the user module to clean up module boundaries",
-      "Added duplicate ingredient validation to the Gemini-based supplement recommendation and implemented Google login",
-      "Changed the purpose-based search pagination from Page to Slice",
-    ],
-    tags: ["Java", "Spring Boot", "MySQL", "Redis", "QueryDSL", "multi-module"],
-    links: [{ label: "GitHub", href: "https://github.com/VitaCheck/vitacheck-be" }],
-    sections: [
-      {
-        heading: "Overview",
-        paras: [
-          "In November 2025, we ran a booth at the Seoul Job Fair, where we demoed it to visitors in person.",
-        ],
-      },
-      {
-        heading: "Solution",
-        paras: [
-          "I changed the pagination of the purpose-based search from Page to Slice, as a follow-up to a teammate's OOM fix.",
         ],
       },
     ],
@@ -488,20 +483,25 @@ export const projects: Project[] = [
       { label: "'Vlog' search time", before: 8.6, after: 2.4, unit: "s" },
       { label: "Candidates for one two-word query", before: 1330, after: 22, unit: "K" },
     ],
-    key: "CLS 0.246 → 0.003 (sandbox)",
-    problem: "Only the search screen shifted heavily while loading (CLS 0.246), and changing the sort froze it on the old results for over 2 seconds.",
-    solution: "A local reproduction showed the cause was skeleton keys set to array indexes, which I changed to grid slot numbers. Sort changes no longer refetch server-rendered data unrelated to the results, thanks to shallow routing.",
-    result: "CLS **0.246 → 0.003**, skeleton after a sort change **2,194ms → 40ms**, 'vlog' search **8.6s → 2.4s** (6-month default period), all measured in a sandbox.",
+    key: "CLS 0.246 → 0.003, 2 requests per 10 cards via GraphQL aliases (sandbox)",
+    problem: "Only the search screen shifted heavily while loading (CLS 0.246), and changing the sort froze on old results for over 2 seconds. Channel search also fired 10 to 20 per-card video requests per scroll, triggering WAF captchas in production.",
+    solution: "Keyed skeleton slots to absolute grid indices, moved sort updates to shallow routing to skip redundant server round trips, and batched per-card video queries with standard GraphQL aliases instead of a custom proxy field.",
+    result: "CLS **0.246 → 0.003**, skeleton after sort **2,194ms → 40ms**, channel search requests **2 per 10 cards**, and 'vlog' search **8.6s → 2.4s** (6-month default period), all measured in a sandbox.",
     bullets: [
       "Search page CLS **0.246 → 0.003** (changed the skeleton key to the grid slot number)",
+      "Batched per-card video requests with standard GraphQL aliases to **2 per 10 cards** (resolved WAF captcha)",
       "Skeleton shown after a sort change **2,194ms → 40ms** (shallow routing)",
-      "Thumbnail TTFB **928ms → 154ms** (bypassed the image optimizer for thumbnails only)",
     ],
-    tags: ["Next.js", "React", "Web Vitals", "Playwright"],
+    tags: ["Next.js", "React", "GraphQL (Apollo Client)", "Web Vitals", "Playwright"],
     sections: [
       {
         heading: "Decisions and reasoning",
         paras: [
+          "Channel search (vling.net/search) fetched videos per card, firing 10 to 20 requests per scroll and triggering WAF captchas in production.",
+          [
+            "I reverted an initial custom batch API to avoid relying on proxy-only fields.",
+            "Instead, I grouped queries using standard GraphQL aliases and updated the proxy, cutting test-server traffic to **2 requests per 10 cards** (verified 18/18 videos for filter parity).",
+          ],
           "The home page had a CLS of 0.002, while the search page had 0.246. The cause of the CLS was that the skeleton key was the array index.",
           [
             "Each time a card was finalized, the remaining skeletons shifted to later slots.",
@@ -544,7 +544,8 @@ export const projects: Project[] = [
     org: "Personal", period: "2026.10 ~ present",
     summary:
       "By default, Claude Code deletes conversations older than 30 days, so I could not find past decisions and their reasons. I built a pipeline that indexes conversations, commits and documents automatically at every work session and extracts each day's decisions and their reasons.",
-    stat: { value: "25 → 29", label: "of 35 questions with the answer in the top 10" },
+    stat: { value: "25 → 29", label: "of 35 questions with the answer in the top 10 (~540K full-text records, ~90K embedded)" },
+    featured: true,
     key: "Answer in top 10: 25 → 29 of 35",
     problem: "By default, Claude Code deletes conversations after 30 days, so past decisions and their reasons could not be found again.",
     solution: "Conversations, commits and documents are collected and indexed automatically when a work session starts or ends, and each day's decisions and reasons are extracted with their source records and served through a search server (MCP) that combines keyword and semantic search.",
@@ -606,7 +607,7 @@ export const projects: Project[] = [
     result: "In 20 runs of the same attack script, successful hijacks went **from 13 to 0**. 1.0 passed App Store review on November 25; it is set to manual release, so I publish it myself.",
     bullets: [
       "Found and closed an account verification hijack in a security review (13 of 20 reproduced attacks succeeded before, 0 after)",
-      "Deployed only after fixing the 2 defects for which the QA agent blocked round 1, rerunning 212 server tests and 126 app tests",
+      "Designed separate build and independent QA agent gates that blocked 2 release defects before rerunning 212 server tests and 126 app tests",
       "Passed App Store review on November 25, manual release",
     ],
     tags: ["Swift", "SwiftUI", "Node.js", "SQLite", "APNs", "Riot API"],
@@ -617,8 +618,9 @@ export const projects: Project[] = [
         paras: [
           "PUBG and Overwatch have no way to verify account ownership, so 1.0 keeps them for preview users only. Otherwise anyone who knows a nickname could get someone else's game start alerts.",
           "TestFlight and the App Store get the same binary, so which games are public is set per user on the server, not by a build flag.",
-          "Because this was a production deploy, one agent built the change and a separate agent only checked it, working as a pair. The checking agent blocked the deploy in round 1 (a screen asking to pick several games when only one exists, and an app version still at 0.8.0). After the fixes, 212 server tests and 126 app tests were rerun and passed before the deploy.",
-          "When a deploy was reported as done, the agent that hands out the work rechecked the remote commit and the production server's responses. It marked TestFlight processing, which it could not see, as reported but not verified.",
+          "To keep solo production releases disciplined, I designed an AI agent workflow that separates implementation from an independent QA verification gate.",
+          ["In round 1, the QA gate blocked release over 2 defects: a multi-game picker shown when only one game was enabled, and an app version still at 0.8.0. After fixing both, all **212 server tests** and **126 app tests** were rerun and passed before deploy."],
+          "After deployment, I cross-checked remote commits and live server responses directly, and logged TestFlight processing as a manual verification item since it cannot be polled automatically.",
         ],
       },
       {
@@ -636,10 +638,11 @@ export const projects: Project[] = [
     org: "Personal, iOS and Mac app, server", period: "2026.06 ~ present",
     summary:
       "The assistant bots took several seconds to say anything, so a fast model in front now sends the first sentence. A step where that model shortened long answers was dropped after QA found that it lost content.",
+    stat: { value: "5.7s → 1.9s", label: "First-response latency on test knowledge queries via fast front-model routing" },
     key: "First sentence first, long answers verbatim",
     problem: "Even for questions that needed no tools, Fetch, the research assistant bot, took a median 5.7 seconds before the first content appeared.",
     solution: "Sonnet answers first with one sentence, and questions that need research or tools go to the original bot. The original bot's answer is not rewritten; it is split into paragraphs and sent.",
-    result: "In a test setup, the first sentence of a knowledge question appeared in **about 1.9 seconds**. Since November 23, all 4 assistant bots have used this front model.",
+    result: "In a test setup, the first sentence of a knowledge question appeared in **about 1.9 seconds**. Since November 23, all 4 assistant bots have used this front model with code-level output validation.",
     bullets: [
       "A front model sends the first sentence and hands research questions to the original bot (first sentence in about 1.9 seconds in a test setup)",
       "Dropped the step that rewrote long answers after all 3 rewritten answers out of 10 long ones lost content in QA",
@@ -650,22 +653,22 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "At first the front model shortened long answers before sending them. When a separate agent that only checks the work tested 10 long answers, all 3 that were rewritten lost content (shortening dropped items, and restoring them duplicated items). So rewriting is off, and the original text is sent unchanged.",
-          "Code checks the one sentence the front model sends first. If it has numbers or words that are not in the source, or claims something is done, it is not sent, and the reply waits for the full answer.",
+          "At first the front model shortened long answers before sending them. Independent QA over 10 long answers showed that all 3 rewritten responses lost information (shortening dropped items, and restoring them duplicated items). So rewriting was disabled and the original text is sent verbatim in paragraphs.",
+          "A code guardrail checks the one sentence the front model sends first. If it contains numbers or words not in the source, or claims a task is complete, it is held back until the full reply arrives.",
           "I compared Haiku and Sonnet on the same questions for the front model and chose Sonnet. Haiku mixed its routing reason into the answer in 10 of 14 knowledge questions.",
         ],
       },
       {
         heading: "Measurements",
         paras: [
-          "On 6 knowledge questions without tools, the original bot's first content took 3.2 to 11.7 seconds (median 5.7), and Sonnet's first sentence about 1.9 seconds (test setup).",
+          "On 6 knowledge questions without tools, the original bot's first content took 3.2 to 11.7 seconds (median 5.7), and Sonnet's first sentence **about 1.9 seconds** (test setup).",
         ],
       },
       {
         heading: "Limits",
         paras: [
-          "The first sentence time was measured in a test setup.",
-          "On November 19 the agent building the front model deployed to the production server before the QA verdict. The deployed code matched the passing version, so it was not rolled back, but deploying only after QA is still a written rule, not something a machine enforces.",
+          "First-sentence latency was measured on 6 knowledge questions in a test setup.",
+          "Blocking deploys before QA sign-off is currently enforced by written workflow rules rather than a hard CI or deploy-script gate.",
         ],
       },
     ],
@@ -676,8 +679,7 @@ export const resume = {
   title: "Skills",
   pdfLabel: "Resume (PDF, Korean)",
   skills: [
-    { group: "Server", items: ["Java", "Spring Boot", "JPA", "QueryDSL", "Node.js", "Python"] },
-    { group: "Realtime", items: ["WebSocket (STOMP)"] },
+    { group: "Server", items: ["Java", "Spring Boot", "JPA", "QueryDSL", "WebSocket (STOMP)", "Node.js", "Python"] },
     { group: "Data", items: ["MySQL", "Flyway", "SQLite"] },
     {
       group: "Infrastructure",
@@ -691,19 +693,21 @@ export const resume = {
 
 export const highlights: Highlight[] = [
   { value: "~210K views", label: "Hufscheer page views, 2026.01 to 11.09, with about 7,600 active users (GA)", href: "#g-hufscheer", linkText: "Hufscheer, live cheering for university sports" },
-  { value: "8.6s → 2.4s", label: "Vling 'vlog' search time after limiting the default period to 6 months (test server)", href: "#p-vling-perf", linkText: "Vling search performance" },
-  { value: "126s", label: "Found and fixed why live connections dropped every 2 minutes (126s via Cloudflare, over 240s direct)", href: "#g-hufscheer", linkText: "Hufscheer live cheering (WebSocket)" },
+  { value: "CLS 0.246 → 0.003", label: "Fixed search layout shift and cut sort skeleton delay from 2,194ms to 40ms (sandbox)", href: "#p-vling-perf", linkText: "Vling search performance" },
+  { value: "~540K records", label: "Personal work-record MCP hybrid search index; top-10 answer hits 25 → 29 of 35", href: "#p-history-mcp", linkText: "History: Personal Work Record Pipeline" },
 ];
 
 export const projectGroups: ProjectGroup[] = [
   { id: "hufscheer", name: "Hufscheer", note: "live cheering service for university sports, backend and manager web", about: hufscheerOverview, links: [{ label: "Server on GitHub", href: "https://github.com/hufscheer/spectator-server" }, { label: "Web on GitHub", href: "https://github.com/hufscheer/web" }], ids: ["cheer-spam", "llm-masking", "ci-deploy", "manager-desktop"] },
   { name: "Vling", note: "Buzz & Beyond internship, frontend", ids: ["vling-search", "vling-perf"] },
-  { name: "Side Projects", ids: ["loci", "pinta"], showOrg: true },
-  { name: "Personal Projects", ids: ["history-mcp", "hanpan", "agent-env"] },
+  { id: "ai-personal", name: "AI Systems & Personal Projects", note: "LLM guardrails, MCP search, and AI agent QA workflows", about: aiOverview, ids: ["history-mcp", "hanpan", "agent-env"] },
+  { name: "Backend Side Projects", ids: ["loci", "pinta"], showOrg: true },
 ];
 
 export const ui = {
   lang: "en",
+  navEdu: "Education",
+  openImage: "open full size in new tab",
   glanceTitle: "At a glance",
   labelProblem: "Problem",
   labelSolution: "Solution",

@@ -56,7 +56,7 @@ function Figures({ images, zoom = false }: { images: NonNullable<Project["images
       {images.map((im) => (
         <figure key={im.src}>
           {zoom ? (
-            <a className="figlink" href={im.src2x ?? im.src} target="_blank" rel="noopener">
+            <a className="figlink" href={im.src2x ?? im.src} target="_blank" rel="noopener noreferrer" aria-label={`${im.alt} (${ui.openImage})`}>
               <img src={im.src} srcSet={im.src2x ? `${im.src} 1x, ${im.src2x} 2x` : undefined} width={im.width} height={im.height} alt={im.alt} loading="lazy" />
             </a>
           ) : (
@@ -142,6 +142,21 @@ function Item({ p, n, showOrg, wide, right, open, onToggle }: ItemProps) {
     [ui.labelSolution, p.solution],
     [ui.labelResult, p.result],
   ].filter((l): l is [string, string] => !!l[1]);
+  const showStat = !p.visual && !p.bars && !!p.stat;
+  const hasBars = !!p.bars;
+  const psrBlock =
+    lines.length > 0 ? (
+      <dl className="psr">
+        {lines.map(([label, text]) => (
+          <div key={label} className={label === ui.labelResult ? "is-result" : undefined}>
+            <dt>{label}</dt>
+            <dd>{emph(text)}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <p className="lead">{p.summary}</p>
+    );
   return (
     <li ref={ref} className={`project${open ? " is-open" : ""}${wide ? " is-wide" : ""}${right ? " is-right" : ""}`} id={`p-${p.id}`}>
       <div className="pmeta mono">
@@ -149,27 +164,22 @@ function Item({ p, n, showOrg, wide, right, open, onToggle }: ItemProps) {
         <span>{p.period}</span>
       </div>
       <h3 className="ptitle">{p.title}</h3>
-      {(p.key ?? p.metric) && <p className="pkey">{p.key ?? p.metric}</p>}
+      {!showStat && (p.key ?? p.metric) && <p className="pkey">{p.key ?? p.metric}</p>}
       {showOrg && <p className="org">{p.org}</p>}
       {p.visual && p.images && <div className="pvisual"><Figures images={p.images} zoom /></div>}
-      {p.bars && <div className="pvisual"><Bars bars={p.bars} /></div>}
-      {!p.visual && !p.bars && p.stat && (
+      {showStat && p.stat && (
         <p className="pstat">
           <span className="pstat-value">{p.stat.value}</span>
           <span className="pstat-label">{p.stat.label}</span>
         </p>
       )}
-      {lines.length > 0 ? (
-        <dl className="psr">
-          {lines.map(([label, text]) => (
-            <div key={label} className={label === ui.labelResult ? "is-result" : undefined}>
-              <dt>{label}</dt>
-              <dd>{emph(text)}</dd>
-            </div>
-          ))}
-        </dl>
+      {hasBars ? (
+        <div className="pbody has-bars">
+          <div className="pvisual"><Bars bars={p.bars!} /></div>
+          {psrBlock}
+        </div>
       ) : (
-        <p className="lead">{p.summary}</p>
+        psrBlock
       )}
       <button type="button" className="more" aria-expanded={open} aria-controls={panel} onClick={toggle}>
         {open ? ui.less : ui.more}
@@ -224,7 +234,7 @@ export function useOrder() {
 // 2열 격자에서 두 칸을 쓰는 카드: 시각 자료가 있는 카드, 펼친 카드, 짝 없이 혼자 남는 카드.
 // 펼친 카드가 두 칸을 쓰면 짝이던 카드는 순서를 지킨 채 앞 줄이나 다음 줄로 옮겨 다시 짝을 짓는다.
 function wides(ps: Project[], openIds: string[]): [Project, boolean][] {
-  const full = ps.map((p) => !!(p.visual || p.bars) || openIds.includes(p.id));
+  const full = ps.map((p) => !!(p.visual || p.bars || p.featured) || openIds.includes(p.id));
   const wide = [...full];
   let run: number[] = [];
   const flush = () => {

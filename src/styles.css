@@ -141,8 +141,15 @@ ul, ol { list-style: none; }
 .pvisual .figures { margin-top: 0; }
 .pvisual figure { width: 100% !important; }
 .pvisual .figures { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
-.figlink { display: block; padding: 14px; background: var(--wash); border: 1px solid var(--rule); border-radius: 6px; }
-.figlink img { border: 0; border-radius: 3px; }
+.figlink { display: block; padding: 14px; background: var(--wash); border: 1px solid var(--rule); border-radius: 6px; transition: border-color 0.15s; }
+.figlink:hover { border-color: var(--sub); }
+.figlink img { border: 0; border-radius: 3px; transition: filter 0.15s; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .figlink img { filter: brightness(0.92); }
+  :root:not([data-theme="light"]) .figlink:hover img { filter: brightness(1); }
+}
+:root[data-theme="dark"] .figlink img { filter: brightness(0.92); }
+:root[data-theme="dark"] .figlink:hover img { filter: brightness(1); }
 .figlive { display: inline-block; margin-top: 2px; font-size: var(--fs-xs); color: var(--body); }
 .figlink:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .bars { display: grid; gap: 14px; max-width: 560px; }
@@ -218,6 +225,12 @@ figcaption { font-size: var(--fs-xs); color: var(--sub); margin-top: 8px; line-h
   /* 묶음 개요: 나누지 않고 페이지 폭 한 열로 이어서 읽게 한다. 좌우로 나누면 문단이 끊겨 보였다(11/11). */
   .gabout { max-width: none; }
   .gabout li + li { margin-top: 10px; }
+  /* Vling 스크린샷 2장: 데스크톱에서는 나란히 배치해 세로 스크롤 피로를 줄인다 */
+  .pvisual .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  /* 막대 그래프 카드: 왼쪽 막대, 오른쪽 문제/해결/결과로 2열 배치해 오른쪽 공백을 없앤다 */
+  .pbody.has-bars { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: start; margin-top: 16px; }
+  .pbody.has-bars .pvisual, .pbody.has-bars .psr { margin-top: 0; }
+  .pbody.has-bars .bars { max-width: none; }
 }
 @media (min-width: 1100px) {
   /* hero 2열: 이름과 직함은 왼쪽 한 칸, 소개와 링크는 핵심 수치 2번째 칸의 글 시작선에 맞춘다 */

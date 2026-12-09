@@ -9,6 +9,7 @@ export default function TopBar() {
     ["work", label("work")],
     ["projects", ui.projectsTitle],
     ["activity", label("activity")],
+    ["edu", ui.navEdu],
     ["award", label("award")],
     ["skills", resume.title],
   ];
