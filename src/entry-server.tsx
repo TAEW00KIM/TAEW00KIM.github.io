@@ -1,5 +1,6 @@
 import { renderToString } from "react-dom/server";
 import App from "./App";
+import EnPortfolio from "./en/EnPortfolio";
 import LabApp from "./lab/LabApp";
 import { labFaqs, labMeta } from "./lab/labData";
 import { DataProvider } from "./i18n";
@@ -13,7 +14,7 @@ export function render(lang: "ko" | "en"): string {
   const d = lang === "en" ? (en as typeof ko) : ko;
   return renderToString(
     <DataProvider value={d}>
-      <App />
+      {lang === "en" ? <EnPortfolio /> : <App />}
     </DataProvider>,
   );
 }
