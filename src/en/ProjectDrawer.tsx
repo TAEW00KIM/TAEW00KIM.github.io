@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Project } from "../data";
+import { BrowserFrame, PhoneFrame } from "./DeviceFrame";
 import { RichText } from "./RichText";
 
 interface ProjectDrawerProps {
@@ -26,6 +27,10 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const hasOnlyPortraitImages =
+    Boolean(project.images?.length) &&
+    project.images!.every((img) => img.width < img.height);
 
   return (
     <div className="ktw-sheet-backdrop" role="presentation" onClick={onClose}>
@@ -114,20 +119,40 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           )}
 
           {project.images && project.images.length > 0 && (
-            <div className="ktw-sheet-images">
-              {project.images.map((img) => (
-                <figure key={img.src}>
-                  <img
-                    src={img.src}
-                    srcSet={img.src2x ? `${img.src} 1x, ${img.src2x} 2x` : undefined}
-                    width={img.width}
-                    height={img.height}
-                    alt={img.alt}
-                    loading="lazy"
-                  />
-                  {img.caption && <figcaption>{img.caption}</figcaption>}
-                </figure>
-              ))}
+            <div className={`ktw-sheet-images ${hasOnlyPortraitImages ? "is-phones-grid" : ""}`}>
+              {project.images.map((img) => {
+                const isMobileShot = img.width < img.height;
+                const urlHint = img.src.includes("video-search")
+                  ? "vling.net/search/video"
+                  : img.src.includes("channel-search")
+                    ? "vling.net/search/channel"
+                    : "kimtaewoo.dev";
+                return (
+                  <figure key={img.src} className={isMobileShot ? "ktw-fig-phone" : "ktw-fig-desktop"}>
+                    <div className="ktw-fig-stage">
+                      {isMobileShot ? (
+                        <PhoneFrame
+                          src={img.src}
+                          alt={img.alt}
+                          width={img.width}
+                          height={img.height}
+                          size="md"
+                        />
+                      ) : (
+                        <BrowserFrame
+                          url={urlHint}
+                          src={img.src}
+                          srcSet={img.src2x ? `${img.src} 1x, ${img.src2x} 2x` : undefined}
+                          alt={img.alt}
+                          width={img.width}
+                          height={img.height}
+                        />
+                      )}
+                    </div>
+                    {img.caption && <figcaption>{img.caption}</figcaption>}
+                  </figure>
+                );
+              })}
             </div>
           )}
 

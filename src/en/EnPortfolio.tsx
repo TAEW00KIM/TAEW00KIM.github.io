@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "../data";
 import * as enData from "../data.en";
+import { BrowserFrame, PhoneFrame, TerminalFrame } from "./DeviceFrame";
 import { Magnetic } from "./Magnetic";
 import ProjectDrawer from "./ProjectDrawer";
 import { RichText } from "./RichText";
@@ -16,8 +17,12 @@ interface FeaturedWork {
   metric: string;
   metricDetail: string;
   surface: string;
+  kind: "browser" | "phones" | "terminal" | "ios-card";
+  url?: string;
   image?: string;
-  imageFit?: "cover" | "contain";
+  secondaryImage?: string;
+  imgWidth?: number;
+  imgHeight?: number;
 }
 
 const FEATURED_WORKS: FeaturedWork[] = [
@@ -29,9 +34,12 @@ const FEATURED_WORKS: FeaturedWork[] = [
     year: "2026",
     metric: "CLS 0.246 -> 0.003",
     metricDetail: "Measured on staging search page",
-    surface: "#E9E7E1",
+    surface: "#E7E4DC",
+    kind: "browser",
+    url: "vling.net/search/video",
     image: "/vling-video-search@2x.webp",
-    imageFit: "cover",
+    imgWidth: 2880,
+    imgHeight: 1494,
   },
   {
     id: "vling-search",
@@ -41,9 +49,12 @@ const FEATURED_WORKS: FeaturedWork[] = [
     year: "2026",
     metric: "2 req / 10 cards",
     metricDetail: "Consolidated per-card video queries",
-    surface: "#E4E5E2",
+    surface: "#E2E4E0",
+    kind: "browser",
+    url: "vling.net/search/channel",
     image: "/vling-channel-search@2x.webp",
-    imageFit: "cover",
+    imgWidth: 2880,
+    imgHeight: 1868,
   },
   {
     id: "manager-desktop",
@@ -53,9 +64,12 @@ const FEATURED_WORKS: FeaturedWork[] = [
     year: "2026",
     metric: "97.3% desktop records",
     metricDetail: "~210K GA views, ~7.6K active users",
-    surface: "#E7E6E0",
+    surface: "#E5E4DE",
+    kind: "phones",
     image: "/hufscheer-cheer.png",
-    imageFit: "contain",
+    secondaryImage: "/hufscheer-timeline.png",
+    imgWidth: 416,
+    imgHeight: 900,
   },
   {
     id: "history-mcp",
@@ -65,7 +79,9 @@ const FEATURED_WORKS: FeaturedWork[] = [
     year: "2026",
     metric: "~540K indexed records",
     metricDetail: "Private MCP server across sessions & commits",
-    surface: "#151514",
+    surface: "#1B1B19",
+    kind: "terminal",
+    url: "history-mcp / hybrid-search",
   },
   {
     id: "hanpan",
@@ -75,9 +91,8 @@ const FEATURED_WORKS: FeaturedWork[] = [
     year: "2026",
     metric: "App Store 1.0",
     metricDetail: "13 audit findings closed to 0 before release",
-    surface: "#1A1917",
-    image: "/hufscheer-timeline.png",
-    imageFit: "contain",
+    surface: "#1D1C1A",
+    kind: "ios-card",
   },
 ];
 
@@ -110,6 +125,104 @@ function SlotText({ label }: { label: string }) {
   );
 }
 
+function WorkStageVisual({ item, isFirst }: { item: FeaturedWork; isFirst: boolean }) {
+  if (item.kind === "browser" && item.image) {
+    return (
+      <div className="ktw-stage-pad-desktop">
+        <BrowserFrame
+          url={item.url ?? "kimtaewoo.dev"}
+          src={item.image}
+          alt={item.shortTitle}
+          width={item.imgWidth ?? 1440}
+          height={item.imgHeight ?? 900}
+          eager={isFirst}
+        />
+      </div>
+    );
+  }
+
+  if (item.kind === "phones" && item.image) {
+    return (
+      <div className="ktw-stage-phones">
+        <div className="ktw-phone-primary">
+          <PhoneFrame
+            src={item.image}
+            alt="Hufscheer live cheering screen"
+            width={item.imgWidth ?? 416}
+            height={item.imgHeight ?? 900}
+            size="md"
+          />
+        </div>
+        {item.secondaryImage && (
+          <div className="ktw-phone-secondary">
+            <PhoneFrame
+              src={item.secondaryImage}
+              alt="Hufscheer live timeline screen"
+              width={item.imgWidth ?? 416}
+              height={item.imgHeight ?? 900}
+              size="sm"
+            />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (item.kind === "terminal") {
+    return (
+      <div className="ktw-stage-pad-terminal">
+        <TerminalFrame title={item.url ?? "history-mcp"}>
+          <div className="ktw-term-line mono">
+            <span className="ktw-term-prompt">$</span>
+            <span>search_history &quot;CLS regression vling&quot; --mode hybrid</span>
+          </div>
+          <div className="ktw-term-stat">
+            <strong>540,000+</strong>
+            <span className="mono">INDEXED RECORDS (BM25 + VECTOR)</span>
+          </div>
+          <div className="ktw-term-rows mono">
+            <div><span>sessions</span><span>conversations + decisions</span></div>
+            <div><span>commits</span><span>git diffs + release notes</span></div>
+            <div><span>notes</span><span>notion + work email</span></div>
+          </div>
+        </TerminalFrame>
+      </div>
+    );
+  }
+
+  return (
+    <div className="ktw-stage-phones">
+      <PhoneFrame size="md" tone="dark">
+        <div className="ktw-ios-app-ui">
+          <div className="ktw-ios-status mono">
+            <span>9:41</span>
+            <span>5G</span>
+          </div>
+          <div className="ktw-ios-header">
+            <span className="ktw-ios-kicker mono">SWIFTUI / RELEASE GATE</span>
+            <strong>Hanpan</strong>
+            <p>App Store 1.0 approved</p>
+          </div>
+          <div className="ktw-ios-cards">
+            <div className="ktw-ios-card">
+              <span className="mono">SECURITY AUDIT</span>
+              <strong>13 -&gt; 0 findings</strong>
+            </div>
+            <div className="ktw-ios-card">
+              <span className="mono">QA PIPELINE</span>
+              <strong>Build &amp; QA separated</strong>
+            </div>
+            <div className="ktw-ios-card">
+              <span className="mono">DELIVERY</span>
+              <strong>TestFlight -&gt; Live</strong>
+            </div>
+          </div>
+        </div>
+      </PhoneFrame>
+    </div>
+  );
+}
+
 export default function EnPortfolio() {
   const { site, hero, experience, projects, resume } = enData;
   const byId = new Map(projects.map((p) => [p.id, p]));
@@ -117,12 +230,12 @@ export default function EnPortfolio() {
   const extraProjects = projects.filter((p) => !featuredIds.has(p.id));
 
   const [seoulTime, setSeoulTime] = useState("");
-  const [scrollPct, setScrollPct] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
   const [showArchive, setShowArchive] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
+  const progressRef = useRef<HTMLDivElement | null>(null);
 
   const workExp = experience.tabs.find((t) => t.id === "work");
   const eduExp = experience.tabs.find((t) => t.id === "edu");
@@ -138,15 +251,27 @@ export default function EnPortfolio() {
     return () => window.clearInterval(id);
   }, []);
 
+  // Update progress hairline directly via ref (zero React re-renders during scroll)
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const el = progressRef.current;
+      if (!el) return;
       const doc = document.documentElement;
       const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      setScrollPct(Math.min(100, Math.max(0, (window.scrollY / max) * 100)));
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      el.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(sync);
+    };
+    sync();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
 
   useEffect(() => {
@@ -170,10 +295,14 @@ export default function EnPortfolio() {
 
   return (
     <div className="ktw-root">
+      <a className="ktw-skip-link" href="#main-content">
+        Skip to content
+      </a>
+
       {/* Sticky Minimal Top Navigation + 1.5px Progress Hairline */}
       <header className="ktw-nav-bar">
         <div className="ktw-wrap ktw-nav-inner">
-          <a className="ktw-brand" href="#top">
+          <a className="ktw-brand" href="#top" translate="no">
             <span className="ktw-brand-dot" aria-hidden="true" />
             <span>kimtaewoo.dev</span>
           </a>
@@ -210,11 +339,7 @@ export default function EnPortfolio() {
             {menuOpen ? "Close" : "Menu"}
           </button>
         </div>
-        <div
-          className="ktw-progress"
-          style={{ transform: `scaleX(${(scrollPct / 100).toFixed(4)})` }}
-          aria-hidden="true"
-        />
+        <div ref={progressRef} className="ktw-progress" aria-hidden="true" />
       </header>
 
       {/* Mobile Navigation Sheet */}
@@ -234,9 +359,9 @@ export default function EnPortfolio() {
         </div>
       )}
 
-      <main id="top">
-        {/* ==================== 1. EDITORIAL HERO (No Portrait, Pure Type & Numbers) ==================== */}
-        <section className="ktw-hero ktw-wrap" aria-label="Introduction">
+      <main id="main-content">
+        {/* ==================== 1. EDITORIAL HERO ==================== */}
+        <section id="top" className="ktw-hero ktw-wrap" aria-label="Introduction">
           <div className="ktw-meta-strip mono">
             <span>KIM TAEWOO</span>
             <span>FULL-STACK &amp; FRONTEND ENGINEER</span>
@@ -248,8 +373,8 @@ export default function EnPortfolio() {
 
           <h1 className="ktw-headline">
             <span className="ktw-line"><span style={{ animationDelay: "0ms" }}>I engineer fast,</span></span>
-            <span className="ktw-line"><span style={{ animationDelay: "90ms" }}>resilient web products</span></span>
-            <span className="ktw-line"><span style={{ animationDelay: "180ms" }}>measured in <em>production</em>.</span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "80ms" }}>resilient web products</span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "160ms" }}>measured in <em>production</em>.</span></span>
           </h1>
 
           <div className="ktw-hero-grid">
@@ -289,7 +414,7 @@ export default function EnPortfolio() {
           </div>
         </section>
 
-        {/* ==================== 2. SELECTED WORK (Sticky Stage + Numbered Index) ==================== */}
+        {/* ==================== 2. SELECTED WORK (Device-Framed Split Stage) ==================== */}
         <section id="work" className="ktw-section ktw-wrap" aria-labelledby="ktw-work-heading">
           <div className="ktw-section-head">
             <div className="ktw-section-kicker mono">
@@ -300,22 +425,15 @@ export default function EnPortfolio() {
           </div>
 
           <div className="ktw-work-split">
-            {/* Left Sticky Preview Stage */}
+            {/* Left Sticky Device-Framed Preview Stage */}
             <div className="ktw-stage-col">
               <div className="ktw-stage-sticky">
-                <div
+                <button
+                  type="button"
                   className="ktw-stage-frame"
                   style={{ background: activeWork.surface }}
                   onClick={() => activeProject && setOpenProject(activeProject)}
-                  role="button"
-                  tabIndex={0}
                   aria-label={`Open ${activeWork.shortTitle} case study`}
-                  onKeyDown={(e) => {
-                    if ((e.key === "Enter" || e.key === " ") && activeProject) {
-                      e.preventDefault();
-                      setOpenProject(activeProject);
-                    }
-                  }}
                 >
                   {FEATURED_WORKS.map((item, idx) => (
                     <div
@@ -324,35 +442,13 @@ export default function EnPortfolio() {
                       style={{ background: item.surface }}
                       aria-hidden={idx !== activeIdx}
                     >
-                      {item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.shortTitle}
-                          className={item.imageFit === "contain" ? "is-contain" : "is-cover"}
-                        />
-                      ) : (
-                        <div className="ktw-stage-diagram">
-                          <div className="ktw-diagram-top mono">
-                            <span>MCP / HYBRID INDEX</span>
-                            <span>BM25 + VECTOR</span>
-                          </div>
-                          <div className="ktw-diagram-num">540,000+</div>
-                          <p className="ktw-diagram-sub">
-                            Conversations, commits, notes, and work logs unified in a local-first retrieval pipeline.
-                          </p>
-                          <div className="ktw-diagram-bars" aria-hidden="true">
-                            <span style={{ width: "92%" }} />
-                            <span style={{ width: "68%" }} />
-                            <span style={{ width: "84%" }} />
-                          </div>
-                        </div>
-                      )}
+                      <WorkStageVisual item={item} isFirst={idx === 0} />
                     </div>
                   ))}
                   <span className="ktw-stage-badge mono">
                     Open case study ↗
                   </span>
-                </div>
+                </button>
 
                 <div className="ktw-stage-caption">
                   <div>
@@ -545,7 +641,7 @@ export default function EnPortfolio() {
         </section>
       </main>
 
-      {/* ==================== 5. ARCHITECTURAL DARK FOOTER (Clean Horizontal Cut, No Avatar) ==================== */}
+      {/* ==================== 5. ARCHITECTURAL DARK FOOTER ==================== */}
       <footer id="contact" className="ktw-footer">
         <div className="ktw-wrap ktw-footer-in">
           <div className="ktw-footer-top">
@@ -568,6 +664,9 @@ export default function EnPortfolio() {
                   <span className="ktw-btn-arrow" aria-hidden="true">{copied ? "✓" : "↗"}</span>
                 </button>
               </Magnetic>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copied ? "Email address copied to clipboard." : ""}
+              </span>
               <a className="ktw-mailto-sub mono" href={`mailto:${site.email}`}>
                 Or open default mail client ↗
               </a>
