@@ -1,109 +1,238 @@
-import ThemeToggle from "../components/ThemeToggle";
+import { useEffect, useRef, useState } from "react";
 import ClsBatchLab from "./ClsBatchLab";
 import MvpRescueLab from "./MvpRescueLab";
 import VirtualBenchLab from "./VirtualBenchLab";
 import { labFaqs, labMeta } from "./labData";
 import "./lab.css";
 
-const NAV_ITEMS = [
-  ["cls-lab", "01 CLS & Batching"],
-  ["mvp-rescue", "02 MVP Rescue"],
-  ["virtual-bench", "03 Virtual Bench"],
-  ["faq", "Notes & FAQ"],
+const SECTION_LINKS = [
+  ["cls-lab", "01", "CLS & Batching"],
+  ["mvp-rescue", "02", "MVP Rescue"],
+  ["virtual-bench", "03", "Virtual Bench"],
+  ["faq", "04", "Notes & FAQ"],
 ] as const;
 
-export default function LabApp() {
+const PROOF_METRICS = [
+  {
+    value: "0.003",
+    delta: "from 0.246 CLS",
+    label: "Vling search screen CLS after keying skeletons to stable grid slots (sandbox)",
+    href: "#cls-lab",
+    cta: "Experiment 01",
+  },
+  {
+    value: "2 / 10",
+    delta: "GraphQL alias batch",
+    label: "Channel search video fetches batched per 10 cards to stop WAF captchas (staging)",
+    href: "#mvp-rescue",
+    cta: "Experiment 02",
+  },
+  {
+    value: "97.3%",
+    delta: "desktop share",
+    label: "19 desktop manager screens shipped for Hufscheer (share of 2,149 in-match records)",
+    href: "#virtual-bench",
+    cta: "Experiment 03",
+  },
+];
+
+function SlotText({ label }: { label: string }) {
   return (
-    <>
-      <header className="topbar">
-        <div className="wrap topbar-in">
-          <div className="lab-brand-group">
-            <a className="brand" href="/en/">
-              {labMeta.authorName}
+    <span className="lab-slot" aria-hidden="true">
+      <span className="lab-slot-inner">
+        <span>{label}</span>
+        <span>{label}</span>
+      </span>
+    </span>
+  );
+}
+
+export default function LabApp() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const el = progressRef.current;
+      if (!el) return;
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      el.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(labMeta.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${labMeta.email}?subject=Frontend%20Project%20Inquiry`;
+    }
+  };
+
+  return (
+    <div className="lab-root">
+      <a className="lab-skip-link" href="#lab-main">
+        Skip to experiments
+      </a>
+
+      {/* Unified Sticky Top Navigation matching /en/ */}
+      <header className="lab-nav-bar">
+        <div className="lab-wrap lab-nav-inner">
+          <div className="lab-brand-wrap">
+            <a className="lab-brand" href="/en/" translate="no">
+              <span className="lab-brand-dot" aria-hidden="true" />
+              <span>kimtaewoo.dev</span>
             </a>
-            <span className="lab-brand-sep mono" aria-hidden="true">
-              /
-            </span>
+            <span className="lab-brand-sep mono" aria-hidden="true">/</span>
             <a className="lab-brand-sub mono" href="/lab/" aria-current="page">
               lab
             </a>
           </div>
-          <nav className="topnav" aria-label="Lab navigation">
-            {NAV_ITEMS.map(([id, label]) => (
-              <a key={id} className="navlink" href={`#${id}`}>
-                {label}
-              </a>
-            ))}
-            <a href="/en/">Portfolio</a>
-            <ThemeToggle />
-          </nav>
-        </div>
-        <nav className="topnav-m wrap" aria-label="Lab sections">
-          {NAV_ITEMS.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
-              {label}
+
+          <nav className="lab-nav-links" aria-label="Main navigation">
+            <a href="/en/#work">
+              <span className="sr-only">Work</span>
+              <SlotText label="Work" />
             </a>
-          ))}
-        </nav>
+            <a className="is-current" href="/lab/" aria-current="page">
+              <span className="sr-only">Lab</span>
+              <SlotText label="Lab" />
+            </a>
+            <a href="/en/#experience">
+              <span className="sr-only">Experience</span>
+              <SlotText label="Experience" />
+            </a>
+            <a href="#lab-contact">
+              <span className="sr-only">Contact</span>
+              <SlotText label="Contact" />
+            </a>
+            <a className="lab-lang-link" href="/" hrefLang="ko">
+              한국어
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            className="lab-mobile-toggle"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
+        <div ref={progressRef} className="lab-progress" aria-hidden="true" />
       </header>
 
-      <div className="wrap page lab-page">
-        <section className="lab-hero" aria-labelledby="lab-title">
-          <div className="lab-hero-main">
-            <p className="lab-kicker mono">INTERACTIVE FRONTEND SHOWCASE / ZERO UI LIBRARIES</p>
-            <h1 id="lab-title">Frontend Engineering Lab</h1>
+      {/* Mobile Navigation Overlay */}
+      {menuOpen && (
+        <div className="lab-mobile-sheet" role="dialog" aria-label="Mobile navigation">
+          <nav className="lab-mobile-nav">
+            <a href="/en/" onClick={() => setMenuOpen(false)}>00 / Portfolio</a>
+            {SECTION_LINKS.map(([id, num, label]) => (
+              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+                {num} / {label}
+              </a>
+            ))}
+            <a href="/" hrefLang="ko" onClick={() => setMenuOpen(false)}>05 / 한국어</a>
+          </nav>
+          <div className="lab-mobile-foot mono">
+            <span>kimtaewoo.dev/lab</span>
+            <a href={labMeta.github} target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
-          <div className="lab-hero-side">
-            <p className="lab-hero-lead">
-              Three live browser experiments modeled on real production fixes across Next.js, React, TypeScript, and
-              GraphQL. Every simulation runs directly in your browser without external UI or table packages so you can
-              inspect layout stability, bug fixes, and DOM commit cost firsthand.
-            </p>
-            <div className="hero-links">
-              <a href={`mailto:${labMeta.email}`}>
-                <span>{labMeta.email}</span>
-              </a>
-              <a href={labMeta.github} target="_blank" rel="noreferrer">
-                <span>github.com/TAEW00KIM</span>
-              </a>
-              <a href="/en/">
-                <span>Full engineering portfolio</span>
-              </a>
+        </div>
+      )}
+
+      <main id="lab-main">
+        {/* ==================== EDITORIAL LAB HERO (Matching /en/) ==================== */}
+        <section className="lab-hero lab-wrap" aria-labelledby="lab-title">
+          <div className="lab-meta-strip mono">
+            <span>KIM TAEWOO / LAB</span>
+            <span>INTERACTIVE FRONTEND SHOWCASE</span>
+            <span className="lab-meta-right">
+              <span className="lab-status-dot" aria-hidden="true" />
+              ZERO UI LIBRARIES / LIVE IN BROWSER
+            </span>
+          </div>
+
+          <h1 id="lab-title" className="lab-headline">
+            Frontend<br />Engineering <em>Lab</em>.
+          </h1>
+
+          <div className="lab-hero-grid">
+            <div className="lab-hero-lead-col">
+              <p className="lab-hero-lead">
+                Three live browser experiments modeled on real production fixes across Next.js, React, TypeScript, and
+                GraphQL. Every simulation runs directly in your browser without external UI or table packages so you can
+                inspect layout stability, bug fixes, and DOM commit cost firsthand.
+              </p>
+              <div className="lab-hero-actions">
+                <a className="lab-action-btn is-primary" href="#cls-lab">
+                  <span className="sr-only">Run Experiment 01</span>
+                  <SlotText label="Run Experiment 01" />
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a className="lab-action-btn is-outline" href="/en/">
+                  <span className="sr-only">Full Portfolio</span>
+                  <SlotText label="Full Portfolio" />
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
+
+            <dl className="lab-hero-metrics" aria-label="Production context">
+              {PROOF_METRICS.map((m) => (
+                <div key={m.cta} className="lab-proof-item">
+                  <dt>{m.label}</dt>
+                  <dd>
+                    <span className="lab-proof-val">{m.value}</span>
+                    <span className="lab-proof-delta mono">{m.delta}</span>
+                    <a className="lab-proof-link mono" href={m.href}>
+                      {m.cta} ↓
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
+
+          {/* Quick Experiment Index Bar */}
+          <nav className="lab-jump-bar mono" aria-label="Lab experiments">
+            {SECTION_LINKS.map(([id, num, label]) => (
+              <a key={id} href={`#${id}`}>
+                <span className="lab-jump-num">{num}</span>
+                <span>{label}</span>
+              </a>
+            ))}
+          </nav>
         </section>
 
-        <ul className="numbers lab-proof" aria-label="Production context">
-          <li>
-            <span className="num-value mono">0.246 → 0.003</span>
-            <span className="num-label">
-              Vling search screen CLS after keying skeletons to stable grid slots (sandbox measurement)
-            </span>
-            <a className="num-title" href="#cls-lab">
-              Try Experiment 01
-            </a>
-          </li>
-          <li>
-            <span className="num-value mono">2 req / 10 cards</span>
-            <span className="num-label">
-              Channel search video fetches batched via standard GraphQL aliases to resolve WAF captchas (test server)
-            </span>
-            <a className="num-title" href="#mvp-rescue">
-              Try Experiment 02
-            </a>
-          </li>
-          <li>
-            <span className="num-value mono">97.3% desktop share</span>
-            <span className="num-label">
-              19 desktop manager screens shipped for Hufscheer; share of 2,149 in-match records (production logs)
-            </span>
-            <a className="num-title" href="#virtual-bench">
-              Try Experiment 03
-            </a>
-          </li>
-        </ul>
-
-        <main>
+        {/* ==================== 3 INTERACTIVE EXPERIMENTS + FAQ ==================== */}
+        <div className="lab-wrap lab-body-wrap">
           <ClsBatchLab />
           <MvpRescueLab />
           <VirtualBenchLab />
@@ -111,7 +240,7 @@ export default function LabApp() {
           <section id="faq" className="lab-section" aria-labelledby="faq-heading">
             <div className="lab-sec-head">
               <div>
-                <p className="lab-kicker mono">ENGINEERING NOTES &amp; FAQ</p>
+                <p className="lab-kicker mono">04 / ENGINEERING NOTES &amp; FAQ</p>
                 <h2 id="faq-heading">Common Frontend &amp; MVP Delivery Questions</h2>
               </div>
               <p className="lab-sec-note">
@@ -128,34 +257,57 @@ export default function LabApp() {
               ))}
             </dl>
           </section>
+        </div>
+      </main>
 
-          <section className="lab-cta" aria-labelledby="cta-heading">
+      {/* ==================== UNIFIED ARCHITECTURAL DARK FOOTER (Matching /en/) ==================== */}
+      <footer id="lab-contact" className="lab-dark-footer">
+        <div className="lab-wrap lab-footer-in">
+          <div className="lab-footer-top">
             <div>
-              <p className="lab-kicker mono">AVAILABILITY / REMOTE CONTRACT</p>
-              <h2 id="cta-heading">Need a broken Next.js app or AI-built MVP shipped cleanly?</h2>
-              <p className="lab-cta-desc">
+              <p className="lab-footer-kicker mono">AVAILABILITY / REMOTE CONTRACT</p>
+              <h2 className="lab-footer-title">
+                Need a broken Next.js app<br />or AI-built MVP shipped cleanly?
+              </h2>
+              <p className="lab-footer-desc">
                 Share your repository, Figma frames, or bug list. I work in English, Korean, and Portuguese with small,
                 verifiable milestones and clean TypeScript handoffs.
               </p>
             </div>
-            <div className="lab-cta-links">
-              <a className="lab-cta-primary" href={`mailto:${labMeta.email}?subject=Frontend%20Project%20Inquiry`}>
-                Email {labMeta.email}
-              </a>
-              <a className="lab-cta-secondary" href="/en/">
-                Read full case studies
+
+            <div className="lab-footer-cta">
+              <button
+                type="button"
+                className="lab-action-btn is-accent is-lg"
+                onClick={() => void copyEmail()}
+              >
+                <span className="sr-only">{copied ? "Email copied" : `Copy ${labMeta.email}`}</span>
+                <SlotText label={copied ? "Copied to clipboard" : labMeta.email} />
+                <span aria-hidden="true">{copied ? "✓" : "↗"}</span>
+              </button>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copied ? "Email address copied to clipboard." : ""}
+              </span>
+              <a className="lab-mailto-sub mono" href={`mailto:${labMeta.email}?subject=Frontend%20Project%20Inquiry`}>
+                Or open default mail client ↗
               </a>
             </div>
-          </section>
-        </main>
+          </div>
 
-        <footer className="footer lab-footer">
-          <p>
-            {labMeta.authorName} / <a href="/en/">English Portfolio</a> / <a href="/">한국어 포트폴리오</a> /{" "}
-            <a href="/lab/llms.txt">llms.txt</a>
-          </p>
-        </footer>
-      </div>
-    </>
+          <div className="lab-footer-bottom">
+            <div className="lab-footer-meta mono">
+              <span>© 2026 {labMeta.authorName}</span>
+              <span>Frontend Engineering Lab</span>
+            </div>
+            <div className="lab-footer-links">
+              <a href="/en/">Portfolio (EN)</a>
+              <a href={labMeta.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a href="/">한국어</a>
+              <a href="/lab/llms.txt">llms.txt</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
