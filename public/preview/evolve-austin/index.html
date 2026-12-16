@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>EVOLVE PERSONAL FITNESS | Private Training Studio in South Austin, TX</title>
+    <meta
+      name="description"
+      content="South Austin's 5,000+ sq ft private personal training studio. 1-on-1 coaching, outdoor turf deck, and recovery room. Book a complimentary session."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0C0E'/%3E%3Cpath d='M8 8h16v4H12v4h10v4H12v4h12v4H8V8z' fill='%23FF4D2A'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dark: #0b0c0e;
+        --dark-2: #14161a;
+        --dark-3: #1c1f25;
+        --dark-line: rgba(255, 255, 255, 0.12);
+        --dark-ink: #f6f7f9;
+        --dark-soft: #a5aab5;
+        --light: #ffffff;
+        --light-2: #f4f5f7;
+        --light-line: rgba(11, 12, 14, 0.12);
+        --ink: #0b0c0e;
+        --ink-soft: #4c515c;
+        --accent: #ff4d2a;
+        --accent-hover: #e13d1d;
+        --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --pad-x: clamp(20px, 4vw, 56px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--dark);
+        color: var(--dark-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        background: var(--dark);
+        color: var(--dark-ink);
+        line-height: 1.55;
+        overflow-x: clip;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 14px;
+        font-weight: 600;
+        font-size: 13px;
+        z-index: 300;
+      }
+      .skip-link:focus {
+        left: 12px;
+      }
+
+      /* Preview Bar */
+      .preview-bar {
+        background: #050607;
+        border-bottom: 1px solid var(--dark-line);
+        font-size: 12px;
+        color: var(--dark-soft);
+      }
+      .preview-bar-inner {
+        padding: 9px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .preview-bar strong {
+        color: #fff;
+        font-weight: 600;
+      }
+      .preview-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .preview-toggle {
+        background: rgba(255, 77, 42, 0.14);
+        border: 1px solid rgba(255, 77, 42, 0.45);
+        color: #fff;
+        padding: 4px 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+      .preview-toggle:hover {
+        background: var(--accent);
+      }
+      .preview-credit {
+        font-size: 11.5px;
+        color: var(--dark-soft);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      }
+      .preview-credit:hover {
+        color: #fff;
+      }
+
+      .audit-panel {
+        display: none;
+        background: var(--dark-2);
+        border-bottom: 1px solid var(--dark-line);
+        padding: 24px var(--pad-x);
+      }
+      .audit-panel.is-open {
+        display: block;
+      }
+      .audit-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 14px;
+      }
+      .audit-item {
+        border-top: 2px solid var(--accent);
+        padding-top: 12px;
+      }
+      .audit-item h3 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        color: #fff;
+      }
+      .audit-item p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--dark-soft);
+      }
+
+      /* Sticky Athletic Navbar */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 120;
+        background: rgba(11, 12, 14, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--dark-line);
+      }
+      .header-inner {
+        padding: 14px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .brand-text {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 26px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--dark-soft);
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .header-phone {
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--dark-soft);
+      }
+      .header-phone:hover {
+        color: #fff;
+      }
+      .btn-accent {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--accent);
+        color: #fff;
+        padding: 12px 22px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border: 0;
+        cursor: pointer;
+        transition: background 150ms ease, transform 120ms ease;
+      }
+      .btn-accent:hover {
+        background: var(--accent-hover);
+      }
+      .btn-outline-light {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(11, 12, 14, 0.45);
+        color: #fff;
+        padding: 12px 22px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        cursor: pointer;
+        transition: background 150ms ease, border-color 150ms ease;
+      }
+      .btn-outline-light:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #fff;
+      }
+      .menu-btn {
+        all: unset;
+        display: none;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+      }
+      .mobile-drawer {
+        display: none;
+        padding: 16px var(--pad-x) 24px;
+        background: var(--dark-2);
+        border-top: 1px solid var(--dark-line);
+      }
+      .mobile-drawer.is-open {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .mobile-drawer a {
+        font-size: 15px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--dark-line);
+      }
+
+      /* Full-Bleed Athletic Hero */
+      .hero {
+        position: relative;
+        min-height: clamp(600px, 84vh, 840px);
+        display: flex;
+        align-items: flex-end;
+        padding: 48px var(--pad-x) 56px;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+        z-index: 0;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(11, 12, 14, 0.88) 0%, rgba(11, 12, 14, 0.56) 54%, rgba(11, 12, 14, 0.25) 100%),
+          linear-gradient(180deg, rgba(11, 12, 14, 0.25) 0%, rgba(11, 12, 14, 0.86) 100%);
+        z-index: 1;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+        gap: 32px;
+        align-items: end;
+      }
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #fff;
+        margin-bottom: 16px;
+      }
+      .hero-kicker-bar {
+        width: 28px;
+        height: 3px;
+        background: var(--accent);
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(56px, 8.2vw, 118px);
+        line-height: 0.91;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: #fff;
+        text-wrap: balance;
+      }
+      .hero h1 span {
+        color: var(--accent);
+      }
+      .hero-sub {
+        margin: 22px 0 30px;
+        font-size: clamp(16px, 1.35vw, 19px);
+        color: rgba(246, 247, 249, 0.86);
+        max-width: 640px;
+        line-height: 1.55;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero-status-box {
+        background: rgba(11, 12, 14, 0.78);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-left: 3px solid var(--accent);
+        padding: 20px 22px;
+      }
+      .live-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #38d375;
+      }
+      .live-dot.is-closed {
+        background: var(--accent);
+      }
+      .hero-status-box p {
+        margin: 0 0 6px;
+        font-size: 14px;
+        color: #fff;
+        font-weight: 500;
+      }
+      .hero-status-box .meta-small {
+        font-size: 13px;
+        color: var(--dark-soft);
+        margin: 0;
+      }
+
+      /* Athletic Stats Bar */
+      .stats-bar {
+        background: var(--dark-2);
+        border-top: 1px solid var(--dark-line);
+        border-bottom: 1px solid var(--dark-line);
+        padding: 28px var(--pad-x);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .stat-val {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(38px, 4vw, 54px);
+        line-height: 0.95;
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat-val span {
+        color: var(--accent);
+      }
+      .stat-label {
+        margin-top: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--dark-soft);
+      }
+
+      /* Section Helpers */
+      section {
+        scroll-margin-top: 72px;
+      }
+      .band-dark {
+        background: var(--dark);
+        color: var(--dark-ink);
+        padding: clamp(64px, 7.5vw, 108px) var(--pad-x);
+      }
+      .band-light {
+        background: var(--light);
+        color: var(--ink);
+        padding: clamp(64px, 7.5vw, 108px) var(--pad-x);
+      }
+      .sec-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: block;
+      }
+      .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: clamp(32px, 4vw, 48px);
+      }
+      .sec-head h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 0.94;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+      .sec-head p {
+        margin: 0;
+        font-size: 15.5px;
+        max-width: 480px;
+      }
+
+      /* Facility Visual Showcase (3 Big Real Photos) */
+      .facility-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .facility-card {
+        background: var(--dark-2);
+        border: 1px solid var(--dark-line);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .facility-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: #000;
+      }
+      .facility-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 400ms ease;
+      }
+      .facility-card:hover .facility-media img {
+        transform: scale(1.03);
+      }
+      .facility-num {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: rgba(11, 12, 14, 0.85);
+        color: #fff;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+        border-left: 3px solid var(--accent);
+      }
+      .facility-body {
+        padding: 22px 24px 26px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .facility-body h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 28px;
+        text-transform: uppercase;
+        line-height: 1;
+        color: #fff;
+      }
+      .facility-body p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--dark-soft);
+      }
+      .facility-meta {
+        padding-top: 14px;
+        border-top: 1px solid var(--dark-line);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #fff;
+      }
+      .photo-disclaimer {
+        margin: 18px 0 0;
+        font-size: 12px;
+        color: var(--dark-soft);
+      }
+
+      /* Programs Band */
+      .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .program-box {
+        background: var(--dark-2);
+        border: 1px solid var(--dark-line);
+        border-top: 3px solid var(--accent);
+        padding: 28px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .program-box h3 {
+        margin: 0 0 10px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 32px;
+        text-transform: uppercase;
+        line-height: 0.98;
+      }
+      .program-box p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--dark-soft);
+      }
+      .program-bullets {
+        list-style: none;
+        margin: 0;
+        padding: 16px 0 0;
+        border-top: 1px solid var(--dark-line);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 14px;
+        color: #fff;
+      }
+      .program-bullets li {
+        padding-left: 14px;
+        position: relative;
+      }
+      .program-bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 6px;
+        height: 2px;
+        background: var(--accent);
+      }
+
+      /* Coaches (High-Contrast Crisp Light Section) */
+      .filter-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .filter-btn {
+        background: var(--light-2);
+        border: 1px solid var(--light-line);
+        padding: 9px 16px;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease;
+      }
+      .filter-btn:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+      .filter-btn.is-active {
+        background: var(--dark);
+        border-color: var(--dark);
+        color: #fff;
+      }
+
+      .coach-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .coach-card {
+        background: var(--light-2);
+        border: 1px solid var(--light-line);
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .coach-card[hidden] {
+        display: none;
+      }
+      .coach-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .coach-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 32px;
+        line-height: 0.96;
+        text-transform: uppercase;
+      }
+      .coach-role {
+        margin-top: 4px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .coach-bio {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+      }
+      .coach-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding-top: 14px;
+        border-top: 1px solid var(--light-line);
+      }
+      .coach-creds {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .coach-btn {
+        background: var(--dark);
+        color: #fff;
+        border: 0;
+        padding: 9px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+      .coach-btn:hover {
+        background: var(--accent);
+      }
+
+      /* Testimonials Strip */
+      .quotes-strip {
+        margin-top: 56px;
+        padding-top: 44px;
+        border-top: 1px solid var(--light-line);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .quote-box {
+        border-left: 4px solid var(--accent);
+        padding-left: 20px;
+      }
+      .quote-box blockquote {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+      .quote-box figcaption {
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      /* Booking & Hours Band */
+      .booking-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      .hours-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      .hours-table tr {
+        border-bottom: 1px solid var(--dark-line);
+      }
+      .hours-table td {
+        padding: 11px 0;
+        font-size: 14.5px;
+      }
+      .hours-table td:last-child {
+        text-align: right;
+        font-weight: 600;
+        color: #fff;
+      }
+      .hours-table tr.is-today td {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .visit-detail {
+        padding: 20px 0;
+        border-top: 1px solid var(--dark-line);
+      }
+      .visit-detail h3 {
+        margin: 0 0 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .visit-detail p {
+        margin: 0;
+        font-size: 16px;
+        color: #fff;
+      }
+
+      .booking-panel {
+        background: var(--dark-2);
+        border: 1px solid var(--dark-line);
+        border-top: 4px solid var(--accent);
+        padding: clamp(24px, 3.5vw, 40px);
+      }
+      .booking-panel h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 40px;
+        text-transform: uppercase;
+        line-height: 0.95;
+      }
+      .booking-panel > p {
+        margin: 0 0 24px;
+        font-size: 14.5px;
+        color: var(--dark-soft);
+      }
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .field label {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dark-soft);
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        padding: 12px 13px;
+        background: var(--dark);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        font-size: 14.5px;
+      }
+      .field input:focus,
+      .field select:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+      .form-submit {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 14px;
+      }
+      .form-note {
+        margin: 12px 0 0;
+        font-size: 12.5px;
+        color: var(--dark-soft);
+      }
+      .form-success {
+        display: none;
+        padding: 22px;
+        background: var(--dark);
+        border: 1px solid var(--accent);
+      }
+      .form-success.is-visible {
+        display: block;
+      }
+      .form-success h4 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: 30px;
+        text-transform: uppercase;
+      }
+      .form-success p {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--dark-soft);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: #060708;
+        border-top: 1px solid var(--dark-line);
+        padding: 36px var(--pad-x);
+      }
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--dark-line);
+      }
+      .footer-bottom {
+        margin-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--dark-soft);
+      }
+
+      @media (max-width: 1040px) {
+        .hero-content,
+        .booking-grid,
+        .facility-grid,
+        .programs-grid {
+          grid-template-columns: 1fr;
+        }
+        .audit-grid,
+        .coach-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .nav-links,
+        .header-right {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .stats-bar {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .quotes-strip,
+        .form-row-2 {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          min-height: 580px;
+          padding-bottom: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Redesign Concept Bar -->
+    <div class="preview-bar" role="region" aria-label="Redesign preview banner">
+      <div class="preview-bar-inner">
+        <span><strong>Redesign Preview</strong> prepared for Evolve Personal Fitness (South Austin, TX)</span>
+        <div class="preview-bar-actions">
+          <button type="button" class="preview-toggle" id="auditToggle" aria-expanded="false" aria-controls="auditPanel">
+            See 4 fixes vs. current site
+          </button>
+          <a class="preview-credit" href="https://kimtaewoo.dev/en/">By Taewoo Kim</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="audit-panel" id="auditPanel" aria-hidden="true">
+      <strong style="font-size: 14px; color: #fff">What this redesign fixes compared to http://www.evolvepersonalfitness.com/</strong>
+      <div class="audit-grid">
+        <div class="audit-item">
+          <h3>01. HTTPS Security (No Browser Warning)</h3>
+          <p>Current site serves over plain HTTP, showing a "Not Secure" alert in Chrome and Safari before new clients read a line.</p>
+        </div>
+        <div class="audit-item">
+          <h3>02. Clean Navigation &amp; Copy</h3>
+          <p>Removed duplicated "Banner / Intro / Promo" Squarespace labels, 2015 copyright footer ("All Rights Reseved"), and copy typos.</p>
+        </div>
+        <div class="audit-item">
+          <h3>03. On-Page Free Session Booking</h3>
+          <p>Direct mobile-friendly assessment form with preferred coach selection and live Austin open/closed status.</p>
+        </div>
+        <div class="audit-item">
+          <h3>04. Fast Mobile Performance</h3>
+          <p>Lightweight static architecture tuned for 375px phones with click-to-call, Maps link, and zero horizontal overflow.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="Evolve Personal Fitness Home">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-text">EVOLVE</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#facility">Facility</a>
+          <a href="#programs">Programs</a>
+          <a href="#coaches">Coaches</a>
+          <a href="#visit">Hours &amp; Visit</a>
+        </nav>
+
+        <div class="header-right">
+          <a class="header-phone" href="tel:+15125181180">512-518-1180</a>
+          <a class="btn-accent" href="#book">Free Session</a>
+        </div>
+
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+          Menu
+        </button>
+      </div>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#facility">Facility</a>
+        <a href="#programs">Programs</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#visit">Hours &amp; Visit</a>
+        <a href="tel:+15125181180">Call 512-518-1180</a>
+        <a class="btn-accent" href="#book" style="text-align: center">Book Free Session</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Full-Bleed Athletic Hero -->
+      <section class="hero" id="top">
+        <img
+          class="hero-bg"
+          src="./hero-studio.jpg"
+          alt="Sunlit private personal training studio floor with power racks, barbells, and dumbbell wall"
+          width="1440"
+          height="810"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div>
+            <div class="hero-kicker">
+              <span class="hero-kicker-bar" aria-hidden="true"></span>
+              <span>South Austin Private Training Studio</span>
+            </div>
+            <h1>TRAIN PRIVATE.<br />BUILD <span>REAL</span> STRENGTH.</h1>
+            <p class="hero-sub">
+              Home of the Chris Protein Personal Training Team. Over 5,000 sq ft of private indoor floor, outdoor turf conditioning, recovery room, and 7 veteran coaches in South Austin.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-accent" href="#book">Book Your Free Session</a>
+              <a class="btn-outline-light" href="tel:+15125181180">Call 512-518-1180</a>
+            </div>
+          </div>
+
+          <div class="hero-status-box">
+            <div class="live-row">
+              <span class="live-dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statusText">Mon to Fri: 6am to 9pm CT</span>
+            </div>
+            <p>5716 W US Hwy 290, Suite 106, Austin</p>
+            <p class="meta-small">Complimentary first consultation &amp; movement assessment. Free on-site parking.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Strip -->
+      <div class="stats-bar" aria-label="Studio highlights">
+        <div>
+          <div class="stat-val">5,000<span>+</span></div>
+          <div class="stat-label">Sq ft indoor floor &amp; outdoor turf</div>
+        </div>
+        <div>
+          <div class="stat-val">10<span>+</span> YRS</div>
+          <div class="stat-label">Coaching South Austin clients</div>
+        </div>
+        <div>
+          <div class="stat-val">4.9<span>★</span></div>
+          <div class="stat-label">Google rating (38 local reviews)</div>
+        </div>
+        <div>
+          <div class="stat-val">7</div>
+          <div class="stat-label">Certified strength &amp; rehab coaches</div>
+        </div>
+      </div>
+
+      <!-- Facility Showcase -->
+      <section class="band-dark" id="facility">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">The Facility</span>
+            <h2>NO CROWDS. NO WAITING FOR RACKS.</h2>
+          </div>
+          <p style="color: var(--dark-soft)">
+            A private 5,000+ sq ft studio built strictly for personal training clients and veteran coaches, with full showers and easy parking off Highway 290.
+          </p>
+        </div>
+
+        <div class="facility-grid">
+          <article class="facility-card">
+            <div class="facility-media">
+              <img src="./hero-studio.jpg" alt="Indoor sunlit training floor with power racks and dumbbells" width="1440" height="810" loading="lazy" />
+              <span class="facility-num">01 / INDOOR</span>
+            </div>
+            <div class="facility-body">
+              <div>
+                <h3>Multi-Level Training Floor</h3>
+                <p>Climate-controlled private space with full-height front windows, natural light, classic strength racks, and state-of-the-art functional gear.</p>
+              </div>
+              <div class="facility-meta">Full-height windows / Free weights &amp; functional rigs</div>
+            </div>
+          </article>
+
+          <article class="facility-card">
+            <div class="facility-media">
+              <img src="./outdoor-turf.jpg" alt="Outdoor wooden training deck with turf track, push sled, and kettlebells" width="1100" height="825" loading="lazy" />
+              <span class="facility-num">02 / OUTDOOR</span>
+            </div>
+            <div class="facility-body">
+              <div>
+                <h3>Outdoor Deck &amp; Turf Space</h3>
+                <p>Take your conditioning outside on our training deck and dedicated turf grass lane for sled pushes, carries, and athletic agility drills.</p>
+              </div>
+              <div class="facility-meta">Dedicated turf strip / Sleds, kettlebells &amp; deck</div>
+            </div>
+          </article>
+
+          <article class="facility-card">
+            <div class="facility-media">
+              <img src="./recovery-room.jpg" alt="Athletic recovery room with compression boots, percussion massager, and foam rollers" width="1100" height="825" loading="lazy" />
+              <span class="facility-num">03 / RECOVERY</span>
+            </div>
+            <div class="facility-body">
+              <div>
+                <h3>Recovery Room &amp; Full Showers</h3>
+                <p>Reset between sessions with percussion massage, compression boots, licensed massage therapy, and updated men's and women's showers.</p>
+              </div>
+              <div class="facility-meta">Compression boots / Percussion tools / Full showers</div>
+            </div>
+          </article>
+        </div>
+        <p class="photo-disclaimer">
+          Concept studio photography shown for redesign preview; replaced with your real South Austin facility photos upon launch.
+        </p>
+      </section>
+
+      <!-- Training Programs -->
+      <section class="band-dark" id="programs" style="padding-top: 0">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">What We Coach</span>
+            <h2>PROGRAMS BUILT FOR REAL RESULTS.</h2>
+          </div>
+          <p style="color: var(--dark-soft)">
+            Every client starts with a free consultation and baseline assessment so your plan fits your body, injury history, and schedule.
+          </p>
+        </div>
+
+        <div class="programs-grid">
+          <article class="program-box">
+            <div>
+              <h3>1-on-1 Personal Training</h3>
+              <p>Hands-on coaching to master lifting mechanics, prevent injury, and push past plateaus with real accountability.</p>
+            </div>
+            <ul class="program-bullets">
+              <li>Sustainable fat loss &amp; toning</li>
+              <li>Progressive strength &amp; muscle gain</li>
+              <li>Private floor with zero gym intimidation</li>
+            </ul>
+          </article>
+
+          <article class="program-box">
+            <div>
+              <h3>Custom Plans &amp; Post-Rehab</h3>
+              <p>Individually engineered workout programming tailored to athletic goals, mobility limits, or post-injury recovery.</p>
+            </div>
+            <ul class="program-bullets">
+              <li>Movement &amp; mobility screening</li>
+              <li>Medical exercise &amp; post-rehab care</li>
+              <li>HIIT, functional &amp; outdoor turf conditioning</li>
+            </ul>
+          </article>
+
+          <article class="program-box">
+            <div>
+              <h3>Nutrition, Habits &amp; Recovery</h3>
+              <p>Support your work on the floor with practical nutrition guidance, daily habit tracking, and on-site bodywork.</p>
+            </div>
+            <ul class="program-bullets">
+              <li>Realistic nutrition &amp; habit coaching</li>
+              <li>Percussion &amp; compression recovery access</li>
+              <li>Yoga &amp; licensed massage therapy (LMT)</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Coaches Roster (High Contrast Light) -->
+      <section class="band-light" id="coaches">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">Your Coaches</span>
+            <h2>7 VETERAN FITNESS PROFESSIONALS.</h2>
+          </div>
+          <p style="color: var(--ink-soft)">
+            Pick a specialist below or let us match you during your complimentary first assessment.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter coaches by specialty">
+          <button type="button" class="filter-btn is-active" data-filter="all">All (7)</button>
+          <button type="button" class="filter-btn" data-filter="strength">Strength &amp; Physique</button>
+          <button type="button" class="filter-btn" data-filter="rehab">Mobility &amp; Post-Rehab</button>
+          <button type="button" class="filter-btn" data-filter="recovery">Yoga &amp; Recovery</button>
+        </div>
+
+        <div class="coach-grid">
+          <article class="coach-card" data-tags="strength">
+            <div>
+              <div class="coach-top">
+                <div>
+                  <h3 class="coach-name">Chris Protein</h3>
+                  <div class="coach-role">Owner &amp; Head Coach</div>
+                </div>
+              </div>
+              <p class="coach-bio" style="margin-top: 12px">
+                Physique competitor and owner of Evolve Personal Fitness. Designs science-backed programs for fat loss, muscle gain, and long-term physique transformation.
+              </p>
+            </div>
+            <div class="coach-foot">
+              <span class="coach-creds">ISSA, NASM, PPSC / Bodybuilding.com, Ironman</span>
+              <button type="button" class="coach-btn" data-coach="Chris Protein">Train with Chris</button>
+            </div>
+          </article>
+
+          <article class="coach-card" data-tags="strength rehab">
+            <div>
+              <h3 class="coach-name">Emory Blake</h3>
+              <div class="coach-role">Former NFL Player / Athletic Strength</div>
+              <p class="coach-bio" style="margin-top: 12px">
+                Local Austinite, former NFL player, and National Collegiate Champion bringing pro-level discipline and approachable strength training to clients at every level.
+              </p>
+            </div>
+            <div class="coach-foot">
+              <span class="coach-creds">NASM Certified Personal Trainer / Former NFL</span>
+              <button type="button" class="coach-btn" data-coach="Emory Blake">Train with Emory</button>
+            </div>
+          </article>
+
+          <article class="coach-card" data-tags="rehab strength">
+            <div>
+              <h3 class="coach-name">Alyse Kelly</h3>
+              <div class="coach-role">Medical Exercise &amp; 15+ Yrs S&amp;C</div>
+              <p class="coach-bio" style="margin-top: 12px">
+                Over 15 years in strength and conditioning backed by a kinesiology degree specializing in athletic healthcare and certified medical exercise.
+              </p>
+            </div>
+            <div class="coach-foot">
+              <span class="coach-creds">Certified Medical Exercise Specialist / Kinesiology</span>
+              <button type="button" class="coach-btn" data-coach="Alyse Kelly">Train with Alyse</button>
+            </div>
+          </article>
+
+          <article class="coach-card" data-tags="strength rehab">
+            <div>
+              <h3 class="coach-name">Eric Davis</h3>
+              <div class="coach-role">Conquer the Bar Fitness</div>
+              <p class="coach-bio" style="margin-top: 12px">
+                Removes the guesswork from gaining muscle, weight loss, HIIT, mobility, flexibility, and post-rehab transitions with structured assessments.
+              </p>
+            </div>
+            <div class="coach-foot">
+              <span class="coach-creds">Strength / HIIT / Post-Rehab &amp; Mobility</span>
+              <button type="button" class="coach-btn" data-coach="Eric Davis">Train with Eric</button>
+            </div>
+          </article>
+
+          <article class="coach-card" data-tags="strength rehab">
+            <div>
+              <h3 class="coach-name">Corey Springer</h3>
+              <div class="coach-role">Exercise Science Coach</div>
+              <p class="coach-bio" style="margin-top: 12px">
+                Combines formal degrees in health studies and exercise science with versatile personal training tailored to sustainable everyday strength.
+              </p>
+            </div>
+            <div class="coach-foot">
+              <span class="coach-creds">ACE Certified / B.A.S. Health / A.A.S. Exercise Science</span>
+              <button type="button" class="coach-btn" data-coach="Corey Springer">Train with Corey</button>
+            </div>
+          </article>
+
+          <article class="coach-card" data-tags="strength rehab">
+            <div>
+              <h3 class="coach-name">Andy Rivadeniera</h3>
+              <div class="coach-role">Swift Fit Personal Training</div>
+              <p class="coach-bio" style="margin-top: 12px">
+                Hybrid functional training, HIIT resistance, circuit conditioning, and balance work for fat loss, everyday stamina, or obstacle race prep.
+              </p>
+            </div>
+            <div class="coach-foot">
+              <span class="coach-creds">Functional / Resistance / Mobility &amp; Balance</span>
+              <button type="button" class="coach-btn" data-coach="Andy Rivadeniera">Train with Andy</button>
+            </div>
+          </article>
+
+          <article class="coach-card" data-tags="recovery rehab">
+            <div>
+              <h3 class="coach-name">Jeannine</h3>
+              <div class="coach-role">Training, Yoga &amp; Licensed Massage (LMT)</div>
+              <p class="coach-bio" style="margin-top: 12px">
+                Fine-tunes fitness around real-life obstacles, pairing personalized training and yoga with deep therapeutic massage and corrective muscle work.
+              </p>
+            </div>
+            <div class="coach-foot">
+              <span class="coach-creds">Licensed Massage Therapist (LMT) / Yoga / Nutrition</span>
+              <button type="button" class="coach-btn" data-coach="Jeannine">Train with Jeannine</button>
+            </div>
+          </article>
+
+          <article class="coach-card" data-tags="all-only" style="background: var(--dark); color: #fff; border-color: var(--dark)">
+            <div>
+              <div class="coach-role" style="margin-top: 0">Not sure where to start?</div>
+              <h3 class="coach-name" style="margin-top: 8px; color: #fff">GET MATCHED FOR FREE</h3>
+              <p class="coach-bio" style="margin-top: 12px; color: var(--dark-soft)">
+                Tell us your goal, injury history, and preferred schedule. We pair you with the right coach for a complimentary 1-on-1 movement assessment.
+              </p>
+            </div>
+            <div class="coach-foot" style="border-top-color: var(--dark-line)">
+              <span class="coach-creds" style="color: var(--dark-soft)">No contracts / Free first visit</span>
+              <a class="btn-accent" href="#book" style="padding: 9px 14px; font-size: 12px">Match Me Now</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="quotes-strip" aria-label="Client testimonials">
+          <figure class="quote-box" style="margin: 0">
+            <blockquote>"I have been working with Evolve for almost a year now and have never felt better. I couldn't have done it without you, THANK YOU!"</blockquote>
+            <figcaption>John / Austin, TX</figcaption>
+          </figure>
+          <figure class="quote-box" style="margin: 0">
+            <blockquote>"Personal trainers have been a part of my life for years now and I am just now seeing the benefit. Evolve adds the personal attention I needed."</blockquote>
+            <figcaption>Nicole / Austin, TX</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Visit + Free Session Form -->
+      <section class="band-dark" id="visit">
+        <div class="booking-grid">
+          <div>
+            <span class="sec-eyebrow">Location &amp; Hours</span>
+            <h2 style="margin: 0 0 28px; font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 4.8vw, 62px); line-height: 0.94; text-transform: uppercase">
+              VISIT SOUTH AUSTIN'S PRIVATE STUDIO.
+            </h2>
+
+            <div class="visit-detail">
+              <h3>Studio Address</h3>
+              <p>5716 West Highway 290, Suite 106<br />Austin, TX 78735</p>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--dark-soft)">
+                Plenty of free on-site parking.
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Evolve+Personal+Fitness+5716+West+Highway+290+Suite+106+Austin+TX+78735"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: var(--accent); font-weight: 600; margin-left: 6px; text-decoration: underline"
+                  >Get Directions</a
+                >
+              </p>
+            </div>
+
+            <div class="visit-detail">
+              <h3>Hours of Operation</h3>
+              <table class="hours-table" id="hoursTable">
+                <tbody>
+                  <tr data-days="1,2,3,4,5">
+                    <td>Monday to Friday</td>
+                    <td>6:00 AM to 9:00 PM</td>
+                  </tr>
+                  <tr data-days="6">
+                    <td>Saturday</td>
+                    <td>6:00 AM to 8:00 PM</td>
+                  </tr>
+                  <tr data-days="0">
+                    <td>Sunday</td>
+                    <td>12:00 PM to 8:00 PM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="visit-detail">
+              <h3>Direct Desk</h3>
+              <p>
+                <a href="tel:+15125181180" style="font-weight: 700">512-518-1180</a><br />
+                <a href="mailto:evolvepersonalfitness@gmail.com" style="font-size: 14.5px; color: var(--dark-soft)">evolvepersonalfitness@gmail.com</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="booking-panel" id="book">
+            <span class="sec-eyebrow">Complimentary First Visit</span>
+            <h3>BOOK YOUR FREE SESSION</h3>
+            <p>Start with a free 1-on-1 consultation, movement assessment, and customized training plan with zero pressure.</p>
+
+            <form id="bookingForm" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fName">Your Name</label>
+                  <input id="fName" name="name" type="text" placeholder="Alex Rivera" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="fPhone">Phone or Email</label>
+                  <input id="fPhone" name="contact" type="text" placeholder="512-555-0192" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fGoal">Primary Goal</label>
+                  <select id="fGoal" name="goal">
+                    <option value="Fat Loss & Conditioning">Fat Loss &amp; Conditioning</option>
+                    <option value="Strength & Muscle Gain">Strength &amp; Muscle Gain</option>
+                    <option value="Mobility & Post-Rehab">Mobility &amp; Post-Rehab</option>
+                    <option value="Nutrition & Recovery">Nutrition &amp; Recovery</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fCoach">Preferred Coach</label>
+                  <select id="fCoach" name="coach">
+                    <option value="Match me with the best fit">Match me with the best fit</option>
+                    <option value="Chris Protein">Chris Protein</option>
+                    <option value="Emory Blake">Emory Blake</option>
+                    <option value="Alyse Kelly">Alyse Kelly</option>
+                    <option value="Eric Davis">Eric Davis</option>
+                    <option value="Corey Springer">Corey Springer</option>
+                    <option value="Andy Rivadeniera">Andy Rivadeniera</option>
+                    <option value="Jeannine">Jeannine</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fTime">Preferred Time</label>
+                <select id="fTime" name="time">
+                  <option value="Early Morning (6am to 9am)">Early Morning (6am to 9am)</option>
+                  <option value="Midday (9am to 4pm)">Midday (9am to 4pm)</option>
+                  <option value="Evening (4pm to 9pm)">Evening (4pm to 9pm)</option>
+                  <option value="Weekend">Weekend</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-accent form-submit">Claim Free Session</button>
+              <p class="form-note">
+                Prefer to call? Reach the studio desk directly at <a href="tel:+15125181180" style="color: #fff; text-decoration: underline">512-518-1180</a>.
+              </p>
+            </form>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <h4>Free Session Preview Submitted</h4>
+              <p id="successSummary"></p>
+              <p style="font-size: 12.5px">
+                Preview note: on launch, this form routes directly to evolvepersonalfitness@gmail.com, SMS notifications, or ChrisProtein.com booking.
+              </p>
+              <button type="button" class="btn-outline-light" id="resetFormBtn">Submit Another Preview</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-text">EVOLVE PERSONAL FITNESS</span>
+        </div>
+        <div style="font-size: 13.5px; color: var(--dark-soft)">
+          5716 W US Hwy 290 Suite 106, Austin, TX 78735 / 512-518-1180
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright 2026 Evolve Personal Fitness. Concept Redesign Preview (sample photography).</span>
+        <span>Prepared by <a href="https://kimtaewoo.dev/en/" style="color: #fff; text-decoration: underline">Taewoo Kim</a></span>
+      </div>
+    </footer>
+
+    <script>
+      const auditToggle = document.getElementById("auditToggle");
+      const auditPanel = document.getElementById("auditPanel");
+      auditToggle?.addEventListener("click", () => {
+        const open = auditPanel.classList.toggle("is-open");
+        auditToggle.setAttribute("aria-expanded", String(open));
+        auditPanel.setAttribute("aria-hidden", String(!open));
+        auditToggle.textContent = open ? "Hide comparison" : "See 4 fixes vs. current site";
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      menuBtn?.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.textContent = open ? "Close" : "Menu";
+      });
+      mobileDrawer?.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "Menu";
+        });
+      });
+
+      const coachCards = Array.from(document.querySelectorAll(".coach-card"));
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+          coachCards.forEach((card) => {
+            const tags = (card.getAttribute("data-tags") || "").split(" ");
+            card.hidden = filter !== "all" && !tags.includes(filter);
+          });
+        });
+      });
+
+      const coachSelect = document.getElementById("fCoach");
+      document.querySelectorAll(".coach-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const name = btn.getAttribute("data-coach");
+          if (coachSelect && name) coachSelect.value = name;
+          document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("fName")?.focus(), 450);
+        });
+      });
+
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Chicago",
+          weekday: "short",
+          hour: "numeric",
+          minute: "numeric",
+          hour12: false,
+        }).formatToParts(new Date());
+        const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const day = dayMap[map.weekday];
+        const hour = parseInt(map.hour, 10) + parseInt(map.minute, 10) / 60;
+        let openH = 6,
+          closeH = 21,
+          closeLabel = "9pm";
+        if (day === 6) {
+          openH = 6;
+          closeH = 20;
+          closeLabel = "8pm";
+        } else if (day === 0) {
+          openH = 12;
+          closeH = 20;
+          closeLabel = "8pm";
+        }
+        const isOpen = hour >= openH && hour < closeH;
+        const dot = document.getElementById("statusDot");
+        const txt = document.getElementById("statusText");
+        if (dot && txt) {
+          dot.classList.toggle("is-closed", !isOpen);
+          txt.textContent = isOpen
+            ? "Open now in Austin (until " + closeLabel + " CT)"
+            : "Closed now in Austin (opens " + (day === 6 ? "Sun 12pm" : "6am") + " CT)";
+        }
+        document.querySelectorAll("#hoursTable tr").forEach((tr) => {
+          const days = (tr.getAttribute("data-days") || "").split(",").map(Number);
+          if (days.includes(day)) tr.classList.add("is-today");
+        });
+      } catch {}
+
+      const form = document.getElementById("bookingForm");
+      const successBox = document.getElementById("formSuccess");
+      const successSummary = document.getElementById("successSummary");
+      const resetBtn = document.getElementById("resetFormBtn");
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("fName").value.trim() || "Guest";
+        const contact = document.getElementById("fPhone").value.trim();
+        if (!contact) {
+          document.getElementById("fPhone").focus();
+          return;
+        }
+        const goal = document.getElementById("fGoal").value;
+        const coach = document.getElementById("fCoach").value;
+        const time = document.getElementById("fTime").value;
+        successSummary.textContent =
+          name +
+          " (" +
+          contact +
+          ") requested a free " +
+          goal +
+          " session with " +
+          coach +
+          " (" +
+          time +
+          ").";
+        form.style.display = "none";
+        successBox.classList.add("is-visible");
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        form.reset();
+        form.style.display = "block";
+        successBox.classList.remove("is-visible");
+      });
+    </script>
+  </body>
+</html>
