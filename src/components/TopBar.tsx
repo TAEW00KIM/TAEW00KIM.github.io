@@ -80,6 +80,7 @@ export default function TopBar() {
               <a key={id} className={active === id ? "navlink is-active" : "navlink"} href={`#${id}`} aria-current={active === id ? "true" : undefined}>{text}</a>
             ) : null,
           )}
+          <a href="/lab/" hrefLang="en">Lab</a>
           <a href={ui.langLinkHref} hrefLang={ui.lang === "en" ? "ko" : "en"}>{ui.langLinkLabel}</a>
           <ThemeToggle />
         </nav>

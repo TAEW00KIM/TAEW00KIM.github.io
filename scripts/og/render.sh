@@ -3,8 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-for lang in ko en; do
-  out="public/og.png"; [ "$lang" = en ] && out="public/og-en.png"
+for lang in ko en lab; do
+  out="public/og.png"
+  [ "$lang" = en ] && out="public/og-en.png"
+  [ "$lang" = lab ] && out="public/og-lab.png"
   "$chrome" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
     --window-size=1200,630 --virtual-time-budget=8000 \
     --screenshot="$PWD/$out" "file://$PWD/scripts/og/card.html?lang=$lang" 2>/dev/null

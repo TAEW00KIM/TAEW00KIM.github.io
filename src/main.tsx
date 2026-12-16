@@ -1,18 +1,24 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
-import { data, DataProvider } from "./i18n";
+import LabApp from "./lab/LabApp";
+import { labMeta } from "./lab/labData";
+import { data, DataProvider, isLab } from "./i18n";
 import "./styles.css";
 
-document.documentElement.lang = data.ui.lang;
-document.title = data.ui.docTitle;
-document.querySelector('meta[name="description"]')?.setAttribute("content", data.ui.description);
+const labMode = isLab();
+
+document.documentElement.lang = labMode ? "en" : data.ui.lang;
+document.title = labMode ? labMeta.title : data.ui.docTitle;
+document
+  .querySelector('meta[name="description"]')
+  ?.setAttribute("content", labMode ? labMeta.description : data.ui.description);
 
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>
     <DataProvider value={data}>
-      <App />
+      {labMode ? <LabApp /> : <App />}
     </DataProvider>
   </StrictMode>
 );

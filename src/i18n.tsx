@@ -4,7 +4,10 @@ import * as en from "./data.en";
 
 export type Data = typeof ko;
 
-export const isEnglish = () => typeof location !== "undefined" && location.pathname.startsWith("/en");
+export const isLab = () => typeof location !== "undefined" && (location.pathname === "/lab" || location.pathname.startsWith("/lab/"));
+
+export const isEnglish = () =>
+  typeof location !== "undefined" && (location.pathname.startsWith("/en") || isLab());
 
 export const data: Data = isEnglish() ? (en as Data) : ko;
 

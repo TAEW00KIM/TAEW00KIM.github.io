@@ -7,7 +7,8 @@ import { pathToFileURL } from "node:url";
 import path from "node:path";
 
 const ORIGIN = "https://kimtaewoo.dev";
-const { render, datasets } = await import(pathToFileURL(path.resolve("dist-server/entry-server.js")).href);
+const LAB_URL = `${ORIGIN}/lab/`;
+const { render, renderLab, datasets, labData } = await import(pathToFileURL(path.resolve("dist-server/entry-server.js")).href);
 
 const today = new Date().toISOString().slice(0, 10);
 let lastmod = today;
@@ -145,8 +146,86 @@ function page(lang) {
 }
 
 mkdirSync("dist/en", { recursive: true });
+mkdirSync("dist/lab", { recursive: true });
 writeFileSync("dist/index.html", page("ko"));
 writeFileSync("dist/en/index.html", page("en"));
+
+function buildLabLd() {
+  const personId = `${ORIGIN}/#person`;
+  const collectionPage = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: labData.meta.shortTitle,
+    url: LAB_URL,
+    inLanguage: "en",
+    dateModified: modifiedAt,
+    description: labData.meta.description,
+    isPartOf: { "@type": "WebSite", name: "Kim Taewoo", url: `${ORIGIN}/` },
+    author: { "@id": personId, "@type": "Person", name: labData.meta.authorName, url: `${ORIGIN}/en/` },
+    mainEntity: {
+      "@type": "WebApplication",
+      name: labData.meta.shortTitle,
+      url: LAB_URL,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript for interactive simulations; full notes prerendered in HTML.",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@id": personId },
+      featureList: [
+        "Layout Shift (CLS) and GraphQL Alias Batching simulator",
+        "AI / Vibe-Coded MVP bug rescue inspector with live preview and code diffs",
+        "1,500-row dependency-free virtualized table with Cmd+K command palette",
+      ],
+    },
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/en/` },
+      { "@type": "ListItem", position: 2, name: labData.meta.shortTitle, item: LAB_URL },
+    ],
+  };
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: labData.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+  return [collectionPage, breadcrumb, faq];
+}
+
+function labPage() {
+  let html = base;
+  const swaps = [
+    ['<html lang="ko">', '<html lang="en">'],
+    [/<title>[^<]*<\/title>/, `<title>${esc(labData.meta.title)}</title>`],
+    [/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(labData.meta.description)}" />`],
+    [/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(labData.meta.title)}" />`],
+    [/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(labData.meta.ogDescription)}" />`],
+    [/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${LAB_URL}" />`],
+    [/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ORIGIN}/og-lab.png" />`],
+    [/<meta property="og:image:alt" content="[^"]*" \/>/, '<meta property="og:image:alt" content="Frontend Engineering Lab by Kim Taewoo" />'],
+    [/<meta property="og:locale" content="[^"]*" \/>/, '<meta property="og:locale" content="en_US" />'],
+  ];
+  for (const [from, to] of swaps) html = sub(html, from, to);
+  const head = [
+    `    <meta name="twitter:title" content="${esc(labData.meta.title)}" />`,
+    `    <meta name="twitter:description" content="${esc(labData.meta.ogDescription)}" />`,
+    `    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
+    `    <link rel="canonical" href="${LAB_URL}" />`,
+    verification,
+    ...buildLabLd().map((o) => `    <script type="application/ld+json">${jsonLd(o)}</script>`),
+  ].join("\n");
+  html = sub(html, "</head>", `${head}\n  </head>`);
+  html = sub(html, '<div id="root"></div>', `<div id="root">${renderLab()}</div>`);
+  return html;
+}
+
+writeFileSync("dist/lab/index.html", labPage());
 
 // robots.txt: edit this list to add or remove bots. Each bot gets its own group with Allow: /.
 const botSections = [
@@ -206,9 +285,10 @@ const alt = [
   `    <xhtml:link rel="alternate" hreflang="x-default" href="${url("ko")}" />`,
 ].join("\n");
 const entry = (l) => `  <url>\n    <loc>${url(l)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alt}\n  </url>`;
+const labEntry = `  <url>\n    <loc>${LAB_URL}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
 writeFileSync(
   "dist/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entry("ko")}\n${entry("en")}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entry("ko")}\n${entry("en")}\n${labEntry}\n</urlset>\n`,
 );
 
 // llms.txt
@@ -236,6 +316,7 @@ function llms(lang) {
   lines.push(
     `## ${ko ? "링크" : "Links"}`,
     "",
+    `- [${ko ? "Frontend Engineering Lab (영문 인터랙티브 데모)" : "Frontend Engineering Lab (interactive demos)"}](${LAB_URL})`,
     `- [${ko ? "English" : "한국어"}](${url(ko ? "en" : "ko")})`,
     `- [${d.resume.pdfLabel}](${ORIGIN}${d.site.resumePdf})`,
     `- [GitHub](${d.site.github})`,
@@ -245,4 +326,33 @@ function llms(lang) {
 }
 writeFileSync("dist/llms.txt", llms("ko"));
 writeFileSync("dist/en/llms.txt", llms("en"));
+
+function labLlms() {
+  const lines = [
+    `# ${labData.meta.shortTitle} (${labData.meta.authorName})`,
+    "",
+    `> ${labData.meta.description}`,
+    "",
+    `Canonical URL: ${LAB_URL}`,
+    "",
+    "## Live Experiments",
+    "",
+    "- [Experiment 01: Layout Shift & GraphQL Alias Batching Lab](https://kimtaewoo.dev/lab/#cls-lab): Interactive reproduction modeled on Vling search performance fixes (sandbox: CLS 0.246 to 0.003 via absolute slot keys, 10 to 20 per-scroll requests batched to 2 per 10 cards via standard GraphQL aliases, sort skeleton delay 2,194ms to 40ms).",
+    "- [Experiment 02: Vibe-Coded MVP Bug Rescue Inspector](https://kimtaewoo.dev/lab/#mvp-rescue): Live component preview and code diff inspector covering mobile horizontal overflow, duplicate checkout submission locks, SSR hydration mismatches, and client-only auth guard flashes.",
+    "- [Experiment 03: 1,500-Row Virtualized Table & Command Palette](https://kimtaewoo.dev/lab/#virtual-bench): Dependency-free windowed table virtualizer with Cmd+K command palette, real browser frame commit timing, and toggleable naive vs virtualized DOM comparison.",
+    "",
+    "## Engineering Notes & FAQ",
+    "",
+    ...labData.faqs.flatMap((item) => [`### ${item.question}`, "", item.answer, ""]),
+    "## Links",
+    "",
+    `- [English Portfolio](${ORIGIN}/en/)`,
+    `- [Korean Portfolio](${ORIGIN}/)`,
+    `- [GitHub](${labData.meta.github})`,
+    `- Email: ${labData.meta.email}`,
+    "",
+  ];
+  return lines.join("\n");
+}
+writeFileSync("dist/lab/llms.txt", labLlms());
 console.log(`prerender: ok (lastmod ${lastmod})`);
