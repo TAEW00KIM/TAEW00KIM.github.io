@@ -1,6 +1,7 @@
 // Runs after `vite build` and `vite build --ssr`. Writes prerendered ko (dist/index.html) and en (dist/en/index.html)
 // pages with per-language head tags and JSON-LD, plus robots.txt, sitemap.xml and llms.txt files.
 // Every fact in JSON-LD and llms.txt comes from the data modules.
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
@@ -35,6 +36,10 @@ const sub = (html, from, to) => {
 const url = (lang) => (lang === "en" ? `${ORIGIN}/en/` : `${ORIGIN}/`);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const jsonLd = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
+const ogImageUrl = (filename) => {
+  const hash = createHash("sha256").update(readFileSync(path.resolve("public", filename))).digest("hex").slice(0, 8);
+  return `${ORIGIN}/${filename}?v=${hash}`;
+};
 
 function projectsInOrder(d) {
   const byId = new Map(d.projects.map((p) => [p.id, p]));
@@ -108,6 +113,8 @@ const verification = Object.entries(siteVerification)
 function page(lang) {
   const d = datasets[lang];
   let html = base;
+  const ogImg = ogImageUrl(lang === "en" ? "og-en.png" : "og.png");
+  const ogImgAlt = lang === "en" ? "Kim Taewoo, Full-stack Engineer" : "김태우, 풀스택 개발자";
   if (lang === "en") {
     const og = {
       desc: "I build and run services that real users rely on.",
@@ -118,20 +125,24 @@ function page(lang) {
       [/<meta property="og:title" content="[^"]*" \/>/, '<meta property="og:title" content="Kim Taewoo | Full-stack Engineer" />'],
       [/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${og.desc}" />`],
       [/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url("en")}" />`],
-      [/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ORIGIN}/og-en.png" />`],
-      [/<meta property="og:image:alt" content="[^"]*" \/>/, '<meta property="og:image:alt" content="Kim Taewoo, Full-stack Engineer" />'],
+      [/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ogImg}" />`],
+      [/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${ogImgAlt}" />`],
       [/<meta property="og:locale" content="[^"]*" \/>/, '<meta property="og:locale" content="en_US" />'],
     ];
     for (const [from, to] of swaps) html = sub(html, from, to);
   } else {
     html = sub(html, /<title>[^<]*<\/title>/, `<title>${esc(d.ui.docTitle)}</title>`);
+    html = sub(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ogImg}" />`);
   }
   const ogTitle = html.match(/<meta property="og:title" content="([^"]*)" \/>/)?.[1];
   const ogDesc = html.match(/<meta property="og:description" content="([^"]*)" \/>/)?.[1];
   if (!ogTitle || !ogDesc) throw new Error("prerender: og tags not found");
   const head = [
+    `    <meta property="og:image:type" content="image/png" />`,
     `    <meta name="twitter:title" content="${ogTitle}" />`,
     `    <meta name="twitter:description" content="${ogDesc}" />`,
+    `    <meta name="twitter:image" content="${ogImg}" />`,
+    `    <meta name="twitter:image:alt" content="${ogImgAlt}" />`,
     `    <meta name="robots" content="index, follow, max-image-preview:large" />`,
     `    <link rel="canonical" href="${url(lang)}" />`,
     `    <link rel="alternate" hreflang="ko" href="${url("ko")}" />`,
@@ -200,6 +211,8 @@ function buildLabLd() {
 
 function labPage() {
   let html = base;
+  const ogImg = ogImageUrl("og-lab.png");
+  const ogImgAlt = "Frontend Engineering Lab by Kim Taewoo";
   const swaps = [
     ['<html lang="ko">', '<html lang="en">'],
     [/<title>[^<]*<\/title>/, `<title>${esc(labData.meta.title)}</title>`],
@@ -207,14 +220,17 @@ function labPage() {
     [/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(labData.meta.title)}" />`],
     [/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(labData.meta.ogDescription)}" />`],
     [/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${LAB_URL}" />`],
-    [/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ORIGIN}/og-lab.png" />`],
-    [/<meta property="og:image:alt" content="[^"]*" \/>/, '<meta property="og:image:alt" content="Frontend Engineering Lab by Kim Taewoo" />'],
+    [/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ogImg}" />`],
+    [/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${ogImgAlt}" />`],
     [/<meta property="og:locale" content="[^"]*" \/>/, '<meta property="og:locale" content="en_US" />'],
   ];
   for (const [from, to] of swaps) html = sub(html, from, to);
   const head = [
+    `    <meta property="og:image:type" content="image/png" />`,
     `    <meta name="twitter:title" content="${esc(labData.meta.title)}" />`,
     `    <meta name="twitter:description" content="${esc(labData.meta.ogDescription)}" />`,
+    `    <meta name="twitter:image" content="${ogImg}" />`,
+    `    <meta name="twitter:image:alt" content="${ogImgAlt}" />`,
     `    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `    <link rel="canonical" href="${LAB_URL}" />`,
     verification,
