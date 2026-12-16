@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Project } from "../data";
 import * as enData from "../data.en";
 import { Magnetic } from "./Magnetic";
@@ -7,80 +7,129 @@ import { RichText } from "./RichText";
 import { formatSeoulTime } from "./tactile";
 import "./en.css";
 
-interface FeaturedPreview {
+interface FeaturedWork {
   id: string;
+  index: string;
   shortTitle: string;
   discipline: string;
+  year: string;
   metric: string;
-  bg: string;
+  metricDetail: string;
+  surface: string;
   image?: string;
+  imageFit?: "cover" | "contain";
 }
 
-const FEATURED_PREVIEWS: FeaturedPreview[] = [
+const FEATURED_WORKS: FeaturedWork[] = [
   {
     id: "vling-perf",
+    index: "01",
     shortTitle: "Vling Performance",
-    discipline: "Frontend & Web Vitals",
-    metric: "CLS 0.246 → 0.003",
-    bg: "#dfe2e6",
+    discipline: "Web Vitals & Layout Stability",
+    year: "2026",
+    metric: "CLS 0.246 -> 0.003",
+    metricDetail: "Measured on staging search page",
+    surface: "#E9E7E1",
     image: "/vling-video-search@2x.webp",
+    imageFit: "cover",
   },
   {
     id: "vling-search",
+    index: "02",
     shortTitle: "Vling Search Redesign",
-    discipline: "Next.js & GraphQL",
+    discipline: "Next.js & GraphQL Alias Batching",
+    year: "2026",
     metric: "2 req / 10 cards",
-    bg: "#d9dee3",
+    metricDetail: "Consolidated per-card video queries",
+    surface: "#E4E5E2",
     image: "/vling-channel-search@2x.webp",
+    imageFit: "cover",
   },
   {
     id: "manager-desktop",
-    shortTitle: "Hufscheer Manager",
-    discipline: "Product & Real-time Web",
+    index: "03",
+    shortTitle: "Hufscheer Live",
+    discipline: "Real-time Web & Operations",
+    year: "2026",
     metric: "97.3% desktop records",
-    bg: "#e3e5e2",
+    metricDetail: "~210K GA views, ~7.6K active users",
+    surface: "#E7E6E0",
     image: "/hufscheer-cheer.png",
+    imageFit: "contain",
   },
   {
     id: "history-mcp",
+    index: "04",
     shortTitle: "History MCP Search",
-    discipline: "AI Pipeline & Hybrid Search",
+    discipline: "Hybrid BM25 + Vector Pipeline",
+    year: "2026",
     metric: "~540K indexed records",
-    bg: "#23252a",
+    metricDetail: "Private MCP server across sessions & commits",
+    surface: "#151514",
   },
   {
     id: "hanpan",
+    index: "05",
     shortTitle: "Hanpan iOS",
     discipline: "SwiftUI, Security & QA Gate",
-    metric: "App Store 1.0 / 13 → 0",
-    bg: "#26282d",
+    year: "2026",
+    metric: "App Store 1.0",
+    metricDetail: "13 audit findings closed to 0 before release",
+    surface: "#1A1917",
     image: "/hufscheer-timeline.png",
+    imageFit: "contain",
   },
 ];
+
+const HERO_METRICS = [
+  {
+    value: "0.003",
+    delta: "from 0.246 CLS",
+    label: "Vling staging search layout stability",
+  },
+  {
+    value: "210K+",
+    delta: "~7.6K active users",
+    label: "Hufscheer live GA views (Jan - Nov 2026)",
+  },
+  {
+    value: "540K",
+    delta: "BM25 + vector",
+    label: "Indexed records in personal History MCP",
+  },
+];
+
+function SlotText({ label }: { label: string }) {
+  return (
+    <span className="ktw-slot" aria-hidden="true">
+      <span className="ktw-slot-inner">
+        <span>{label}</span>
+        <span>{label}</span>
+      </span>
+    </span>
+  );
+}
 
 export default function EnPortfolio() {
   const { site, hero, experience, projects, resume } = enData;
   const byId = new Map(projects.map((p) => [p.id, p]));
-  const featuredIds = new Set(FEATURED_PREVIEWS.map((f) => f.id));
+  const featuredIds = new Set(FEATURED_WORKS.map((f) => f.id));
   const extraProjects = projects.filter((p) => !featuredIds.has(p.id));
 
   const [seoulTime, setSeoulTime] = useState("");
-  const [showFloatingMenu, setShowFloatingMenu] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(0);
   const [showArchive, setShowArchive] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
-
-  // Floating cursor-following work preview (Dennis signature)
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
-  const floatRef = useRef<HTMLDivElement | null>(null);
-  const cursorRef = useRef<HTMLDivElement | null>(null);
-  const posRef = useRef({ x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0 });
 
   const workExp = experience.tabs.find((t) => t.id === "work");
   const eduExp = experience.tabs.find((t) => t.id === "edu");
   const actExp = experience.tabs.find((t) => t.id === "activity");
   const awardExp = experience.tabs.find((t) => t.id === "award");
+  const activeWork = FEATURED_WORKS[activeIdx] ?? FEATURED_WORKS[0];
+  const activeProject = byId.get(activeWork.id) ?? null;
 
   useEffect(() => {
     const tick = () => setSeoulTime(formatSeoulTime(new Date()));
@@ -90,7 +139,11 @@ export default function EnPortfolio() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setShowFloatingMenu(window.scrollY > 320);
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      setScrollPct(Math.min(100, Math.max(0, (window.scrollY / max) * 100)));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -105,32 +158,6 @@ export default function EnPortfolio() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  // Smooth inertial lerp loop for the floating project thumbnail & View cursor
-  useEffect(() => {
-    let raf = 0;
-    const step = () => {
-      const p = posRef.current;
-      p.x += (p.tx - p.x) * 0.12;
-      p.y += (p.ty - p.y) * 0.12;
-      p.cx += (p.tx - p.cx) * 0.22;
-      p.cy += (p.ty - p.cy) * 0.22;
-      if (floatRef.current) {
-        floatRef.current.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      }
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${p.cx.toFixed(1)}px, ${p.cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      }
-      raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const handleWorkMouseMove = (e: React.MouseEvent) => {
-    posRef.current.tx = e.clientX;
-    posRef.current.ty = e.clientY;
-  };
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
@@ -142,249 +169,306 @@ export default function EnPortfolio() {
   };
 
   return (
-    <div className="dn-root">
-      {/* Floating magnetic hamburger button after scrolling past hero */}
-      <div className={`dn-fab-wrap ${showFloatingMenu || menuOpen ? "is-visible" : ""}`}>
-        <Magnetic strength={0.32}>
+    <div className="ktw-root">
+      {/* Sticky Minimal Top Navigation + 1.5px Progress Hairline */}
+      <header className="ktw-nav-bar">
+        <div className="ktw-wrap ktw-nav-inner">
+          <a className="ktw-brand" href="#top">
+            <span className="ktw-brand-dot" aria-hidden="true" />
+            <span>kimtaewoo.dev</span>
+          </a>
+
+          <nav className="ktw-nav-links" aria-label="Main navigation">
+            <a href="#work">
+              <span className="sr-only">Work</span>
+              <SlotText label="Work" />
+            </a>
+            <a href="/lab/">
+              <span className="sr-only">Lab</span>
+              <SlotText label="Lab" />
+            </a>
+            <a href="#experience">
+              <span className="sr-only">Experience</span>
+              <SlotText label="Experience" />
+            </a>
+            <a href="#contact">
+              <span className="sr-only">Contact</span>
+              <SlotText label="Contact" />
+            </a>
+            <a className="ktw-lang-link" href="/" hrefLang="ko">
+              한국어
+            </a>
+          </nav>
+
           <button
             type="button"
-            className={`dn-fab ${menuOpen ? "is-open" : ""}`}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="ktw-mobile-toggle"
             aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
           >
-            <span className="dn-fab-fill" aria-hidden="true" />
-            <span className="dn-fab-lines" aria-hidden="true">
-              <span />
-              <span />
-            </span>
+            {menuOpen ? "Close" : "Menu"}
           </button>
-        </Magnetic>
-      </div>
+        </div>
+        <div
+          className="ktw-progress"
+          style={{ transform: `scaleX(${(scrollPct / 100).toFixed(4)})` }}
+          aria-hidden="true"
+        />
+      </header>
 
-      {/* Side navigation drawer */}
+      {/* Mobile Navigation Sheet */}
       {menuOpen && (
-        <div className="dn-nav-backdrop" role="presentation" onClick={() => setMenuOpen(false)}>
-          <aside className="dn-nav-drawer" aria-label="Site navigation" onClick={(e) => e.stopPropagation()}>
-            <p className="dn-drawer-kicker">NAVIGATION</p>
-            <nav className="dn-drawer-links">
-              <a href="#top" onClick={() => setMenuOpen(false)}>Home</a>
-              <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
-              <a href="/lab/" onClick={() => setMenuOpen(false)}>Interactive Lab</a>
-              <a href="#background" onClick={() => setMenuOpen(false)}>Background</a>
-              <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-            </nav>
-            <div className="dn-drawer-foot">
-              <p className="dn-drawer-kicker">LINKS</p>
-              <div className="dn-drawer-socials">
-                <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
-                <a href="/">한국어</a>
-                <a href="/en/llms.txt">llms.txt</a>
-              </div>
-            </div>
-          </aside>
+        <div className="ktw-mobile-sheet" role="dialog" aria-label="Mobile navigation">
+          <nav className="ktw-mobile-nav">
+            <a href="#work" onClick={() => setMenuOpen(false)}>01 / Work</a>
+            <a href="/lab/" onClick={() => setMenuOpen(false)}>02 / Interactive Lab</a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>03 / Experience</a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>04 / Contact</a>
+            <a href="/" hrefLang="ko" onClick={() => setMenuOpen(false)}>05 / 한국어</a>
+          </nav>
+          <div className="ktw-mobile-foot mono">
+            <span>Seoul, KR / {seoulTime || "GMT+9"}</span>
+            <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
         </div>
       )}
 
-      {/* ==================== 1. HERO (Stone Grey #999D9E) ==================== */}
-      <header id="top" className="dn-hero">
-        <div className="dn-topbar">
-          <Magnetic strength={0.2}>
-            <a className="dn-credit" href="#top">
-              <span className="dn-copy-mark" aria-hidden="true">©</span>
-              <span>Code by Taewoo</span>
-            </a>
-          </Magnetic>
-          <nav className="dn-nav" aria-label="Main navigation">
-            <a href="#work"><span>Work</span></a>
-            <a href="/lab/"><span>Lab</span></a>
-            <a href="#background"><span>About</span></a>
-            <a href="#contact"><span>Contact</span></a>
-            <a href="/" hrefLang="ko"><span>한국어</span></a>
-          </nav>
-        </div>
-
-        <div className="dn-hero-portrait" aria-hidden="true">
-          <img
-            src="/portrait-cutout.png"
-            alt="Kim Taewoo portrait"
-            width={512}
-            height={658}
-            fetchPriority="high"
-          />
-        </div>
-
-        <div className="dn-hero-middle">
-          <div className="dn-location">
-            <div className="dn-location-text">
-              <span>Located</span>
-              <span>in Seoul,</span>
-              <span>South Korea</span>
-            </div>
-            <div className="dn-globe" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.3">
-                <circle cx="18" cy="18" r="14" />
-                <ellipse cx="18" cy="18" rx="6.5" ry="14" />
-                <line x1="4" y1="18" x2="32" y2="18" />
-                <path d="M6.5 11.5 Q18 14.5 29.5 11.5" />
-                <path d="M6.5 24.5 Q18 21.5 29.5 24.5" />
-              </svg>
-            </div>
+      <main id="top">
+        {/* ==================== 1. EDITORIAL HERO (No Portrait, Pure Type & Numbers) ==================== */}
+        <section className="ktw-hero ktw-wrap" aria-label="Introduction">
+          <div className="ktw-meta-strip mono">
+            <span>KIM TAEWOO</span>
+            <span>FULL-STACK &amp; FRONTEND ENGINEER</span>
+            <span className="ktw-meta-right">
+              <span className="ktw-status-dot" aria-hidden="true" />
+              SEOUL {seoulTime ? `/ ${seoulTime} KST` : "/ GMT+9"}
+            </span>
           </div>
 
-          <div className="dn-role-block">
-            <span className="dn-role-arrow" aria-hidden="true">↘</span>
-            <h1>
-              <span>Full-stack</span>
-              <span>&amp; Frontend Engineer</span>
-            </h1>
-          </div>
-        </div>
+          <h1 className="ktw-headline">
+            <span className="ktw-line"><span style={{ animationDelay: "0ms" }}>I engineer fast,</span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "90ms" }}>resilient web products</span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "180ms" }}>measured in <em>production</em>.</span></span>
+          </h1>
 
-        <div className="dn-big-name" aria-hidden="true">
-          <div className="dn-big-track">
-            <span>Kim Taewoo</span>
-            <span className="dn-big-dash" />
-            <span>Kim Taewoo</span>
-            <span className="dn-big-dash" />
-            <span>Kim Taewoo</span>
-            <span className="dn-big-dash" />
-            <span>Kim Taewoo</span>
-            <span className="dn-big-dash" />
-          </div>
-        </div>
-      </header>
-
-      <main className="dn-main">
-        {/* ==================== 2. INTRO (Pure White) ==================== */}
-        <section className="dn-intro dn-wrap" aria-label="Introduction">
-          <div className="dn-intro-grid">
-            <p className="dn-intro-statement">
-              Helping teams ship fast, resilient web products that hold up under real traffic.
-              No unnecessary noise, always measured in production.
-            </p>
-            <div className="dn-intro-side">
-              <p className="dn-intro-copy">
+          <div className="ktw-hero-grid">
+            <div className="ktw-hero-lead">
+              <p className="ktw-lead-copy">
                 {hero.tagline[1]} {hero.tagline[2]}
               </p>
-              <div className="dn-intro-cta">
-                <Magnetic strength={0.35}>
-                  <a className="dn-circle-btn" href="/lab/">
-                    <span className="dn-circle-fill" aria-hidden="true" />
-                    <span className="dn-circle-text">Live Lab</span>
+              <div className="ktw-hero-actions">
+                <Magnetic strength={0.14}>
+                  <a className="ktw-btn is-primary" href="#work">
+                    <span className="sr-only">Selected work</span>
+                    <SlotText label="Selected work" />
+                    <span className="ktw-btn-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </Magnetic>
+                <Magnetic strength={0.14}>
+                  <a className="ktw-btn is-outline" href="/lab/">
+                    <span className="sr-only">Interactive Lab</span>
+                    <SlotText label="Interactive Lab" />
+                    <span className="ktw-btn-arrow" aria-hidden="true">↗</span>
                   </a>
                 </Magnetic>
               </div>
             </div>
+
+            <dl className="ktw-hero-metrics" aria-label="Selected production metrics">
+              {HERO_METRICS.map((m) => (
+                <div key={m.label} className="ktw-metric-item">
+                  <dt>{m.label}</dt>
+                  <dd>
+                    <span className="ktw-metric-val">{m.value}</span>
+                    <span className="ktw-metric-delta mono">{m.delta}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* ==================== 3. RECENT WORK (Hover Cursor Preview) ==================== */}
-        <section id="work" className="dn-work dn-wrap" aria-labelledby="dn-work-heading">
-          <div className="dn-section-top">
-            <h2 id="dn-work-heading" className="dn-label">RECENT WORK</h2>
-            <span className="dn-label dn-hide-mobile">CLICK ANY ROW FOR FULL CASE STUDY</span>
+        {/* ==================== 2. SELECTED WORK (Sticky Stage + Numbered Index) ==================== */}
+        <section id="work" className="ktw-section ktw-wrap" aria-labelledby="ktw-work-heading">
+          <div className="ktw-section-head">
+            <div className="ktw-section-kicker mono">
+              <span>01</span>
+              <h2 id="ktw-work-heading">SELECTED WORK</h2>
+            </div>
+            <p className="ktw-section-hint mono">SELECT ANY PROJECT FOR FULL CASE STUDY</p>
           </div>
 
-          <ul
-            className="dn-work-list"
-            onMouseMove={handleWorkMouseMove}
-            onMouseLeave={() => setHoverIdx(null)}
-          >
-            {FEATURED_PREVIEWS.map((item, idx) => {
-              const proj = byId.get(item.id);
-              if (!proj) return null;
-              return (
-                <li
-                  key={item.id}
-                  id={`p-${item.id}`}
-                  onMouseEnter={(e) => {
-                    posRef.current.tx = e.clientX;
-                    posRef.current.ty = e.clientY;
-                    if (hoverIdx === null) {
-                      posRef.current.x = e.clientX;
-                      posRef.current.y = e.clientY;
-                      posRef.current.cx = e.clientX;
-                      posRef.current.cy = e.clientY;
+          <div className="ktw-work-split">
+            {/* Left Sticky Preview Stage */}
+            <div className="ktw-stage-col">
+              <div className="ktw-stage-sticky">
+                <div
+                  className="ktw-stage-frame"
+                  style={{ background: activeWork.surface }}
+                  onClick={() => activeProject && setOpenProject(activeProject)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open ${activeWork.shortTitle} case study`}
+                  onKeyDown={(e) => {
+                    if ((e.key === "Enter" || e.key === " ") && activeProject) {
+                      e.preventDefault();
+                      setOpenProject(activeProject);
                     }
-                    setHoverIdx(idx);
                   }}
                 >
-                  <button
-                    type="button"
-                    className="dn-work-row"
-                    onClick={() => setOpenProject(proj)}
-                  >
-                    <span className="dn-work-title">{item.shortTitle}</span>
-                    <span className="dn-work-meta">
-                      <span>{item.discipline}</span>
-                      <span className="dn-work-metric mono">{item.metric}</span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                  {FEATURED_WORKS.map((item, idx) => (
+                    <div
+                      key={item.id}
+                      className={`ktw-stage-slide ${idx === activeIdx ? "is-active" : ""}`}
+                      style={{ background: item.surface }}
+                      aria-hidden={idx !== activeIdx}
+                    >
+                      {item.image ? (
+                        <img
+                          src={item.image}
+                          alt={item.shortTitle}
+                          className={item.imageFit === "contain" ? "is-contain" : "is-cover"}
+                        />
+                      ) : (
+                        <div className="ktw-stage-diagram">
+                          <div className="ktw-diagram-top mono">
+                            <span>MCP / HYBRID INDEX</span>
+                            <span>BM25 + VECTOR</span>
+                          </div>
+                          <div className="ktw-diagram-num">540,000+</div>
+                          <p className="ktw-diagram-sub">
+                            Conversations, commits, notes, and work logs unified in a local-first retrieval pipeline.
+                          </p>
+                          <div className="ktw-diagram-bars" aria-hidden="true">
+                            <span style={{ width: "92%" }} />
+                            <span style={{ width: "68%" }} />
+                            <span style={{ width: "84%" }} />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  <span className="ktw-stage-badge mono">
+                    Open case study ↗
+                  </span>
+                </div>
 
-          <div className="dn-more-row">
-            <Magnetic strength={0.28}>
-              <button
-                type="button"
-                className="dn-pill-btn"
-                aria-expanded={showArchive}
-                onClick={() => setShowArchive((v) => !v)}
-              >
-                <span className="dn-pill-fill" aria-hidden="true" />
-                <span className="dn-pill-text">
-                  {showArchive ? "Hide archive" : "More work"}
-                  <sup>{projects.length}</sup>
-                </span>
-              </button>
-            </Magnetic>
-            <Magnetic strength={0.28}>
-              <a className="dn-pill-btn" href="/lab/">
-                <span className="dn-pill-fill" aria-hidden="true" />
-                <span className="dn-pill-text">Interactive Lab ↗</span>
+                <div className="ktw-stage-caption">
+                  <div>
+                    <span className="ktw-stage-metric mono">{activeWork.metric}</span>
+                    <p className="ktw-stage-detail">{activeWork.metricDetail}</p>
+                  </div>
+                  <span className="ktw-stage-idx mono">
+                    {activeWork.index} / 0{FEATURED_WORKS.length}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Interactive Project Index */}
+            <div className="ktw-index-col">
+              <ul className="ktw-work-list">
+                {FEATURED_WORKS.map((item, idx) => {
+                  const proj = byId.get(item.id);
+                  if (!proj) return null;
+                  const isActive = idx === activeIdx;
+                  return (
+                    <li key={item.id} id={`p-${item.id}`} className={isActive ? "is-active" : ""}>
+                      <button
+                        type="button"
+                        className="ktw-work-row"
+                        onMouseEnter={() => setActiveIdx(idx)}
+                        onFocus={() => setActiveIdx(idx)}
+                        onClick={() => setOpenProject(proj)}
+                      >
+                        <span className="ktw-row-num mono">{item.index}</span>
+                        <span className="ktw-row-main">
+                          <span className="ktw-row-title">{item.shortTitle}</span>
+                          <span className="ktw-row-disc">{item.discipline}</span>
+                        </span>
+                        <span className="ktw-row-right">
+                          <span className="ktw-row-metric mono">{item.metric}</span>
+                          <span className="ktw-row-arrow" aria-hidden="true">↗</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="ktw-archive-bar">
+                <button
+                  type="button"
+                  className="ktw-text-toggle"
+                  aria-expanded={showArchive}
+                  onClick={() => setShowArchive((v) => !v)}
+                >
+                  <span>{showArchive ? "Hide full archive" : `View remaining ${extraProjects.length} projects`}</span>
+                  <span className="mono">{showArchive ? "[-]" : "[+]"}</span>
+                </button>
+              </div>
+
+              {/* Remaining projects always rendered in DOM for SSR/SEO completeness */}
+              <div className={`ktw-archive ${showArchive ? "is-open" : ""}`}>
+                <ul className="ktw-archive-list">
+                  {extraProjects.map((p) => (
+                    <li key={p.id} id={`p-${p.id}`}>
+                      <button type="button" className="ktw-archive-row" onClick={() => setOpenProject(p)}>
+                        <span className="ktw-archive-title">{p.title}</span>
+                        <span className="ktw-archive-org">{p.org} ({p.period})</span>
+                        <span className="ktw-archive-stat mono">{p.stat?.value ?? p.key ?? ""}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================== 3. LIVE LAB INVITATION BAND ==================== */}
+        <section className="ktw-lab-band" aria-label="Interactive Engineering Lab">
+          <div className="ktw-wrap ktw-lab-inner">
+            <div className="ktw-lab-copy">
+              <p className="ktw-lab-kicker mono">INTERACTIVE SANDBOX / NO SCREENSHOTS REQUIRED</p>
+              <h2>Inspect how I fix CLS, batch GraphQL, rescue AI MVPs, and virtualize 1,500 rows live.</h2>
+            </div>
+            <Magnetic strength={0.14}>
+              <a className="ktw-btn is-accent" href="/lab/">
+                <span className="sr-only">Launch Frontend Lab</span>
+                <SlotText label="Launch Frontend Lab" />
+                <span className="ktw-btn-arrow" aria-hidden="true">↗</span>
               </a>
             </Magnetic>
           </div>
-
-          {/* All remaining projects stay rendered in DOM (visually expanded on demand) for SEO/GEO completeness */}
-          <div className={`dn-archive ${showArchive ? "is-open" : ""}`}>
-            <ul className="dn-archive-list">
-              {extraProjects.map((p) => (
-                <li key={p.id} id={`p-${p.id}`}>
-                  <button type="button" className="dn-archive-row" onClick={() => setOpenProject(p)}>
-                    <span className="dn-archive-title">{p.title}</span>
-                    <span className="dn-archive-sub">{p.org} / {p.period}</span>
-                    <span className="dn-archive-stat mono">{p.stat?.value ?? p.key ?? ""}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
         </section>
 
-        {/* ==================== 4. BACKGROUND (Experience, Education, Stack) ==================== */}
-        <section id="background" className="dn-bg dn-wrap" aria-labelledby="dn-bg-heading">
-          <div className="dn-section-top">
-            <h2 id="dn-bg-heading" className="dn-label">EXPERIENCE &amp; BACKGROUND</h2>
-            <span className="dn-label">ENGLISH, KOREAN, PORTUGUESE</span>
+        {/* ==================== 4. EXPERIENCE & BACKGROUND ==================== */}
+        <section id="experience" className="ktw-section ktw-wrap" aria-labelledby="ktw-exp-heading">
+          <div className="ktw-section-head">
+            <div className="ktw-section-kicker mono">
+              <span>02</span>
+              <h2 id="ktw-exp-heading">EXPERIENCE &amp; BACKGROUND</h2>
+            </div>
+            <p className="ktw-section-hint mono">ENGLISH / KOREAN / PORTUGUESE</p>
           </div>
 
           {workExp && (
-            <div className="dn-exp-list">
+            <div className="ktw-exp-list">
               {workExp.items.map((item) => (
-                <article key={`${item.org}-${item.title}`} className="dn-exp-row">
-                  <span className="dn-exp-period mono">{item.period}</span>
-                  <div className="dn-exp-main">
+                <article key={`${item.org}-${item.title}`} className="ktw-exp-row">
+                  <div className="ktw-exp-left">
+                    <span className="ktw-exp-period mono">{item.period}</span>
+                    <p className="ktw-exp-org">{item.org}</p>
+                  </div>
+                  <div className="ktw-exp-main">
                     <h3>{item.title}</h3>
-                    <p className="dn-exp-org">{item.org}</p>
-                    <ul className="dn-bullets">
+                    <ul className="ktw-bullets">
                       {item.bullets.map((b, i) =>
                         Array.isArray(b) ? (
-                          <li key={i} className="dn-sub-wrap">
-                            <ul className="dn-sub-bullets">
+                          <li key={i} className="ktw-sub-wrap">
+                            <ul className="ktw-sub-bullets">
                               {b.map((sub, j) => (
                                 <li key={j}><RichText text={sub} /></li>
                               ))}
@@ -396,17 +480,17 @@ export default function EnPortfolio() {
                       )}
                     </ul>
                   </div>
-                  <p className="dn-exp-tags mono">{(item.tags ?? []).join(" / ")}</p>
+                  <p className="ktw-exp-tags mono">{(item.tags ?? []).join(" / ")}</p>
                 </article>
               ))}
             </div>
           )}
 
-          <div className="dn-info-grid">
+          <div className="ktw-info-grid">
             {eduExp && (
-              <div>
-                <h3 className="dn-label">EDUCATION &amp; LANGUAGES</h3>
-                <ul className="dn-info-list">
+              <div className="ktw-info-col">
+                <h3 className="ktw-sub-label mono">EDUCATION &amp; LANGUAGES</h3>
+                <ul className="ktw-info-list">
                   {eduExp.items.map((item) => (
                     <li key={item.title}>
                       <strong>{item.title}</strong>
@@ -423,9 +507,9 @@ export default function EnPortfolio() {
             )}
 
             {actExp && (
-              <div>
-                <h3 className="dn-label">LEADERSHIP &amp; ACTIVITIES</h3>
-                <ul className="dn-info-list">
+              <div className="ktw-info-col">
+                <h3 className="ktw-sub-label mono">LEADERSHIP &amp; ACTIVITIES</h3>
+                <ul className="ktw-info-list">
                   {actExp.items.map((item) => (
                     <li key={`${item.org}-${item.title}`}>
                       <strong>{item.title}</strong>
@@ -436,18 +520,18 @@ export default function EnPortfolio() {
               </div>
             )}
 
-            <div>
-              <h3 className="dn-label">STACK &amp; AWARDS</h3>
-              <dl className="dn-stack-dl">
+            <div className="ktw-info-col">
+              <h3 className="ktw-sub-label mono">TECHNICAL STACK &amp; AWARDS</h3>
+              <dl className="ktw-stack-dl">
                 {resume.skills.map((s) => (
                   <div key={s.group}>
-                    <dt>{s.group}</dt>
+                    <dt className="mono">{s.group}</dt>
                     <dd>{s.items.join(", ")}</dd>
                   </div>
                 ))}
               </dl>
               {awardExp && (
-                <ul className="dn-awards-mini">
+                <ul className="ktw-awards-mini">
                   {awardExp.items.map((a) => (
                     <li key={a.title}>
                       <span>{a.title}</span>
@@ -461,113 +545,50 @@ export default function EnPortfolio() {
         </section>
       </main>
 
-      {/* Curved bridge into dark footer */}
-      <div className="dn-curve-wrap" aria-hidden="true">
-        <div className="dn-curve" />
-      </div>
-
-      {/* ==================== 5. FOOTER (Deep Charcoal #1C1D20) ==================== */}
-      <footer id="contact" className="dn-footer">
-        <div className="dn-wrap dn-footer-in">
-          <div className="dn-footer-top">
-            <div className="dn-footer-headline">
-              <div className="dn-footer-title-line">
-                <img className="dn-footer-avatar" src="/portrait.jpg" alt="" width={72} height={72} />
-                <h2>Let&apos;s work</h2>
-              </div>
-              <h2>together</h2>
+      {/* ==================== 5. ARCHITECTURAL DARK FOOTER (Clean Horizontal Cut, No Avatar) ==================== */}
+      <footer id="contact" className="ktw-footer">
+        <div className="ktw-wrap ktw-footer-in">
+          <div className="ktw-footer-top">
+            <div>
+              <p className="ktw-footer-kicker mono">03 / CONTACT</p>
+              <h2 className="ktw-footer-title">
+                Have a product to ship,<br />speed up, or rescue?
+              </h2>
             </div>
-            <span className="dn-footer-arrow" aria-hidden="true">↙</span>
-          </div>
 
-          <div className="dn-footer-rule-wrap">
-            <div className="dn-footer-rule" />
-            <div className="dn-footer-circle-pos">
-              <Magnetic strength={0.35}>
+            <div className="ktw-footer-cta">
+              <Magnetic strength={0.14}>
                 <button
                   type="button"
-                  className="dn-circle-btn is-blue"
+                  className="ktw-btn is-accent is-lg"
                   onClick={() => void copyEmail()}
                 >
-                  <span className="dn-circle-fill" aria-hidden="true" />
-                  <span className="dn-circle-text">{copied ? "Copied" : "Get in touch"}</span>
+                  <span className="sr-only">{copied ? "Email copied" : `Copy ${site.email}`}</span>
+                  <SlotText label={copied ? "Copied to clipboard" : site.email} />
+                  <span className="ktw-btn-arrow" aria-hidden="true">{copied ? "✓" : "↗"}</span>
                 </button>
               </Magnetic>
+              <a className="ktw-mailto-sub mono" href={`mailto:${site.email}`}>
+                Or open default mail client ↗
+              </a>
             </div>
           </div>
 
-          <div className="dn-footer-pills">
-            <Magnetic strength={0.2}>
-              <a className="dn-pill-btn is-dark" href={`mailto:${site.email}`}>
-                <span className="dn-pill-fill" aria-hidden="true" />
-                <span className="dn-pill-text">{site.email}</span>
-              </a>
-            </Magnetic>
-            <Magnetic strength={0.2}>
-              <a className="dn-pill-btn is-dark" href="/lab/">
-                <span className="dn-pill-fill" aria-hidden="true" />
-                <span className="dn-pill-text">Frontend Engineering Lab ↗</span>
-              </a>
-            </Magnetic>
-          </div>
-
-          <div className="dn-footer-bottom">
-            <div className="dn-footer-meta-group">
-              <div>
-                <p className="dn-footer-kicker">VERSION</p>
-                <p>2026 © Edition</p>
-              </div>
-              <div>
-                <p className="dn-footer-kicker">LOCAL TIME</p>
-                <p className="mono">{seoulTime ? `${seoulTime} KST (GMT+9)` : "Seoul, GMT+9"}</p>
-              </div>
+          <div className="ktw-footer-bottom">
+            <div className="ktw-footer-meta mono">
+              <span>© 2026 Kim Taewoo</span>
+              <span>Seoul, South Korea ({seoulTime ? `${seoulTime} KST` : "GMT+9"})</span>
             </div>
-            <div>
-              <p className="dn-footer-kicker">LINKS</p>
-              <div className="dn-footer-links">
-                <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
-                <a href="/lab/">Lab</a>
-                <a href={site.resumePdf} download="Kim_Taewoo_Resume_ko.pdf">Resume (KR)</a>
-                <a href="/">한국어</a>
-                <a href="/en/llms.txt">llms.txt</a>
-              </div>
+            <div className="ktw-footer-links">
+              <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a href="/lab/">Lab</a>
+              <a href={site.resumePdf} download="Kim_Taewoo_Resume_ko.pdf">Resume (KR)</a>
+              <a href="/">한국어</a>
+              <a href="/en/llms.txt">llms.txt</a>
             </div>
           </div>
         </div>
       </footer>
-
-      {/* Floating inertial preview card & blue View cursor */}
-      <div
-        ref={floatRef}
-        className={`dn-float-modal ${hoverIdx !== null ? "is-active" : ""}`}
-        aria-hidden="true"
-      >
-        <div
-          className="dn-float-slider"
-          style={{ transform: `translateY(-${(hoverIdx ?? 0) * 100}%)` }}
-        >
-          {FEATURED_PREVIEWS.map((item) => (
-            <div key={item.id} className="dn-float-slide" style={{ background: item.bg }}>
-              {item.image ? (
-                <img src={item.image} alt="" />
-              ) : (
-                <div className="dn-float-typo">
-                  <span className="mono">{item.metric}</span>
-                  <strong>{item.shortTitle}</strong>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div
-        ref={cursorRef}
-        className={`dn-view-cursor ${hoverIdx !== null ? "is-active" : ""}`}
-        aria-hidden="true"
-      >
-        View
-      </div>
 
       <ProjectDrawer project={openProject} onClose={() => setOpenProject(null)} />
     </div>

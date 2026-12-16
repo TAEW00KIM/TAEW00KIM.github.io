@@ -28,58 +28,58 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
   if (!project) return null;
 
   return (
-    <div className="dn-sheet-backdrop" role="presentation" onClick={onClose}>
+    <div className="ktw-sheet-backdrop" role="presentation" onClick={onClose}>
       <aside
-        className="dn-sheet"
+        className="ktw-sheet"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="dn-sheet-title"
+        aria-labelledby="ktw-sheet-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="dn-sheet-bar">
-          <span className="dn-label">
+        <div className="ktw-sheet-bar">
+          <span className="ktw-sub-label mono">
             CASE STUDY / {project.period}
           </span>
           <button
             ref={closeBtnRef}
             type="button"
-            className="dn-sheet-close"
+            className="ktw-sheet-close mono"
             onClick={onClose}
           >
-            Close
+            Close [ESC]
           </button>
         </div>
 
-        <div className="dn-sheet-body">
-          <p className="dn-sheet-org">{project.org}</p>
-          <h2 id="dn-sheet-title" className="dn-sheet-title">
+        <div className="ktw-sheet-body">
+          <p className="ktw-sheet-org">{project.org}</p>
+          <h2 id="ktw-sheet-title" className="ktw-sheet-title">
             {project.title}
           </h2>
 
           {project.stat && (
-            <div className="dn-sheet-stat">
-              <span className="dn-sheet-stat-val">{project.stat.value}</span>
-              <span className="dn-sheet-stat-label">{project.stat.label}</span>
+            <div className="ktw-sheet-stat">
+              <span className="ktw-sheet-stat-val">{project.stat.value}</span>
+              <span className="ktw-sheet-stat-label">{project.stat.label}</span>
             </div>
           )}
 
           {(project.problem || project.solution || project.result) && (
-            <dl className="dn-psr">
+            <dl className="ktw-psr">
               {project.problem && (
                 <div>
-                  <dt>Problem</dt>
+                  <dt className="mono">Problem</dt>
                   <dd><RichText text={project.problem} /></dd>
                 </div>
               )}
               {project.solution && (
                 <div>
-                  <dt>Solution</dt>
+                  <dt className="mono">Solution</dt>
                   <dd><RichText text={project.solution} /></dd>
                 </div>
               )}
               {project.result && (
                 <div className="is-result">
-                  <dt>Result</dt>
+                  <dt className="mono">Result</dt>
                   <dd><RichText text={project.result} /></dd>
                 </div>
               )}
@@ -87,24 +87,24 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           )}
 
           {project.bars && project.bars.length > 0 && (
-            <div className="dn-sheet-bars">
-              <p className="dn-label">MEASURED BEFORE / AFTER</p>
-              <div className="dn-bars">
+            <div className="ktw-sheet-bars">
+              <p className="ktw-sub-label mono">MEASURED BEFORE / AFTER</p>
+              <div className="ktw-bars">
                 {project.bars.map((b) => {
                   const max = Math.max(b.before, b.after) || 1;
                   const beforePct = Math.max(4, Math.round((b.before / max) * 100));
                   const afterPct = Math.max(2, Math.round((b.after / max) * 100));
                   return (
-                    <div key={b.label} className="dn-bar-item">
-                      <div className="dn-bar-top">
+                    <div key={b.label} className="ktw-bar-item">
+                      <div className="ktw-bar-top">
                         <span>{b.label}</span>
                         <span className="mono">
-                          {b.before}{b.unit} → <strong>{b.after}{b.unit}</strong>
+                          {b.before}{b.unit} -&gt; <strong>{b.after}{b.unit}</strong>
                         </span>
                       </div>
-                      <div className="dn-bar-tracks">
-                        <span className="dn-bar-before" style={{ width: `${beforePct}%` }} />
-                        <span className="dn-bar-after" style={{ width: `${afterPct}%` }} />
+                      <div className="ktw-bar-tracks">
+                        <span className="ktw-bar-before" style={{ width: `${beforePct}%` }} />
+                        <span className="ktw-bar-after" style={{ width: `${afterPct}%` }} />
                       </div>
                     </div>
                   );
@@ -114,7 +114,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           )}
 
           {project.images && project.images.length > 0 && (
-            <div className="dn-sheet-images">
+            <div className="ktw-sheet-images">
               {project.images.map((img) => (
                 <figure key={img.src}>
                   <img
@@ -132,15 +132,15 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           )}
 
           {project.sections && project.sections.length > 0 && (
-            <div className="dn-sheet-sections">
+            <div className="ktw-sheet-sections">
               {project.sections.map((sec) => (
                 <section key={sec.heading}>
                   <h3>{sec.heading}</h3>
-                  <ul className="dn-bullets">
+                  <ul className="ktw-bullets">
                     {sec.paras.map((para, i) =>
                       Array.isArray(para) ? (
-                        <li key={i} className="dn-sub-wrap">
-                          <ul className="dn-sub-bullets">
+                        <li key={i} className="ktw-sub-wrap">
+                          <ul className="ktw-sub-bullets">
                             {para.map((sub, j) => (
                               <li key={j}><RichText text={sub} /></li>
                             ))}
@@ -156,9 +156,9 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
             </div>
           )}
 
-          <div className="dn-sheet-meta">
-            <p className="mono dn-sheet-tags">{project.tags.join(" / ")}</p>
-            <div className="dn-sheet-links">
+          <div className="ktw-sheet-meta">
+            <p className="mono ktw-sheet-tags">{project.tags.join(" / ")}</p>
+            <div className="ktw-sheet-links">
               {project.id === "vling-perf" && (
                 <a href="/lab/#cls-lab">Try live CLS simulator ↗</a>
               )}
