@@ -455,9 +455,27 @@ export default function EnPortfolio() {
                     <span className="ktw-stage-metric mono">{activeWork.metric}</span>
                     <p className="ktw-stage-detail">{activeWork.metricDetail}</p>
                   </div>
-                  <span className="ktw-stage-idx mono">
-                    {activeWork.index} / 0{FEATURED_WORKS.length}
-                  </span>
+                  <div className="ktw-stage-nav">
+                    <button
+                      type="button"
+                      className="ktw-stage-step mono"
+                      aria-label="Previous project preview"
+                      onClick={() => setActiveIdx((i) => (i - 1 + FEATURED_WORKS.length) % FEATURED_WORKS.length)}
+                    >
+                      ←
+                    </button>
+                    <span className="ktw-stage-idx mono">
+                      {activeWork.index} / 0{FEATURED_WORKS.length}
+                    </span>
+                    <button
+                      type="button"
+                      className="ktw-stage-step mono"
+                      aria-label="Next project preview"
+                      onClick={() => setActiveIdx((i) => (i + 1) % FEATURED_WORKS.length)}
+                    >
+                      →
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,28 +1,226 @@
 <!doctype html>
 <!-- Link preview image source. Render: scripts/og/render.sh (1200x630 PNG into public/). -->
-<html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" integrity="sha384-SN6A48CJQjx946+DRb8wsoifC4a8ur9ZS6R+HCTgnBHOKCa6GLXAR3Qn8d1jztxg" crossorigin="anonymous" referrerpolicy="no-referrer">
-<style>
-  html,body{margin:0;width:1200px;height:630px;background:#fcfcfb;color:#171717;font-family:"Pretendard",sans-serif;-webkit-font-smoothing:antialiased}
-  .page{box-sizing:border-box;width:1200px;height:630px;padding:96px 104px;display:flex;flex-direction:column}
-  .label{font-size:26px;color:#737373;letter-spacing:0.01em}
-  h1{margin:18px 0 0;font-size:84px;font-weight:700;letter-spacing:-0.02em;line-height:1.1}
-  .rule{height:2px;background:#ebebe9;margin:52px 0 40px}
-  p{margin:0;font-size:32px;line-height:1.55;color:#3d3d3d;max-width:900px;word-break:keep-all;text-wrap:balance}
-  .url{margin-top:auto;font-size:26px;color:#a3a3a3}
-</style></head>
-<body><div class="page">
-  <div class="label" id="label"></div>
-  <h1 id="name"></h1>
-  <div class="rule"></div>
-  <p id="line"></p>
-  <div class="url" id="url"></div>
-</div>
-<script>
-  const T = {
-    ko: { label: "풀스택 개발자", name: "김태우", line: "실사용자가 있는 서비스를 직접 운영해 온 개발자입니다.", url: "kimtaewoo.dev" },
-    en: { label: "Full-stack Engineer", name: "Kim Taewoo", line: "I build and run services that real users rely on.", url: "kimtaewoo.dev/en" },
-    lab: { label: "Interactive Showcase / Kim Taewoo", name: "Frontend Lab", line: "Live React & TypeScript labs: CLS and GraphQL batching, AI MVP bug rescue, and 1,500-row virtualization.", url: "kimtaewoo.dev/lab" },
-  }[new URLSearchParams(location.search).get("lang") || "ko"];
-  for (const k in T) document.getElementById(k).textContent = T[k];
-</script></body></html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" integrity="sha384-SN6A48CJQjx946+DRb8wsoifC4a8ur9ZS6R+HCTgnBHOKCa6GLXAR3Qn8d1jztxg" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1200px;
+      height: 630px;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.is-ko {
+      background: #fcfcfb;
+      color: #171717;
+      font-family: "Pretendard", sans-serif;
+    }
+    body.is-studio {
+      background: #f7f6f3;
+      color: #111110;
+      font-family: "DM Sans", "Pretendard", sans-serif;
+    }
+
+    /* Classic Korean layout */
+    .ko-page {
+      width: 1200px;
+      height: 630px;
+      padding: 96px 104px;
+      display: flex;
+      flex-direction: column;
+    }
+    .ko-label { font-size: 26px; color: #737373; letter-spacing: 0.01em; }
+    .ko-page h1 { margin-top: 18px; font-size: 84px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .ko-rule { height: 2px; background: #ebebe9; margin: 52px 0 40px; }
+    .ko-page p { font-size: 32px; line-height: 1.55; color: #3d3d3d; max-width: 900px; word-break: keep-all; }
+    .ko-url { margin-top: auto; font-size: 26px; color: #a3a3a3; }
+
+    /* Unified Studio layout for /en/ and /lab/ */
+    .st-page {
+      width: 1200px;
+      height: 630px;
+      padding: 56px 76px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .st-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: #d94e28;
+    }
+    .st-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(17, 17, 16, 0.14);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: #6e6c66;
+    }
+    .st-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #111110;
+      font-weight: 500;
+    }
+    .st-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #d94e28;
+      display: inline-block;
+    }
+    .st-mid {
+      margin: auto 0;
+      padding: 20px 0;
+    }
+    .st-title {
+      font-size: 82px;
+      font-weight: 400;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      color: #111110;
+    }
+    .st-title em {
+      font-style: italic;
+      color: #d94e28;
+    }
+    .st-sub {
+      margin-top: 24px;
+      font-size: 25px;
+      line-height: 1.48;
+      color: #383733;
+      max-width: 960px;
+    }
+    .st-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(17, 17, 16, 0.14);
+    }
+    .st-stat {
+      padding-left: 18px;
+      border-left: 1px solid rgba(17, 17, 16, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .st-stat:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .st-stat strong {
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #111110;
+    }
+    .st-stat span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      color: #d94e28;
+    }
+    .st-stat small {
+      font-size: 14px;
+      color: #6e6c66;
+    }
+  </style>
+</head>
+<body>
+  <div id="mount"></div>
+  <script>
+    const lang = new URLSearchParams(location.search).get("lang") || "ko";
+    const mount = document.getElementById("mount");
+    if (lang === "ko") {
+      document.body.className = "is-ko";
+      mount.innerHTML = `
+        <div class="ko-page">
+          <div class="ko-label">풀스택 개발자</div>
+          <h1>김태우</h1>
+          <div class="ko-rule"></div>
+          <p>실사용자가 있는 서비스를 직접 운영해 온 개발자입니다.</p>
+          <div class="ko-url">kimtaewoo.dev</div>
+        </div>
+      `;
+    } else if (lang === "lab") {
+      document.body.className = "is-studio";
+      mount.innerHTML = `
+        <div class="st-page">
+          <div class="st-top-bar"></div>
+          <div class="st-meta">
+            <span class="st-brand"><span class="st-dot"></span>KIMTAEWOO.DEV / LAB</span>
+            <span>INTERACTIVE FRONTEND SHOWCASE</span>
+          </div>
+          <div class="st-mid">
+            <h1 class="st-title">Frontend<br />Engineering <em>Lab</em>.</h1>
+            <p class="st-sub">Live browser experiments for CLS &amp; GraphQL batching, AI MVP bug rescue, and 1,500-row virtualization.</p>
+          </div>
+          <div class="st-stats">
+            <div class="st-stat">
+              <strong>0.003</strong>
+              <span>from 0.246 CLS</span>
+              <small>Vling staging search</small>
+            </div>
+            <div class="st-stat">
+              <strong>2 / 10</strong>
+              <span>GraphQL alias batch</span>
+              <small>Per-card query reduction</small>
+            </div>
+            <div class="st-stat">
+              <strong>1,500 rows</strong>
+              <span>Zero UI libraries</span>
+              <small>Custom React windowing</small>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      document.body.className = "is-studio";
+      mount.innerHTML = `
+        <div class="st-page">
+          <div class="st-top-bar"></div>
+          <div class="st-meta">
+            <span class="st-brand"><span class="st-dot"></span>KIMTAEWOO.DEV / EN</span>
+            <span>FULL-STACK &amp; FRONTEND ENGINEER</span>
+          </div>
+          <div class="st-mid">
+            <h1 class="st-title">Fast, resilient web products<br />measured in <em>production</em>.</h1>
+            <p class="st-sub">Next.js, React, TypeScript, GraphQL, and full-stack systems built and operated under real user traffic.</p>
+          </div>
+          <div class="st-stats">
+            <div class="st-stat">
+              <strong>0.003</strong>
+              <span>from 0.246 CLS</span>
+              <small>Vling staging search</small>
+            </div>
+            <div class="st-stat">
+              <strong>210K+</strong>
+              <span>~7.6K active users</span>
+              <small>Hufscheer live GA views</small>
+            </div>
+            <div class="st-stat">
+              <strong>540K</strong>
+              <span>BM25 + vector</span>
+              <small>Personal History MCP</small>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
