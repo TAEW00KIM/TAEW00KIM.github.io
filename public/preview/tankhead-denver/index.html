@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Tankhead Thai Boxing | Authentic Muay Thai &amp; Boxing in Denver, CO</title>
+    <meta
+      name="description"
+      content="Authentic Muay Thai, kickboxing, boxing, and private training in Denver, CO. 20+ years coaching in Asia and the US. No contracts. First-time drop-in $35."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121110'/%3E%3Cpath d='M7 9h18v4h-6.5v11h-5V13H7V9z' fill='%23E39B3D'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-dark: #11100f;
+        --bg-dark-2: #191715;
+        --dark-line: rgba(250, 247, 242, 0.14);
+        --dark-ink: #faf7f2;
+        --dark-soft: #b5aea3;
+        --light: #f6f3ee;
+        --light-line: rgba(20, 19, 17, 0.14);
+        --ink: #141311;
+        --ink-soft: #545049;
+        --gold: #e39b3d;
+        --gold-hover: #cc8529;
+        --crimson: #c83e2b;
+        --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --pad-x: clamp(20px, 4.5vw, 64px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg-dark);
+        color: var(--dark-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg-dark);
+        color: var(--dark-ink);
+        line-height: 1.58;
+        overflow-x: clip;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        background: var(--gold);
+        color: #11100f;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 13px;
+        z-index: 300;
+      }
+      .skip-link:focus {
+        left: 12px;
+      }
+
+      /* Preview Top Strip */
+      .preview-bar {
+        background: #090807;
+        border-bottom: 1px solid var(--dark-line);
+        font-size: 12px;
+        color: var(--dark-soft);
+      }
+      .preview-bar-inner {
+        padding: 9px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .preview-bar strong {
+        color: #fff;
+      }
+      .preview-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .preview-toggle {
+        background: transparent;
+        border: 1px solid rgba(227, 155, 61, 0.5);
+        color: var(--gold);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease;
+      }
+      .preview-toggle:hover {
+        background: var(--gold);
+        color: #11100f;
+      }
+      .preview-credit {
+        font-size: 11.5px;
+        color: var(--dark-soft);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .preview-credit:hover {
+        color: #fff;
+      }
+
+      .audit-panel {
+        display: none;
+        background: var(--bg-dark-2);
+        border-bottom: 1px solid var(--dark-line);
+        padding: 24px var(--pad-x) 28px;
+      }
+      .audit-panel.is-open {
+        display: block;
+      }
+      .audit-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--dark-line);
+      }
+      .audit-list h3 {
+        margin: 0 0 6px;
+        font-size: 13.5px;
+        color: var(--gold);
+      }
+      .audit-list p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--dark-soft);
+      }
+
+      /* Sticky Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 120;
+        background: rgba(17, 16, 15, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--dark-line);
+      }
+      .header-inner {
+        padding: 14px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #11100f;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .brand-name {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 24px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--dark-soft);
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--gold);
+        color: #11100f;
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 700;
+        border: 0;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+      .btn-gold:hover {
+        background: var(--gold-hover);
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: transparent;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        cursor: pointer;
+        transition: background 150ms ease, border-color 150ms ease;
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #fff;
+      }
+      .menu-btn {
+        all: unset;
+        display: none;
+        cursor: pointer;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+      }
+      .mobile-drawer {
+        display: none;
+        padding: 16px var(--pad-x) 24px;
+        background: var(--bg-dark-2);
+        border-top: 1px solid var(--dark-line);
+      }
+      .mobile-drawer.is-open {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .mobile-drawer a {
+        font-size: 15px;
+        font-weight: 600;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--dark-line);
+      }
+
+      /* Edge-to-edge Photographic Hero */
+      .hero {
+        position: relative;
+        min-height: clamp(600px, 84vh, 840px);
+        display: flex;
+        align-items: flex-end;
+        padding: 56px var(--pad-x) 64px;
+        overflow: hidden;
+      }
+      .hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+        z-index: 0;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(95deg, rgba(17, 16, 15, 0.9) 0%, rgba(17, 16, 15, 0.45) 56%, rgba(17, 16, 15, 0.18) 100%),
+          linear-gradient(180deg, rgba(17, 16, 15, 0.12) 0%, rgba(17, 16, 15, 0.9) 100%);
+        z-index: 1;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      .hero-main {
+        max-width: 780px;
+      }
+      .hero-kicker {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 14px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(58px, 8.2vw, 118px);
+        line-height: 0.9;
+        text-transform: uppercase;
+        color: #fff;
+        text-wrap: balance;
+      }
+      .hero-lead {
+        margin: 22px 0 30px;
+        font-size: clamp(16px, 1.35vw, 19px);
+        color: rgba(250, 247, 242, 0.88);
+        max-width: 620px;
+      }
+      .hero-cta-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero-walkin {
+        max-width: 320px;
+        padding-left: 20px;
+        border-left: 2px solid var(--gold);
+      }
+      .hero-walkin-title {
+        font-family: var(--font-display);
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 0.95;
+        color: #fff;
+      }
+      .hero-walkin p {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        color: rgba(250, 247, 242, 0.82);
+      }
+
+      /* Open Typographic Fact Strip (Zero Boxes) */
+      .fact-strip {
+        padding: 32px var(--pad-x);
+        border-top: 1px solid var(--dark-line);
+        border-bottom: 1px solid var(--dark-line);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px;
+      }
+      .fact-num {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(38px, 3.8vw, 52px);
+        line-height: 0.95;
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+      }
+      .fact-num span {
+        color: var(--gold);
+      }
+      .fact-label {
+        margin-top: 6px;
+        font-size: 13.5px;
+        color: var(--dark-soft);
+      }
+
+      /* Sections */
+      section {
+        scroll-margin-top: 74px;
+      }
+      .band-dark {
+        padding: clamp(64px, 7.5vw, 108px) var(--pad-x);
+      }
+      .band-light {
+        background: var(--light);
+        color: var(--ink);
+        padding: clamp(64px, 7.5vw, 108px) var(--pad-x);
+      }
+      .eyebrow {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+      .band-light .eyebrow {
+        color: var(--crimson);
+      }
+      .sec-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 0.93;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+
+      /* Story + Editorial Photo Spread */
+      .story-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .story-copy p {
+        margin: 18px 0 0;
+        font-size: 16px;
+        color: var(--dark-soft);
+      }
+      .story-copy p strong {
+        color: #fff;
+      }
+      .photo-spread {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+        align-items: end;
+      }
+      .photo-spread figure {
+        margin: 0;
+      }
+      .photo-spread img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+      .photo-spread figcaption {
+        margin-top: 10px;
+        font-size: 12.5px;
+        color: var(--dark-soft);
+      }
+
+      /* Interactive Split Classes Showcase (Zero 3x2 Slop Cards) */
+      .classes-stage {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      .class-rows {
+        border-top: 1px solid var(--light-line);
+      }
+      .class-row-btn {
+        width: 100%;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--light-line);
+        padding: 20px 6px;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        transition: padding-left 160ms ease, color 160ms ease;
+      }
+      .class-row-btn:hover {
+        padding-left: 10px;
+      }
+      .class-row-left {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+      }
+      .class-idx {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .class-row-name {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(30px, 3.2vw, 42px);
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .class-row-meta {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      .class-row-btn.is-active {
+        border-bottom-color: var(--ink);
+        padding-left: 10px;
+      }
+      .class-row-btn.is-active .class-idx,
+      .class-row-btn.is-active .class-row-meta {
+        color: var(--crimson);
+      }
+      .class-detail-pane {
+        position: sticky;
+        top: 96px;
+      }
+      .class-detail-img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 18px;
+        margin-bottom: 22px;
+      }
+      .class-detail-tag {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--crimson);
+      }
+      .class-detail-pane h3 {
+        margin: 6px 0 12px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 40px;
+        text-transform: uppercase;
+        line-height: 0.96;
+      }
+      .class-detail-pane p {
+        margin: 0 0 16px;
+        font-size: 16px;
+        color: var(--ink-soft);
+      }
+      .class-detail-note {
+        padding-top: 14px;
+        border-top: 1px solid var(--light-line);
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* Schedule Editorial Timetable (Zero Nested Cards) */
+      .sched-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .sched-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .day-btn {
+        background: transparent;
+        border: 1px solid var(--dark-line);
+        color: var(--dark-soft);
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+      .day-btn:hover {
+        border-color: var(--gold);
+        color: #fff;
+      }
+      .day-btn.is-active {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #11100f;
+      }
+      .timetable {
+        border-top: 1px solid var(--dark-line);
+      }
+      .time-row {
+        display: grid;
+        grid-template-columns: minmax(150px, 0.8fr) minmax(170px, 0.9fr) minmax(0, 1.5fr) auto;
+        gap: 20px;
+        align-items: baseline;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--dark-line);
+      }
+      .time-row[hidden] {
+        display: none;
+      }
+      .time-row.is-today {
+        border-bottom-color: rgba(227, 155, 61, 0.55);
+      }
+      .time-day {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 28px;
+        text-transform: uppercase;
+        line-height: 1;
+        color: #fff;
+      }
+      .time-today-mark {
+        display: none;
+        margin-left: 8px;
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--gold);
+        vertical-align: middle;
+      }
+      .time-row.is-today .time-today-mark {
+        display: inline;
+      }
+      .time-hours {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+      }
+      .time-class {
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+      }
+      .time-class small {
+        display: block;
+        margin-top: 2px;
+        font-size: 13.5px;
+        font-weight: 400;
+        color: var(--dark-soft);
+      }
+      .time-badge {
+        font-size: 12.5px;
+        color: var(--dark-soft);
+        white-space: nowrap;
+      }
+
+      /* Pricing Ledger (Clean Two-Column Editorial Rate Sheet, Zero Card Grid) */
+      .pricing-layout {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      .featured-rate {
+        background: var(--bg-dark);
+        color: #fff;
+        border-radius: 22px;
+        padding: clamp(28px, 4vw, 42px);
+      }
+      .featured-rate .rate-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .featured-rate h3 {
+        margin: 8px 0 14px;
+        font-family: var(--font-display);
+        font-size: 40px;
+        text-transform: uppercase;
+        line-height: 0.96;
+      }
+      .featured-price {
+        font-family: var(--font-display);
+        font-size: 76px;
+        font-weight: 800;
+        line-height: 0.9;
+        font-variant-numeric: tabular-nums;
+      }
+      .featured-price span {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--dark-soft);
+      }
+      .featured-rate p {
+        margin: 18px 0 26px;
+        font-size: 15px;
+        color: var(--dark-soft);
+      }
+
+      .rate-ledger {
+        border-top: 1px solid var(--light-line);
+      }
+      .rate-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--light-line);
+      }
+      .rate-row h4 {
+        margin: 0 0 4px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .rate-row p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-soft);
+        max-width: 520px;
+      }
+      .rate-val {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 34px;
+        line-height: 1;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .rate-val small {
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-soft);
+      }
+      .rate-footnote {
+        margin-top: 20px;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      /* Visit & Form */
+      .visit-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      .visit-list {
+        margin-top: 28px;
+        border-top: 1px solid var(--dark-line);
+      }
+      .visit-item {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--dark-line);
+      }
+      .visit-item h3 {
+        margin: 0 0 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .visit-item p {
+        margin: 0;
+        font-size: 15.5px;
+      }
+
+      .form-panel {
+        background: var(--bg-dark-2);
+        border: 1px solid var(--dark-line);
+        border-radius: 22px;
+        padding: clamp(24px, 3.5vw, 40px);
+      }
+      .form-panel h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 38px;
+        text-transform: uppercase;
+        line-height: 0.96;
+      }
+      .form-panel > p {
+        margin: 0 0 22px;
+        font-size: 14.5px;
+        color: var(--dark-soft);
+      }
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 15px;
+      }
+      .field label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--dark-soft);
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 12px 14px;
+        background: var(--bg-dark);
+        border: 1px solid rgba(250, 247, 242, 0.2);
+        border-radius: 12px;
+        color: #fff;
+        font-size: 14.5px;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: var(--gold);
+        outline: none;
+      }
+      .form-success {
+        display: none;
+        padding: 20px;
+        background: var(--bg-dark);
+        border: 1px solid var(--gold);
+        border-radius: 14px;
+      }
+      .form-success.is-visible {
+        display: block;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: #090807;
+        border-top: 1px solid var(--dark-line);
+        padding: 36px var(--pad-x);
+      }
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--dark-line);
+      }
+      .footer-bottom {
+        margin-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--dark-soft);
+      }
+
+      @media (max-width: 1040px) {
+        .story-grid,
+        .classes-stage,
+        .pricing-layout,
+        .visit-grid,
+        .audit-list {
+          grid-template-columns: 1fr;
+        }
+        .class-detail-pane {
+          position: static;
+        }
+        .time-row {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .nav-links,
+        .header-cta-desktop {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .fact-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .photo-spread,
+        .form-row-2 {
+          grid-template-columns: 1fr;
+        }
+        .class-row-meta {
+          display: none;
+        }
+        .hero {
+          min-height: 560px;
+          padding-bottom: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Redesign Concept Bar -->
+    <div class="preview-bar" role="region" aria-label="Redesign preview banner">
+      <div class="preview-bar-inner">
+        <span><strong>Redesign Preview</strong> prepared for Tankhead Thai Boxing (Denver, CO)</span>
+        <div class="preview-actions">
+          <button type="button" class="preview-toggle" id="auditToggle" aria-expanded="false" aria-controls="auditPanel">
+            See 4 fixes vs. current site
+          </button>
+          <a class="preview-credit" href="https://kimtaewoo.dev/en/">By Taewoo Kim</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="audit-panel" id="auditPanel" aria-hidden="true">
+      <strong style="font-size: 14px; color: #fff">What this preview fixes compared to tankheadthaiboxing.com</strong>
+      <div class="audit-list">
+        <div>
+          <h3>01. Mobile-Readable 2026 Schedule</h3>
+          <p>Replaces the static schedule image with an interactive day filter and live Denver day highlight.</p>
+        </div>
+        <div>
+          <h3>02. Faster, Reliable Loading</h3>
+          <p>Removes 257KB of legacy builder bloat and intermittent HTTP/2 connection resets on mobile.</p>
+        </div>
+        <div>
+          <h3>03. Template &amp; Copy Cleanup</h3>
+          <p>Removes the leftover "info@company.com" placeholder, 5x repeated banner text, and typos.</p>
+        </div>
+        <div>
+          <h3>04. Direct Drop-In &amp; 1:1 Inquiry</h3>
+          <p>Puts your $35 drop-in (credited toward month 1), kids boxing, and private sessions front and center.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="Tankhead Thai Boxing Home">
+          <span class="brand-icon" aria-hidden="true">T</span>
+          <span class="brand-name">TANKHEAD THAI BOXING</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#story">About</a>
+          <a href="#classes">Classes</a>
+          <a href="#schedule">2026 Schedule</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#visit">Find Us</a>
+        </nav>
+
+        <a class="btn-gold header-cta-desktop" href="#visit">Try a $35 Drop-In</a>
+
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+          Menu
+        </button>
+      </div>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#story">About</a>
+        <a href="#classes">Classes</a>
+        <a href="#schedule">2026 Schedule</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#visit">Find Us &amp; Contact</a>
+        <a class="btn-gold" href="#visit" style="margin-top: 4px">Try a $35 Drop-In</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Full-Bleed Photographic Hero -->
+      <section class="hero" id="top">
+        <img
+          class="hero-img"
+          src="./hero-ring.jpg"
+          alt="Muay Thai boxing ring and hanging heavy bags in warm afternoon light"
+          width="1440"
+          height="810"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-main">
+            <div class="hero-kicker">Denver, Colorado / Punch Kick Life</div>
+            <h1>AUTHENTIC MUAY THAI &amp; BOXING. NO EGO.</h1>
+            <p class="hero-lead">
+              Over 20 years of coaching across Thailand and the US. Whether you want serious cardio, practical self-defense, or ring prep, walk in 10 minutes before class and we take care of the rest.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn-gold" href="#schedule">See 2026 Schedule</a>
+              <a class="btn-ghost" href="#pricing">View No-Contract Pricing</a>
+            </div>
+          </div>
+
+          <div class="hero-walkin">
+            <div class="hero-walkin-title">$35 FIRST DROP-IN</div>
+            <p>
+              No pre-signup needed. Walk in 10 minutes early at 2600 W 2nd Ave, Unit 8. Join afterwards and we deduct the $35 from your first month.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Fact Strip -->
+      <div class="fact-strip" aria-label="Gym highlights">
+        <div>
+          <div class="fact-num">20<span>+</span> YRS</div>
+          <div class="fact-label">Coaching Muay Thai &amp; boxing in Asia and the US</div>
+        </div>
+        <div>
+          <div class="fact-num">5.0<span>★</span></div>
+          <div class="fact-label">Google rating across 35 Denver reviews</div>
+        </div>
+        <div>
+          <div class="fact-num">$0</div>
+          <div class="fact-label">Contracts, lock-ins, or hidden fees</div>
+        </div>
+        <div>
+          <div class="fact-num">7+ / 13+</div>
+          <div class="fact-label">Kids 1:1 from age 7, group classes from age 13</div>
+        </div>
+      </div>
+
+      <!-- Story & Editorial Spread -->
+      <section class="band-dark" id="story">
+        <div class="story-grid">
+          <div class="story-copy">
+            <span class="eyebrow">What is Tankhead?</span>
+            <h2 class="sec-title">FROM AN ARMY TANK CREW TO THAILAND TO DENVER.</h2>
+            <p>
+              Our head coach started learning martial arts in the US Army as a <strong>tank crewman</strong> (hence the name Tankhead) and has been training ever since. Our coaching staff has lived and fought in Thailand and trained with fighters around the world.
+            </p>
+            <p>
+              After 10 years building a loyal gym community in Louisiana, we moved to Denver in 2020. First-timers, lunchtime cardio regulars, teens, and fighters all share the same floor with real technique and zero intimidation.
+            </p>
+            <p style="font-size: 12.5px; color: var(--dark-soft); margin-top: 22px">
+              Sample gym photography shown for concept preview; replaced with real Tankhead Denver photos on launch.
+            </p>
+          </div>
+
+          <div class="photo-spread">
+            <figure>
+              <img src="./gear-detail.jpg" alt="Muay Thai leather gloves, Thai kick pads, and cotton hand wraps" width="1100" height="825" loading="lazy" />
+              <figcaption>Pad work, bags, clinching, and real fundamentals</figcaption>
+            </figure>
+            <figure>
+              <img src="./training-floor.jpg" alt="Clean martial arts striking floor with heavy bags and round timer" width="1100" height="825" loading="lazy" />
+              <figcaption>Welcoming Denver floor for beginners and fighters</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Split Classes Showcase (Zero 3x2 Card Grid) -->
+      <section class="band-light" id="classes">
+        <span class="eyebrow">Training Programs</span>
+        <h2 class="sec-title">TRAIN FOR FITNESS, FIGHTING, OR FUN.</h2>
+
+        <div class="classes-stage">
+          <div class="class-rows" role="tablist" aria-label="Tankhead training programs">
+            <button type="button" class="class-row-btn is-active" role="tab" aria-selected="true" data-class="muaythai">
+              <span class="class-row-left">
+                <span class="class-idx">01</span>
+                <span class="class-row-name">Muay Thai</span>
+              </span>
+              <span class="class-row-meta">All levels / Ages 13+</span>
+            </button>
+
+            <button type="button" class="class-row-btn" role="tab" aria-selected="false" data-class="cardio">
+              <span class="class-row-left">
+                <span class="class-idx">02</span>
+                <span class="class-row-name">Lunchtime Cardio</span>
+              </span>
+              <span class="class-row-meta">Mon, Wed, Fri / 12pm</span>
+            </button>
+
+            <button type="button" class="class-row-btn" role="tab" aria-selected="false" data-class="boxing">
+              <span class="class-row-left">
+                <span class="class-idx">03</span>
+                <span class="class-row-name">Traditional Boxing</span>
+              </span>
+              <span class="class-row-meta">Technical + HIIT</span>
+            </button>
+
+            <button type="button" class="class-row-btn" role="tab" aria-selected="false" data-class="fight">
+              <span class="class-row-left">
+                <span class="class-idx">04</span>
+                <span class="class-row-name">Fight Training</span>
+              </span>
+              <span class="class-row-meta">Ring &amp; Cage Prep</span>
+            </button>
+
+            <button type="button" class="class-row-btn" role="tab" aria-selected="false" data-class="private">
+              <span class="class-row-left">
+                <span class="class-idx">05</span>
+                <span class="class-row-name">1:1 &amp; Kids Boxing</span>
+              </span>
+              <span class="class-row-meta">Ages 7+ / Private Ring</span>
+            </button>
+
+            <button type="button" class="class-row-btn" role="tab" aria-selected="false" data-class="groups">
+              <span class="class-row-left">
+                <span class="class-idx">06</span>
+                <span class="class-row-name">Private Groups</span>
+              </span>
+              <span class="class-row-meta">Offices, Teams, Stage</span>
+            </button>
+          </div>
+
+          <div class="class-detail-pane" id="classDetail" aria-live="polite">
+            <img class="class-detail-img" id="classImg" src="./gear-detail.jpg" alt="Muay Thai gloves and Thai pads" width="1100" height="825" />
+            <div class="class-detail-tag" id="classTag">All Levels / Authentic Thai Boxing</div>
+            <h3 id="classTitle">Muay Thai</h3>
+            <p id="classDesc">
+              Focuses on the full range of Muay Thai techniques: strikes, kicks, knees, elbows, and clinching. We hit pads, heavy bags, and train safely together. One of the best cardio and conditioning workouts available.
+            </p>
+            <div class="class-detail-note" id="classNote">Beginners welcome every session. Show up 10 minutes before class.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Timetable Schedule (Replaces Static JPEG) -->
+      <section class="band-dark" id="schedule">
+        <div class="sched-top">
+          <div>
+            <span class="eyebrow">Updated for 2026</span>
+            <h2 class="sec-title">WEEKLY CLASS SCHEDULE.</h2>
+          </div>
+          <div class="sched-tabs" role="group" aria-label="Filter schedule by day">
+            <button type="button" class="day-btn is-active" data-day="all">All Days</button>
+            <button type="button" class="day-btn" data-day="mwf">Mon / Wed / Fri</button>
+            <button type="button" class="day-btn" data-day="tth">Tue / Thu</button>
+            <button type="button" class="day-btn" data-day="sat">Saturday</button>
+          </div>
+        </div>
+
+        <div class="timetable">
+          <div class="time-row" data-group="mwf" data-days="1,3,5">
+            <div class="time-day">Mon / Wed / Fri <span class="time-today-mark">TODAY</span></div>
+            <div class="time-hours">12:00 PM to 1:00 PM</div>
+            <div class="time-class">
+              Lunchtime Cardio Muay Thai
+              <small>Fast-paced 60-minute midday Muay Thai workout between Zoom calls.</small>
+            </div>
+            <div class="time-badge">Walk-in / All levels</div>
+          </div>
+
+          <div class="time-row" data-group="mwf" data-days="1,3,5">
+            <div class="time-day">Mon / Wed / Fri <span class="time-today-mark">TODAY</span></div>
+            <div class="time-hours">5:00 PM to 7:00 PM</div>
+            <div class="time-class">
+              Evening Muay Thai &amp; Boxing
+              <small>Full technical striking, pad rounds, bag work, and conditioning.</small>
+            </div>
+            <div class="time-badge">Ages 13+ welcome</div>
+          </div>
+
+          <div class="time-row" data-group="tth" data-days="2,4">
+            <div class="time-day">Tue / Thu <span class="time-today-mark">TODAY</span></div>
+            <div class="time-hours">5:00 PM to 8:00 PM</div>
+            <div class="time-class">
+              Muay Thai, Boxing &amp; Fight Training
+              <small>Extended 3-hour evening block for beginners, conditioning, and bout prep.</small>
+            </div>
+            <div class="time-badge">All levels + Fighters</div>
+          </div>
+
+          <div class="time-row" data-group="sat" data-days="6">
+            <div class="time-day">Saturday <span class="time-today-mark">TODAY</span></div>
+            <div class="time-hours">2:00 PM to 3:00 PM</div>
+            <div class="time-class">
+              Saturday Group Class
+              <small>Weekend striking session. Gym is closed on Sundays.</small>
+            </div>
+            <div class="time-badge">Walk-in / $35 first drop-in</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Rate Sheet (No 4x1 Card Wall) -->
+      <section class="band-light" id="pricing">
+        <span class="eyebrow">Simple Pricing</span>
+        <h2 class="sec-title">NO CONTRACTS. NO HIDDEN FEES.</h2>
+
+        <div class="pricing-layout">
+          <div class="featured-rate">
+            <span class="rate-eyebrow">Monthly Unlimited</span>
+            <h3>Unlimited Training</h3>
+            <div class="featured-price">$198 <span>/ month</span></div>
+            <p>
+              Full access to all Muay Thai, Lunchtime Cardio, and Boxing sessions with zero long-term contracts. Pay in person with Cash, Check, Credit Card, Venmo, or Zelle.
+            </p>
+            <a class="btn-gold" href="#visit" style="width: 100%">Start With a $35 Drop-In</a>
+          </div>
+
+          <div>
+            <div class="rate-ledger">
+              <div class="rate-row">
+                <div>
+                  <h4>Student Unlimited (Ages 14 to 18)</h4>
+                  <p>Full access to regular Muay Thai and Boxing classes on the weekly schedule.</p>
+                </div>
+                <div class="rate-val">$158 <small>/mo</small></div>
+              </div>
+
+              <div class="rate-row">
+                <div>
+                  <h4>First-Time Drop-In / Day Pass</h4>
+                  <p>For new members and out-of-towners. Deducted from your first month if you join afterwards (repeat drop-ins $40).</p>
+                </div>
+                <div class="rate-val">$35</div>
+              </div>
+
+              <div class="rate-row">
+                <div>
+                  <h4>One-Time Registration Fee</h4>
+                  <p>Applies to new monthly memberships. Pro-rates available on new signups; ask about couples, family, and college discounts.</p>
+                </div>
+                <div class="rate-val">$45</div>
+              </div>
+
+              <div class="rate-row">
+                <div>
+                  <h4>1:1 Adult Personal Training</h4>
+                  <p>45 to 60 min private Muay Thai, Kickboxing, or Boxing session tailored to your schedule. Bulk discounts available.</p>
+                </div>
+                <div class="rate-val">~$120 <small>/session</small></div>
+              </div>
+
+              <div class="rate-row">
+                <div>
+                  <h4>Kids 1:1 Boxing &amp; Muay Thai (Ages 7+)</h4>
+                  <p>30 min focused ring time with a trainer for proper technique, confidence, and anti-bullying skills. Bulk discounts available.</p>
+                </div>
+                <div class="rate-val">~$50 <small>/session</small></div>
+              </div>
+            </div>
+
+            <p class="rate-footnote">
+              Policy note: Private sessions require 24-hour cancellation notice by phone or text. Monthly memberships and private sessions are non-refundable and cannot be paused.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit & Contact -->
+      <section class="band-dark" id="visit">
+        <div class="visit-grid">
+          <div>
+            <span class="eyebrow">Find Us in Denver</span>
+            <h2 class="sec-title">WALK IN 10 MINUTES BEFORE CLASS.</h2>
+
+            <div class="visit-list">
+              <div class="visit-item">
+                <h3>Gym Address</h3>
+                <p>2600 W 2nd Ave, Unit 8, Denver, CO 80219</p>
+                <p style="margin-top: 8px; font-size: 14px">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Tankhead+Thai+Boxing+2600+W+2nd+Ave+Unit+8+Denver+CO+80219"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: var(--gold); font-weight: 600; text-decoration: underline"
+                    >Open in Google Maps &rarr;</a
+                  >
+                </p>
+              </div>
+
+              <div class="visit-item">
+                <h3>Drop-In Hours</h3>
+                <p style="color: var(--dark-soft)">
+                  Mon / Wed / Fri: <strong style="color: #fff">12pm to 1pm, 5pm to 7pm</strong><br />
+                  Tue / Thu: <strong style="color: #fff">5pm to 8pm</strong> / Sat: <strong style="color: #fff">2pm to 3pm</strong>
+                </p>
+              </div>
+
+              <div class="visit-item">
+                <h3>Payment Methods</h3>
+                <p style="color: var(--dark-soft)">Cash, Check, Credit Card, Venmo, or Zelle at the gym.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <span class="eyebrow">Questions or 1:1 Sessions</span>
+            <h3>MESSAGE TANKHEAD</h3>
+            <p>Ask about Kids 1:1 Boxing, private coaching, couples/college discounts, or office group sessions.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="cName">Your Name</label>
+                  <input id="cName" type="text" placeholder="Jordan Lee" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="cEmail">Email or Phone</label>
+                  <input id="cEmail" type="text" placeholder="jordan@example.com" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cTopic">Interested In</label>
+                <select id="cTopic">
+                  <option value="First-Time Drop-In ($35)">First-Time Drop-In ($35)</option>
+                  <option value="Unlimited / Student Membership">Unlimited / Student Membership</option>
+                  <option value="Adult 1:1 Personal Training">Adult 1:1 Personal Training</option>
+                  <option value="Kids 1:1 Boxing / Muay Thai (7+)">Kids 1:1 Boxing / Muay Thai (7+)</option>
+                  <option value="Private Group / Team Building">Private Group / Team Building</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cMsg">Message (optional)</label>
+                <textarea id="cMsg" rows="3" placeholder="Experience level, preferred days, or questions..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-gold" style="width: 100%; padding: 14px 20px">Send Message</button>
+            </form>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <h4 style="margin: 0 0 8px; font-family: var(--font-display); font-size: 28px; text-transform: uppercase">Message Previewed</h4>
+              <p id="successText" style="margin: 0 0 12px; font-size: 14px; color: var(--dark-soft)"></p>
+              <p style="margin: 0 0 16px; font-size: 12.5px; color: var(--dark-soft)">
+                Preview note: on launch, this form routes straight to your gym inbox (globalmeg@gmail.com).
+              </p>
+              <button type="button" class="btn-ghost" id="resetBtn">Test Another Message</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">T</span>
+          <span class="brand-name">TANKHEAD THAI BOXING</span>
+        </div>
+        <div style="font-size: 13.5px; color: var(--dark-soft)">2600 W 2nd Ave, Unit 8, Denver, CO 80219</div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright 2026 Tankhead Thai Boxing. Concept Redesign Preview (sample photography).</span>
+        <span>Prepared by <a href="https://kimtaewoo.dev/en/" style="color: #fff; text-decoration: underline">Taewoo Kim</a></span>
+      </div>
+    </footer>
+
+    <script>
+      const auditToggle = document.getElementById("auditToggle");
+      const auditPanel = document.getElementById("auditPanel");
+      auditToggle?.addEventListener("click", () => {
+        const open = auditPanel.classList.toggle("is-open");
+        auditToggle.setAttribute("aria-expanded", String(open));
+        auditPanel.setAttribute("aria-hidden", String(!open));
+        auditToggle.textContent = open ? "Hide comparison" : "See 4 fixes vs. current site";
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      menuBtn?.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.textContent = open ? "Close" : "Menu";
+      });
+      mobileDrawer?.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "Menu";
+        });
+      });
+
+      // Interactive Class Showcase
+      const CLASSES = {
+        muaythai: {
+          img: "./gear-detail.jpg",
+          alt: "Muay Thai gloves and Thai pads",
+          tag: "All Levels / Authentic Thai Boxing",
+          title: "Muay Thai",
+          desc: "Focuses on the full range of Muay Thai techniques: strikes, kicks, knees, elbows, and clinching. We hit pads, heavy bags, and train safely together. One of the best cardio and conditioning workouts available.",
+          note: "Beginners welcome every session. Show up 10 minutes before class.",
+        },
+        cardio: {
+          img: "./training-floor.jpg",
+          alt: "Heavy bag rack and round timer for lunchtime cardio",
+          tag: "Mid-Day Burn / 60 Minutes",
+          title: "Lunchtime Cardio Muay Thai",
+          desc: "The same authentic Muay Thai skill and technique packed into a fast-paced lunchtime workout hour. Take a break from Zoom calls with real pad work and bag rounds.",
+          note: "Mon, Wed, Fri from 12:00 PM to 1:00 PM.",
+        },
+        boxing: {
+          img: "./hero-ring.jpg",
+          alt: "Traditional boxing ring and heavy bags",
+          tag: "The Original HIIT Workout",
+          title: "Traditional Boxing",
+          desc: "Hardcore technical boxing broken down for maximum skill development and conditioning. We train both amateur and professional fighters while making boxing fun and accessible for everyone.",
+          note: "All levels welcome / Ages 13+ in group classes.",
+        },
+        fight: {
+          img: "./hero-ring.jpg",
+          alt: "Ring prepared for fight camp and sparring",
+          tag: "Ring & Cage Preparation",
+          title: "Fight Training",
+          desc: "Dedicated preparation for MMA, Boxing, or Muay Thai bouts. Whether you are stepping into the ring for the first time or are a seasoned competitor, we build technical sharpness and mental readiness.",
+          note: "Talk to our coaches at the gym about fight camp schedules.",
+        },
+        private: {
+          img: "./gear-detail.jpg",
+          alt: "Private coaching pads and gloves",
+          tag: "Adults & Kids Ages 7+",
+          title: "1:1 & Kids Boxing",
+          desc: "One-on-one ring time tailored to your pace. Adult sessions run 45 to 60 minutes (~$120 avg). Kids Boxing and Muay Thai (ages 7+) run 30 minutes (~$50 avg) for proper technique, confidence, and anti-bullying skills without rowdy group distractions.",
+          note: "Bulk discounts available. Arranged directly with your trainer (24h cancellation notice).",
+        },
+        groups: {
+          img: "./training-floor.jpg",
+          alt: "Open striking floor for private group workshops",
+          tag: "Offices, Schools & Stage Combat",
+          title: "Private Group Training",
+          desc: "Custom group workouts and team building for Denver offices, school athletic teams, and even theater groups staging realistic combat scenes.",
+          note: "Pricing varies by group size and request. Reach out below for details.",
+        },
+      };
+
+      const classImg = document.getElementById("classImg");
+      const classTag = document.getElementById("classTag");
+      const classTitle = document.getElementById("classTitle");
+      const classDesc = document.getElementById("classDesc");
+      const classNote = document.getElementById("classNote");
+
+      document.querySelectorAll(".class-row-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-class");
+          const item = CLASSES[key];
+          if (!item) return;
+          document.querySelectorAll(".class-row-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          classImg.src = item.img;
+          classImg.alt = item.alt;
+          classTag.textContent = item.tag;
+          classTitle.textContent = item.title;
+          classDesc.textContent = item.desc;
+          classNote.textContent = item.note;
+        });
+      });
+
+      // Schedule filter + Denver today highlight
+      const timeRows = Array.from(document.querySelectorAll(".time-row"));
+      document.querySelectorAll(".day-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const day = btn.getAttribute("data-day");
+          document.querySelectorAll(".day-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+          timeRows.forEach((row) => {
+            row.hidden = day !== "all" && row.getAttribute("data-group") !== day;
+          });
+        });
+      });
+
+      try {
+        const wk = new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", weekday: "short" }).format(new Date());
+        const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const today = map[wk];
+        timeRows.forEach((row) => {
+          const days = (row.getAttribute("data-days") || "").split(",").map(Number);
+          if (days.includes(today)) row.classList.add("is-today");
+        });
+      } catch {}
+
+      // Contact form preview
+      const form = document.getElementById("contactForm");
+      const successBox = document.getElementById("formSuccess");
+      const successText = document.getElementById("successText");
+      const resetBtn = document.getElementById("resetBtn");
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cName").value.trim() || "Visitor";
+        const email = document.getElementById("cEmail").value.trim();
+        if (!email) {
+          document.getElementById("cEmail").focus();
+          return;
+        }
+        const topic = document.getElementById("cTopic").value;
+        successText.textContent = name + " (" + email + ") inquired about: " + topic + ".";
+        form.style.display = "none";
+        successBox.classList.add("is-visible");
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        form.reset();
+        form.style.display = "block";
+        successBox.classList.remove("is-visible");
+      });
+    </script>
+  </body>
+</html>
