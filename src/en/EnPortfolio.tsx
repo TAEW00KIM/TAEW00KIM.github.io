@@ -1,594 +1,575 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "../data";
 import * as enData from "../data.en";
-import ThemeToggle from "../components/ThemeToggle";
+import { Magnetic } from "./Magnetic";
 import ProjectDrawer from "./ProjectDrawer";
 import { RichText } from "./RichText";
-import WorkShowcase from "./WorkShowcase";
-import { formatSeoulTime, playTactileTick } from "./tactile";
+import { formatSeoulTime } from "./tactile";
 import "./en.css";
 
-interface CmdItem {
+interface FeaturedPreview {
   id: string;
-  group: string;
-  label: string;
-  hint: string;
-  run: () => void;
+  shortTitle: string;
+  discipline: string;
+  metric: string;
+  bg: string;
+  image?: string;
 }
 
-const LAB_CARDS = [
+const FEATURED_PREVIEWS: FeaturedPreview[] = [
   {
-    num: "01",
-    title: "CLS & GraphQL Alias Batching Lab",
-    desc: "Compare array-index skeletons and N+1 waterfalls against stable slot keys and batched alias calls.",
-    href: "/lab/#cls-lab",
-    metric: "0.246 → 0.003 CLS",
+    id: "vling-perf",
+    shortTitle: "Vling Performance",
+    discipline: "Frontend & Web Vitals",
+    metric: "CLS 0.246 → 0.003",
+    bg: "#dfe2e6",
+    image: "/vling-video-search@2x.webp",
   },
   {
-    num: "02",
-    title: "AI / Vibe-Coded MVP Bug Rescue",
-    desc: "Toggle fixes for 375px overflow, double-submit race conditions, SSR hydration mismatches, and auth flashes.",
-    href: "/lab/#mvp-rescue",
-    metric: "4 live bug fixes",
+    id: "vling-search",
+    shortTitle: "Vling Search Redesign",
+    discipline: "Next.js & GraphQL",
+    metric: "2 req / 10 cards",
+    bg: "#d9dee3",
+    image: "/vling-channel-search@2x.webp",
   },
   {
-    num: "03",
-    title: "1,500-Row Virtualized Workspace",
-    desc: "Switch between zero-dependency window virtualization and full-DOM rendering with real browser frame timing.",
-    href: "/lab/#virtual-bench",
-    metric: "20 / 1,500 DOM rows",
-  },
-] as const;
-
-const PROCESS_STEPS = [
-  {
-    step: "01",
-    title: "Triage & Fixed Scope",
-    body: "Share your repository, Figma frames, or bug list. I inspect the real bottleneck first and reply with a clear scope, fixed timeline, and exact deliverables.",
+    id: "manager-desktop",
+    shortTitle: "Hufscheer Manager",
+    discipline: "Product & Real-time Web",
+    metric: "97.3% desktop records",
+    bg: "#e3e5e2",
+    image: "/hufscheer-cheer.png",
   },
   {
-    step: "02",
-    title: "Verifiable Preview Milestones",
-    body: "Every milestone ships to a live Vercel or staging URL so you can click through desktop and 375px mobile states on real devices before moving forward.",
+    id: "history-mcp",
+    shortTitle: "History MCP Search",
+    discipline: "AI Pipeline & Hybrid Search",
+    metric: "~540K indexed records",
+    bg: "#23252a",
   },
   {
-    step: "03",
-    title: "Clean TypeScript Handoff",
-    body: "No tangled AI-generated patches. You get strict TypeScript, regression tests where they matter, and a concise handoff note your team can maintain.",
+    id: "hanpan",
+    shortTitle: "Hanpan iOS",
+    discipline: "SwiftUI, Security & QA Gate",
+    metric: "App Store 1.0 / 13 → 0",
+    bg: "#26282d",
+    image: "/hufscheer-timeline.png",
   },
-] as const;
+];
 
 export default function EnPortfolio() {
   const { site, hero, experience, projects, resume } = enData;
-  const [seoulTime, setSeoulTime] = useState<string>("");
-  const [scrollPct, setScrollPct] = useState<number>(0);
-  const [soundOn, setSoundOn] = useState<boolean>(false);
-  const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
-  const [openProject, setOpenProject] = useState<Project | null>(null);
-  const [paletteOpen, setPaletteOpen] = useState<boolean>(false);
-  const [paletteQuery, setPaletteQuery] = useState<string>("");
-  const [paletteIdx, setPaletteIdx] = useState<number>(0);
-  const paletteInputRef = useRef<HTMLInputElement | null>(null);
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  const featuredIds = new Set(FEATURED_PREVIEWS.map((f) => f.id));
+  const extraProjects = projects.filter((p) => !featuredIds.has(p.id));
 
-  const tab = (id: string) => experience.tabs.find((t) => t.id === id);
-  const work = tab("work");
-  const activity = tab("activity");
-  const edu = tab("edu");
-  const award = tab("award");
+  const [seoulTime, setSeoulTime] = useState("");
+  const [showFloatingMenu, setShowFloatingMenu] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showArchive, setShowArchive] = useState(false);
+  const [openProject, setOpenProject] = useState<Project | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  // Floating cursor-following work preview (Dennis signature)
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const floatRef = useRef<HTMLDivElement | null>(null);
+  const cursorRef = useRef<HTMLDivElement | null>(null);
+  const posRef = useRef({ x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0 });
+
+  const workExp = experience.tabs.find((t) => t.id === "work");
+  const eduExp = experience.tabs.find((t) => t.id === "edu");
+  const actExp = experience.tabs.find((t) => t.id === "activity");
+  const awardExp = experience.tabs.find((t) => t.id === "award");
 
   useEffect(() => {
-    const updateClock = () => setSeoulTime(formatSeoulTime(new Date()));
-    updateClock();
-    const id = window.setInterval(updateClock, 30_000);
+    const tick = () => setSeoulTime(formatSeoulTime(new Date()));
+    tick();
+    const id = window.setInterval(tick, 30_000);
     return () => window.clearInterval(id);
   }, []);
 
   useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        setScrollPct(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
-      });
-    };
+    const onScroll = () => setShowFloatingMenu(window.scrollY > 320);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        playTactileTick(soundOn, "click");
-        setPaletteOpen((v) => !v);
-        setPaletteQuery("");
-        setPaletteIdx(0);
-      } else if (e.key === "Escape" && paletteOpen) {
-        setPaletteOpen(false);
-      }
+      if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [paletteOpen, soundOn]);
+  }, [menuOpen]);
 
+  // Smooth inertial lerp loop for the floating project thumbnail & View cursor
   useEffect(() => {
-    if (paletteOpen) paletteInputRef.current?.focus();
-  }, [paletteOpen]);
+    let raf = 0;
+    const step = () => {
+      const p = posRef.current;
+      p.x += (p.tx - p.x) * 0.12;
+      p.y += (p.ty - p.y) * 0.12;
+      p.cx += (p.tx - p.cx) * 0.22;
+      p.cy += (p.ty - p.cy) * 0.22;
+      if (floatRef.current) {
+        floatRef.current.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      }
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${p.cx.toFixed(1)}px, ${p.cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const handleWorkMouseMove = (e: React.MouseEvent) => {
+    posRef.current.tx = e.clientX;
+    posRef.current.ty = e.clientY;
+  };
 
   const copyEmail = async () => {
-    playTactileTick(soundOn, "confirm");
     try {
       await navigator.clipboard.writeText(site.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2200);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
     } catch {
       window.location.href = `mailto:${site.email}`;
     }
   };
 
-  const jumpTo = (id: string) => {
-    playTactileTick(soundOn, "click");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const commands = useMemo<CmdItem[]>(() => {
-    const base: CmdItem[] = [
-      { id: "go-work", group: "Navigate", label: "Selected Engineering Work", hint: "#work", run: () => jumpTo("work") },
-      { id: "go-lab", group: "Navigate", label: "Open Frontend Engineering Lab", hint: "/lab/", run: () => { window.location.href = "/lab/"; } },
-      { id: "go-process", group: "Navigate", label: "How I Work (Delivery Process)", hint: "#process", run: () => jumpTo("process") },
-      { id: "go-exp", group: "Navigate", label: "Experience & Background", hint: "#experience", run: () => jumpTo("experience") },
-      { id: "go-skills", group: "Navigate", label: "Technical Stack", hint: "#skills", run: () => jumpTo("skills") },
-      { id: "act-email", group: "Actions", label: `Copy email (${site.email})`, hint: "clipboard", run: () => { void copyEmail(); } },
-      {
-        id: "act-sound",
-        group: "Actions",
-        label: soundOn ? "Turn tactile sound off" : "Turn tactile sound on",
-        hint: "Web Audio",
-        run: () => {
-          const next = !soundOn;
-          setSoundOn(next);
-          if (next) playTactileTick(true, "confirm");
-        },
-      },
-      { id: "act-ko", group: "Links", label: "Switch to Korean Resume", hint: "/", run: () => { window.location.href = "/"; } },
-      { id: "act-gh", group: "Links", label: "Open GitHub Profile", hint: "external", run: () => { window.open(site.github, "_blank", "noopener,noreferrer"); } },
-    ];
-    const projCmds: CmdItem[] = projects.slice(0, 6).map((p) => ({
-      id: `proj-${p.id}`,
-      group: "Case Studies",
-      label: p.title,
-      hint: p.stat?.value ?? p.period,
-      run: () => setOpenProject(p),
-    }));
-    return [...base, ...projCmds];
-  }, [projects, site.email, site.github, soundOn]);
-
-  const filteredCommands = commands.filter((c) => {
-    const q = paletteQuery.trim().toLowerCase();
-    if (!q) return true;
-    return c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q);
-  });
-
   return (
-    <div className="en-root">
-      <div className="en-grain" aria-hidden="true" />
-      <div className="en-progress" style={{ transform: `scaleX(${scrollPct / 100})` }} aria-hidden="true" />
-
-      <header className="en-topbar">
-        <div className="en-wrap en-topbar-in">
-          <a
-            className="en-brand"
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              playTactileTick(soundOn, "soft");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+    <div className="dn-root">
+      {/* Floating magnetic hamburger button after scrolling past hero */}
+      <div className={`dn-fab-wrap ${showFloatingMenu || menuOpen ? "is-visible" : ""}`}>
+        <Magnetic strength={0.32}>
+          <button
+            type="button"
+            className={`dn-fab ${menuOpen ? "is-open" : ""}`}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
           >
-            <span className="en-brand-name">{site.nameEn}</span>
-            <span className="en-brand-role mono">Full-stack / Frontend</span>
-          </a>
-
-          <div className="en-status-pill" aria-label="Location and availability">
-            <span className="en-status-dot" aria-hidden="true" />
-            <span className="mono">
-              Seoul, KR{seoulTime ? ` / ${seoulTime} KST` : ""} / Available
+            <span className="dn-fab-fill" aria-hidden="true" />
+            <span className="dn-fab-lines" aria-hidden="true">
+              <span />
+              <span />
             </span>
+          </button>
+        </Magnetic>
+      </div>
+
+      {/* Side navigation drawer */}
+      {menuOpen && (
+        <div className="dn-nav-backdrop" role="presentation" onClick={() => setMenuOpen(false)}>
+          <aside className="dn-nav-drawer" aria-label="Site navigation" onClick={(e) => e.stopPropagation()}>
+            <p className="dn-drawer-kicker">NAVIGATION</p>
+            <nav className="dn-drawer-links">
+              <a href="#top" onClick={() => setMenuOpen(false)}>Home</a>
+              <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+              <a href="/lab/" onClick={() => setMenuOpen(false)}>Interactive Lab</a>
+              <a href="#background" onClick={() => setMenuOpen(false)}>Background</a>
+              <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            </nav>
+            <div className="dn-drawer-foot">
+              <p className="dn-drawer-kicker">LINKS</p>
+              <div className="dn-drawer-socials">
+                <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+                <a href="/">한국어</a>
+                <a href="/en/llms.txt">llms.txt</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      )}
+
+      {/* ==================== 1. HERO (Stone Grey #999D9E) ==================== */}
+      <header id="top" className="dn-hero">
+        <div className="dn-topbar">
+          <Magnetic strength={0.2}>
+            <a className="dn-credit" href="#top">
+              <span className="dn-copy-mark" aria-hidden="true">©</span>
+              <span>Code by Taewoo</span>
+            </a>
+          </Magnetic>
+          <nav className="dn-nav" aria-label="Main navigation">
+            <a href="#work"><span>Work</span></a>
+            <a href="/lab/"><span>Lab</span></a>
+            <a href="#background"><span>About</span></a>
+            <a href="#contact"><span>Contact</span></a>
+            <a href="/" hrefLang="ko"><span>한국어</span></a>
+          </nav>
+        </div>
+
+        <div className="dn-hero-portrait" aria-hidden="true">
+          <img
+            src="/portrait-cutout.png"
+            alt="Kim Taewoo portrait"
+            width={512}
+            height={658}
+            fetchPriority="high"
+          />
+        </div>
+
+        <div className="dn-hero-middle">
+          <div className="dn-location">
+            <div className="dn-location-text">
+              <span>Located</span>
+              <span>in Seoul,</span>
+              <span>South Korea</span>
+            </div>
+            <div className="dn-globe" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.3">
+                <circle cx="18" cy="18" r="14" />
+                <ellipse cx="18" cy="18" rx="6.5" ry="14" />
+                <line x1="4" y1="18" x2="32" y2="18" />
+                <path d="M6.5 11.5 Q18 14.5 29.5 11.5" />
+                <path d="M6.5 24.5 Q18 21.5 29.5 24.5" />
+              </svg>
+            </div>
           </div>
 
-          <nav className="en-topnav" aria-label="Primary navigation">
-            <a href="#work" onClick={() => playTactileTick(soundOn, "soft")}>Work</a>
-            <a href="/lab/">Lab</a>
-            <a href="#experience" onClick={() => playTactileTick(soundOn, "soft")}>Experience</a>
-            <button
-              type="button"
-              className="en-nav-btn mono"
-              aria-pressed={soundOn}
-              onClick={() => {
-                const next = !soundOn;
-                setSoundOn(next);
-                if (next) playTactileTick(true, "confirm");
-              }}
-              title="Toggle subtle tactile click sound"
-            >
-              Sound: {soundOn ? "On" : "Off"}
-            </button>
-            <a href="/" hrefLang="ko">한국어</a>
-            <ThemeToggle />
-          </nav>
+          <div className="dn-role-block">
+            <span className="dn-role-arrow" aria-hidden="true">↘</span>
+            <h1>
+              <span>Full-stack</span>
+              <span>&amp; Frontend Engineer</span>
+            </h1>
+          </div>
+        </div>
+
+        <div className="dn-big-name" aria-hidden="true">
+          <div className="dn-big-track">
+            <span>Kim Taewoo</span>
+            <span className="dn-big-dash" />
+            <span>Kim Taewoo</span>
+            <span className="dn-big-dash" />
+            <span>Kim Taewoo</span>
+            <span className="dn-big-dash" />
+            <span>Kim Taewoo</span>
+            <span className="dn-big-dash" />
+          </div>
         </div>
       </header>
 
-      <div id="top" className="en-wrap en-page">
-        <section className="en-hero" aria-labelledby="en-hero-title">
-          <p className="en-kicker mono en-enter" style={{ "--delay": "0ms" } as React.CSSProperties}>
-            SEOUL, SOUTH KOREA / ENGLISH, KOREAN, PORTUGUESE
-          </p>
-          <h1 id="en-hero-title" className="en-hero-title en-enter" style={{ "--delay": "60ms" } as React.CSSProperties}>
-            Full-stack &amp; frontend craft built for <em>real traffic</em>.
-          </h1>
-          <div className="en-hero-grid en-enter" style={{ "--delay": "120ms" } as React.CSSProperties}>
-            <div className="en-hero-copy">
-              <p className="en-hero-lead">{hero.tagline[0]} {hero.tagline[1]}</p>
-              <p className="en-hero-sub">{hero.tagline[2]}</p>
-            </div>
-            <div className="en-hero-actions">
-              <button type="button" className="en-btn-primary" onClick={() => void copyEmail()}>
-                {copiedEmail ? `Copied ${site.email}` : `Copy ${site.email}`}
-              </button>
-              <a className="en-btn-secondary" href="/lab/">
-                Try Interactive Lab ↗
-              </a>
-              <div className="en-hero-sublinks mono">
-                <a href={`mailto:${site.email}`}>Direct email</a>
-                <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-                <a href={site.resumePdf} download="Kim_Taewoo_Resume_ko.pdf">Resume PDF (KR)</a>
+      <main className="dn-main">
+        {/* ==================== 2. INTRO (Pure White) ==================== */}
+        <section className="dn-intro dn-wrap" aria-label="Introduction">
+          <div className="dn-intro-grid">
+            <p className="dn-intro-statement">
+              Helping teams ship fast, resilient web products that hold up under real traffic.
+              No unnecessary noise, always measured in production.
+            </p>
+            <div className="dn-intro-side">
+              <p className="dn-intro-copy">
+                {hero.tagline[1]} {hero.tagline[2]}
+              </p>
+              <div className="dn-intro-cta">
+                <Magnetic strength={0.35}>
+                  <a className="dn-circle-btn" href="/lab/">
+                    <span className="dn-circle-fill" aria-hidden="true" />
+                    <span className="dn-circle-text">Live Lab</span>
+                  </a>
+                </Magnetic>
               </div>
             </div>
           </div>
         </section>
 
-        <ul className="en-metrics en-enter" style={{ "--delay": "180ms" } as React.CSSProperties} aria-label="Verified engineering metrics">
-          <li>
-            <span className="en-metric-val mono">0.246 → 0.003</span>
-            <span className="en-metric-label">Vling search CLS after stable grid-slot skeleton keys (sandbox)</span>
-          </li>
-          <li>
-            <span className="en-metric-val mono">2 req / 10 cards</span>
-            <span className="en-metric-label">Channel search video fetches batched via standard GraphQL aliases</span>
-          </li>
-          <li>
-            <span className="en-metric-val mono">~210K views</span>
-            <span className="en-metric-label">Hufscheer live sports service (~7.6K active users, 97.3% desktop records)</span>
-          </li>
-          <li>
-            <span className="en-metric-val mono">~540K records</span>
-            <span className="en-metric-label">Personal hybrid MCP search index (top-10 hits 25 → 29 of 35)</span>
-          </li>
-        </ul>
+        {/* ==================== 3. RECENT WORK (Hover Cursor Preview) ==================== */}
+        <section id="work" className="dn-work dn-wrap" aria-labelledby="dn-work-heading">
+          <div className="dn-section-top">
+            <h2 id="dn-work-heading" className="dn-label">RECENT WORK</h2>
+            <span className="dn-label dn-hide-mobile">CLICK ANY ROW FOR FULL CASE STUDY</span>
+          </div>
 
-        <main>
-          <WorkShowcase
-            projects={projects}
-            soundOn={soundOn}
-            onOpenProject={(p) => setOpenProject(p)}
-          />
-
-          <section id="lab-preview" className="en-section" aria-labelledby="lab-preview-heading">
-            <div className="en-sec-head">
-              <div>
-                <p className="en-kicker mono">02 / INTERACTIVE ENGINEERING LAB</p>
-                <h2 id="lab-preview-heading" className="en-serif-h2">
-                  Don&apos;t just read claims, <em>test them live</em> in your browser.
-                </h2>
-              </div>
-              <a className="en-btn-secondary" href="/lab/">
-                Open full Lab (/lab) ↗
-              </a>
-            </div>
-            <div className="en-lab-cards">
-              {LAB_CARDS.map((card) => (
-                <a
-                  key={card.num}
-                  href={card.href}
-                  className="en-lab-card"
-                  onMouseEnter={() => playTactileTick(soundOn, "soft")}
+          <ul
+            className="dn-work-list"
+            onMouseMove={handleWorkMouseMove}
+            onMouseLeave={() => setHoverIdx(null)}
+          >
+            {FEATURED_PREVIEWS.map((item, idx) => {
+              const proj = byId.get(item.id);
+              if (!proj) return null;
+              return (
+                <li
+                  key={item.id}
+                  id={`p-${item.id}`}
+                  onMouseEnter={(e) => {
+                    posRef.current.tx = e.clientX;
+                    posRef.current.ty = e.clientY;
+                    if (hoverIdx === null) {
+                      posRef.current.x = e.clientX;
+                      posRef.current.y = e.clientY;
+                      posRef.current.cx = e.clientX;
+                      posRef.current.cy = e.clientY;
+                    }
+                    setHoverIdx(idx);
+                  }}
                 >
-                  <div className="en-lab-card-top mono">
-                    <span>EXP {card.num}</span>
-                    <span className="is-accent-text">{card.metric}</span>
-                  </div>
-                  <h3>{card.title}</h3>
-                  <p>{card.desc}</p>
-                  <span className="en-lab-card-cta mono">Launch experiment →</span>
-                </a>
-              ))}
-            </div>
-          </section>
+                  <button
+                    type="button"
+                    className="dn-work-row"
+                    onClick={() => setOpenProject(proj)}
+                  >
+                    <span className="dn-work-title">{item.shortTitle}</span>
+                    <span className="dn-work-meta">
+                      <span>{item.discipline}</span>
+                      <span className="dn-work-metric mono">{item.metric}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
 
-          <section id="process" className="en-section" aria-labelledby="process-heading">
-            <div className="en-sec-head">
-              <div>
-                <p className="en-kicker mono">03 / HOW I WORK</p>
-                <h2 id="process-heading" className="en-serif-h2">
-                  Predictable milestones for <em>fast-moving</em> product teams.
-                </h2>
-              </div>
-              <p className="en-sec-note">
-                Available for focused Next.js / React frontend engineering, AI-generated MVP rescue (Lovable, Bolt,
-                Cursor), and performance optimization.
-              </p>
-            </div>
-            <ol className="en-process-grid">
-              {PROCESS_STEPS.map((item) => (
-                <li key={item.step}>
-                  <span className="en-process-num mono">{item.step}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
+          <div className="dn-more-row">
+            <Magnetic strength={0.28}>
+              <button
+                type="button"
+                className="dn-pill-btn"
+                aria-expanded={showArchive}
+                onClick={() => setShowArchive((v) => !v)}
+              >
+                <span className="dn-pill-fill" aria-hidden="true" />
+                <span className="dn-pill-text">
+                  {showArchive ? "Hide archive" : "More work"}
+                  <sup>{projects.length}</sup>
+                </span>
+              </button>
+            </Magnetic>
+            <Magnetic strength={0.28}>
+              <a className="dn-pill-btn" href="/lab/">
+                <span className="dn-pill-fill" aria-hidden="true" />
+                <span className="dn-pill-text">Interactive Lab ↗</span>
+              </a>
+            </Magnetic>
+          </div>
+
+          {/* All remaining projects stay rendered in DOM (visually expanded on demand) for SEO/GEO completeness */}
+          <div className={`dn-archive ${showArchive ? "is-open" : ""}`}>
+            <ul className="dn-archive-list">
+              {extraProjects.map((p) => (
+                <li key={p.id} id={`p-${p.id}`}>
+                  <button type="button" className="dn-archive-row" onClick={() => setOpenProject(p)}>
+                    <span className="dn-archive-title">{p.title}</span>
+                    <span className="dn-archive-sub">{p.org} / {p.period}</span>
+                    <span className="dn-archive-stat mono">{p.stat?.value ?? p.key ?? ""}</span>
+                  </button>
                 </li>
               ))}
-            </ol>
-          </section>
+            </ul>
+          </div>
+        </section>
 
-          <section id="experience" className="en-section" aria-labelledby="exp-heading">
-            <div className="en-sec-head">
-              <div>
-                <p className="en-kicker mono">04 / EXPERIENCE &amp; BACKGROUND</p>
-                <h2 id="exp-heading" className="en-serif-h2">
-                  Where I&apos;ve built, <em>shipped</em>, and led.
-                </h2>
-              </div>
-              <p className="en-sec-note">{site.school}</p>
+        {/* ==================== 4. BACKGROUND (Experience, Education, Stack) ==================== */}
+        <section id="background" className="dn-bg dn-wrap" aria-labelledby="dn-bg-heading">
+          <div className="dn-section-top">
+            <h2 id="dn-bg-heading" className="dn-label">EXPERIENCE &amp; BACKGROUND</h2>
+            <span className="dn-label">ENGLISH, KOREAN, PORTUGUESE</span>
+          </div>
+
+          {workExp && (
+            <div className="dn-exp-list">
+              {workExp.items.map((item) => (
+                <article key={`${item.org}-${item.title}`} className="dn-exp-row">
+                  <span className="dn-exp-period mono">{item.period}</span>
+                  <div className="dn-exp-main">
+                    <h3>{item.title}</h3>
+                    <p className="dn-exp-org">{item.org}</p>
+                    <ul className="dn-bullets">
+                      {item.bullets.map((b, i) =>
+                        Array.isArray(b) ? (
+                          <li key={i} className="dn-sub-wrap">
+                            <ul className="dn-sub-bullets">
+                              {b.map((sub, j) => (
+                                <li key={j}><RichText text={sub} /></li>
+                              ))}
+                            </ul>
+                          </li>
+                        ) : (
+                          <li key={i}><RichText text={b} /></li>
+                        ),
+                      )}
+                    </ul>
+                  </div>
+                  <p className="dn-exp-tags mono">{(item.tags ?? []).join(" / ")}</p>
+                </article>
+              ))}
             </div>
+          )}
 
-            {work && (
-              <div className="en-exp-group">
-                <h3 className="en-group-title mono">{work.label.toUpperCase()}</h3>
-                <ul className="en-entry-list">
-                  {work.items.map((item) => (
-                    <li key={`${item.org}-${item.title}`} className="en-entry">
-                      <span className="en-entry-date mono">{item.period}</span>
-                      <div className="en-entry-body">
-                        <h4>{item.title}</h4>
-                        <p className="en-entry-org">{item.org}</p>
-                        <ul className="en-bullets">
-                          {item.bullets.map((b, i) =>
-                            Array.isArray(b) ? (
-                              <li key={i} className="en-sub-wrap">
-                                <ul className="en-sub-bullets">
-                                  {b.map((sub, j) => (
-                                    <li key={j}><RichText text={sub} /></li>
-                                  ))}
-                                </ul>
-                              </li>
-                            ) : (
-                              <li key={i}><RichText text={b} /></li>
-                            ),
-                          )}
-                        </ul>
-                        {item.tags && item.tags.length > 0 && (
-                          <p className="en-entry-tags mono">{item.tags.join(" / ")}</p>
-                        )}
-                      </div>
+          <div className="dn-info-grid">
+            {eduExp && (
+              <div>
+                <h3 className="dn-label">EDUCATION &amp; LANGUAGES</h3>
+                <ul className="dn-info-list">
+                  {eduExp.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <span>{item.org} ({item.period})</span>
+                      {item.bullets.map((b, i) =>
+                        typeof b === "string" ? (
+                          <p key={i}><RichText text={b} /></p>
+                        ) : null,
+                      )}
                     </li>
                   ))}
                 </ul>
               </div>
             )}
 
-            <div className="en-bg-two-col">
-              {activity && (
-                <div className="en-exp-group">
-                  <h3 className="en-group-title mono">{activity.label.toUpperCase()}</h3>
-                  <ul className="en-compact-list">
-                    {activity.items.map((item) => (
-                      <li key={`${item.org}-${item.title}`}>
-                        <div className="en-compact-top">
-                          <h4>{item.title}</h4>
-                          <span className="mono en-dim">{item.period}</span>
-                        </div>
-                        <p className="en-entry-org">{item.org}</p>
-                        {item.bullets.length > 0 && (
-                          <p className="en-compact-desc">
-                            <RichText text={item.bullets.filter((b): b is string => typeof b === "string").join(" ")} />
-                          </p>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="en-bg-stack">
-                {edu && (
-                  <div className="en-exp-group">
-                    <h3 className="en-group-title mono">{edu.label.toUpperCase()}</h3>
-                    <ul className="en-compact-list">
-                      {edu.items.map((item) => (
-                        <li key={item.title}>
-                          <div className="en-compact-top">
-                            <h4>{item.title}</h4>
-                            <span className="mono en-dim">{item.period}</span>
-                          </div>
-                          <p className="en-entry-org">{item.org}</p>
-                          {item.bullets.length > 0 && (
-                            <ul className="en-bullets">
-                              {item.bullets.map((b, i) =>
-                                typeof b === "string" ? <li key={i}><RichText text={b} /></li> : null,
-                              )}
-                            </ul>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {award && (
-                  <div className="en-exp-group">
-                    <h3 className="en-group-title mono">{award.label.toUpperCase()}</h3>
-                    <ul className="en-compact-list">
-                      {award.items.map((item) => (
-                        <li key={item.title}>
-                          <div className="en-compact-top">
-                            <h4>{item.title}</h4>
-                            <span className="mono en-dim">{item.period}</span>
-                          </div>
-                          <p className="en-entry-org">{item.org}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-
-          <section id="skills" className="en-section" aria-labelledby="skills-heading">
-            <div className="en-sec-head">
+            {actExp && (
               <div>
-                <p className="en-kicker mono">05 / TECHNICAL STACK</p>
-                <h2 id="skills-heading" className="en-serif-h2">
-                  Tools used in <em>production</em>.
-                </h2>
+                <h3 className="dn-label">LEADERSHIP &amp; ACTIVITIES</h3>
+                <ul className="dn-info-list">
+                  {actExp.items.map((item) => (
+                    <li key={`${item.org}-${item.title}`}>
+                      <strong>{item.title}</strong>
+                      <span>{item.org} ({item.period})</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-            <dl className="en-skills-grid">
-              {resume.skills.map((group) => (
-                <div key={group.group}>
-                  <dt className="mono">{group.group.toUpperCase()}</dt>
-                  <dd>{group.items.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+            )}
 
-          <section id="contact" className="en-cta" aria-labelledby="contact-heading">
             <div>
-              <p className="en-kicker mono">START A CONVERSATION</p>
-              <h2 id="contact-heading" className="en-serif-h2">
-                Have a Next.js app, Figma handoff, or AI MVP to <em>ship cleanly</em>?
-              </h2>
-              <p className="en-cta-desc">
-                Send your repository, live URL, or brief. Clear communication in English, Korean, and Portuguese.
-              </p>
+              <h3 className="dn-label">STACK &amp; AWARDS</h3>
+              <dl className="dn-stack-dl">
+                {resume.skills.map((s) => (
+                  <div key={s.group}>
+                    <dt>{s.group}</dt>
+                    <dd>{s.items.join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+              {awardExp && (
+                <ul className="dn-awards-mini">
+                  {awardExp.items.map((a) => (
+                    <li key={a.title}>
+                      <span>{a.title}</span>
+                      <span className="mono">{a.period}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <div className="en-cta-actions">
-              <button type="button" className="en-btn-primary" onClick={() => void copyEmail()}>
-                {copiedEmail ? "Email copied to clipboard" : `Copy ${site.email}`}
-              </button>
-              <a className="en-btn-secondary" href={`mailto:${site.email}?subject=Project%20Inquiry`}>
-                Open email client ↗
-              </a>
-            </div>
-          </section>
-        </main>
+          </div>
+        </section>
+      </main>
 
-        <footer className="en-footer">
-          <p className="mono">
-            {site.nameEn} / {site.footer} / <a href="/lab/">Lab</a> / <a href="/">한국어 이력서</a> /{" "}
-            <a href="/en/llms.txt">llms.txt</a>
-          </p>
-        </footer>
+      {/* Curved bridge into dark footer */}
+      <div className="dn-curve-wrap" aria-hidden="true">
+        <div className="dn-curve" />
       </div>
 
-      {/* Tactile floating dock (Rauno-inspired utility bar) */}
-      <nav className="en-dock" aria-label="Quick navigation dock">
-        <button type="button" onClick={() => jumpTo("work")}>Work</button>
-        <a href="/lab/">Lab</a>
-        <button type="button" onClick={() => jumpTo("process")}>Process</button>
-        <button type="button" onClick={() => jumpTo("experience")}>Experience</button>
-        <span className="en-dock-sep" aria-hidden="true" />
-        <button type="button" className="is-accent-btn" onClick={() => void copyEmail()}>
-          {copiedEmail ? "Copied" : "Email"}
-        </button>
-        <button
-          type="button"
-          className="en-dock-kbd mono"
-          onClick={() => {
-            playTactileTick(soundOn, "click");
-            setPaletteOpen(true);
-            setPaletteQuery("");
-            setPaletteIdx(0);
-          }}
-          aria-label="Open command palette"
-        >
-          ⌘K
-        </button>
-      </nav>
+      {/* ==================== 5. FOOTER (Deep Charcoal #1C1D20) ==================== */}
+      <footer id="contact" className="dn-footer">
+        <div className="dn-wrap dn-footer-in">
+          <div className="dn-footer-top">
+            <div className="dn-footer-headline">
+              <div className="dn-footer-title-line">
+                <img className="dn-footer-avatar" src="/portrait.jpg" alt="" width={72} height={72} />
+                <h2>Let&apos;s work</h2>
+              </div>
+              <h2>together</h2>
+            </div>
+            <span className="dn-footer-arrow" aria-hidden="true">↙</span>
+          </div>
 
-      <ProjectDrawer project={openProject} onClose={() => setOpenProject(null)} />
+          <div className="dn-footer-rule-wrap">
+            <div className="dn-footer-rule" />
+            <div className="dn-footer-circle-pos">
+              <Magnetic strength={0.35}>
+                <button
+                  type="button"
+                  className="dn-circle-btn is-blue"
+                  onClick={() => void copyEmail()}
+                >
+                  <span className="dn-circle-fill" aria-hidden="true" />
+                  <span className="dn-circle-text">{copied ? "Copied" : "Get in touch"}</span>
+                </button>
+              </Magnetic>
+            </div>
+          </div>
 
-      {paletteOpen && (
-        <div className="en-cmd-backdrop" role="presentation" onClick={() => setPaletteOpen(false)}>
-          <div
-            className="en-cmd-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Quick command palette"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <input
-              ref={paletteInputRef}
-              type="text"
-              className="en-cmd-input"
-              value={paletteQuery}
-              placeholder="Jump to section, case study, or action..."
-              onChange={(e) => {
-                setPaletteQuery(e.target.value);
-                setPaletteIdx(0);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowDown") {
-                  e.preventDefault();
-                  setPaletteIdx((i) => Math.min(filteredCommands.length - 1, i + 1));
-                } else if (e.key === "ArrowUp") {
-                  e.preventDefault();
-                  setPaletteIdx((i) => Math.max(0, i - 1));
-                } else if (e.key === "Enter" && filteredCommands[paletteIdx]) {
-                  e.preventDefault();
-                  filteredCommands[paletteIdx].run();
-                  setPaletteOpen(false);
-                } else if (e.key === "Escape") {
-                  setPaletteOpen(false);
-                }
-              }}
-            />
-            <ul className="en-cmd-list" role="listbox">
-              {filteredCommands.map((cmd, idx) => (
-                <li key={cmd.id}>
-                  <button
-                    type="button"
-                    className={idx === paletteIdx ? "is-active" : undefined}
-                    onMouseEnter={() => setPaletteIdx(idx)}
-                    onClick={() => {
-                      cmd.run();
-                      setPaletteOpen(false);
-                    }}
-                  >
-                    <span className="en-cmd-left">
-                      <span className="en-cmd-group mono">{cmd.group}</span>
-                      <span>{cmd.label}</span>
-                    </span>
-                    <span className="mono en-dim">{cmd.hint}</span>
-                  </button>
-                </li>
-              ))}
-              {filteredCommands.length === 0 && (
-                <li className="en-cmd-empty mono">No matching commands.</li>
-              )}
-            </ul>
+          <div className="dn-footer-pills">
+            <Magnetic strength={0.2}>
+              <a className="dn-pill-btn is-dark" href={`mailto:${site.email}`}>
+                <span className="dn-pill-fill" aria-hidden="true" />
+                <span className="dn-pill-text">{site.email}</span>
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.2}>
+              <a className="dn-pill-btn is-dark" href="/lab/">
+                <span className="dn-pill-fill" aria-hidden="true" />
+                <span className="dn-pill-text">Frontend Engineering Lab ↗</span>
+              </a>
+            </Magnetic>
+          </div>
+
+          <div className="dn-footer-bottom">
+            <div className="dn-footer-meta-group">
+              <div>
+                <p className="dn-footer-kicker">VERSION</p>
+                <p>2026 © Edition</p>
+              </div>
+              <div>
+                <p className="dn-footer-kicker">LOCAL TIME</p>
+                <p className="mono">{seoulTime ? `${seoulTime} KST (GMT+9)` : "Seoul, GMT+9"}</p>
+              </div>
+            </div>
+            <div>
+              <p className="dn-footer-kicker">LINKS</p>
+              <div className="dn-footer-links">
+                <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+                <a href="/lab/">Lab</a>
+                <a href={site.resumePdf} download="Kim_Taewoo_Resume_ko.pdf">Resume (KR)</a>
+                <a href="/">한국어</a>
+                <a href="/en/llms.txt">llms.txt</a>
+              </div>
+            </div>
           </div>
         </div>
-      )}
+      </footer>
+
+      {/* Floating inertial preview card & blue View cursor */}
+      <div
+        ref={floatRef}
+        className={`dn-float-modal ${hoverIdx !== null ? "is-active" : ""}`}
+        aria-hidden="true"
+      >
+        <div
+          className="dn-float-slider"
+          style={{ transform: `translateY(-${(hoverIdx ?? 0) * 100}%)` }}
+        >
+          {FEATURED_PREVIEWS.map((item) => (
+            <div key={item.id} className="dn-float-slide" style={{ background: item.bg }}>
+              {item.image ? (
+                <img src={item.image} alt="" />
+              ) : (
+                <div className="dn-float-typo">
+                  <span className="mono">{item.metric}</span>
+                  <strong>{item.shortTitle}</strong>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div
+        ref={cursorRef}
+        className={`dn-view-cursor ${hoverIdx !== null ? "is-active" : ""}`}
+        aria-hidden="true"
+      >
+        View
+      </div>
+
+      <ProjectDrawer project={openProject} onClose={() => setOpenProject(null)} />
     </div>
   );
 }

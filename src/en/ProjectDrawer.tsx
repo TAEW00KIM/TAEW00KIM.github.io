@@ -28,57 +28,58 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
   if (!project) return null;
 
   return (
-    <div className="en-sheet-backdrop" role="presentation" onClick={onClose}>
+    <div className="dn-sheet-backdrop" role="presentation" onClick={onClose}>
       <aside
-        className="en-sheet"
+        className="dn-sheet"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="en-sheet-title"
+        aria-labelledby="dn-sheet-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="en-sheet-bar">
-          <span className="mono en-dim">
+        <div className="dn-sheet-bar">
+          <span className="dn-label">
             CASE STUDY / {project.period}
           </span>
           <button
             ref={closeBtnRef}
             type="button"
-            className="en-sheet-close mono"
+            className="dn-sheet-close"
             onClick={onClose}
           >
-            Close [ESC]
+            Close
           </button>
         </div>
 
-        <div className="en-sheet-body">
-          <p className="en-sheet-org mono">{project.org}</p>
-          <h2 id="en-sheet-title" className="en-sheet-title">
+        <div className="dn-sheet-body">
+          <p className="dn-sheet-org">{project.org}</p>
+          <h2 id="dn-sheet-title" className="dn-sheet-title">
             {project.title}
           </h2>
+
           {project.stat && (
-            <div className="en-sheet-stat">
-              <span className="mono en-sheet-stat-val">{project.stat.value}</span>
-              <span className="en-sheet-stat-label">{project.stat.label}</span>
+            <div className="dn-sheet-stat">
+              <span className="dn-sheet-stat-val">{project.stat.value}</span>
+              <span className="dn-sheet-stat-label">{project.stat.label}</span>
             </div>
           )}
 
           {(project.problem || project.solution || project.result) && (
-            <dl className="en-psr">
+            <dl className="dn-psr">
               {project.problem && (
                 <div>
-                  <dt className="mono">PROBLEM</dt>
+                  <dt>Problem</dt>
                   <dd><RichText text={project.problem} /></dd>
                 </div>
               )}
               {project.solution && (
                 <div>
-                  <dt className="mono">SOLUTION</dt>
+                  <dt>Solution</dt>
                   <dd><RichText text={project.solution} /></dd>
                 </div>
               )}
               {project.result && (
                 <div className="is-result">
-                  <dt className="mono">RESULT</dt>
+                  <dt>Result</dt>
                   <dd><RichText text={project.result} /></dd>
                 </div>
               )}
@@ -86,24 +87,24 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           )}
 
           {project.bars && project.bars.length > 0 && (
-            <div className="en-sheet-bars">
-              <p className="en-kicker mono">MEASURED BEFORE / AFTER</p>
-              <div className="en-bars">
+            <div className="dn-sheet-bars">
+              <p className="dn-label">MEASURED BEFORE / AFTER</p>
+              <div className="dn-bars">
                 {project.bars.map((b) => {
                   const max = Math.max(b.before, b.after) || 1;
                   const beforePct = Math.max(4, Math.round((b.before / max) * 100));
                   const afterPct = Math.max(2, Math.round((b.after / max) * 100));
                   return (
-                    <div key={b.label} className="en-bar-item">
-                      <div className="en-bar-top">
+                    <div key={b.label} className="dn-bar-item">
+                      <div className="dn-bar-top">
                         <span>{b.label}</span>
                         <span className="mono">
                           {b.before}{b.unit} → <strong>{b.after}{b.unit}</strong>
                         </span>
                       </div>
-                      <div className="en-bar-tracks">
-                        <span className="en-bar-before" style={{ width: `${beforePct}%` }} />
-                        <span className="en-bar-after" style={{ width: `${afterPct}%` }} />
+                      <div className="dn-bar-tracks">
+                        <span className="dn-bar-before" style={{ width: `${beforePct}%` }} />
+                        <span className="dn-bar-after" style={{ width: `${afterPct}%` }} />
                       </div>
                     </div>
                   );
@@ -113,7 +114,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           )}
 
           {project.images && project.images.length > 0 && (
-            <div className="en-sheet-images">
+            <div className="dn-sheet-images">
               {project.images.map((img) => (
                 <figure key={img.src}>
                   <img
@@ -131,15 +132,15 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           )}
 
           {project.sections && project.sections.length > 0 && (
-            <div className="en-sheet-sections">
+            <div className="dn-sheet-sections">
               {project.sections.map((sec) => (
                 <section key={sec.heading}>
                   <h3>{sec.heading}</h3>
-                  <ul className="en-bullets">
+                  <ul className="dn-bullets">
                     {sec.paras.map((para, i) =>
                       Array.isArray(para) ? (
-                        <li key={i} className="en-sub-wrap">
-                          <ul className="en-sub-bullets">
+                        <li key={i} className="dn-sub-wrap">
+                          <ul className="dn-sub-bullets">
                             {para.map((sub, j) => (
                               <li key={j}><RichText text={sub} /></li>
                             ))}
@@ -155,25 +156,26 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
             </div>
           )}
 
-          <div className="en-sheet-meta">
-            <p className="mono en-sheet-tags">{project.tags.join(" / ")}</p>
-            {project.links && project.links.length > 0 && (
-              <div className="en-sheet-links">
-                {project.links.map((link) => {
-                  const ext = /^https?:\/\//.test(link.href);
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target={ext ? "_blank" : undefined}
-                      rel={ext ? "noreferrer" : undefined}
-                    >
-                      {link.label} ↗
-                    </a>
-                  );
-                })}
-              </div>
-            )}
+          <div className="dn-sheet-meta">
+            <p className="mono dn-sheet-tags">{project.tags.join(" / ")}</p>
+            <div className="dn-sheet-links">
+              {project.id === "vling-perf" && (
+                <a href="/lab/#cls-lab">Try live CLS simulator ↗</a>
+              )}
+              {project.links?.map((link) => {
+                const ext = /^https?:\/\//.test(link.href);
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target={ext ? "_blank" : undefined}
+                    rel={ext ? "noreferrer" : undefined}
+                  >
+                    {link.label} ↗
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </div>
       </aside>
