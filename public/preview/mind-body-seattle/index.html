@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Mind &amp; Body Pilates | Central District, Seattle (Est. 1999)</title>
+    <meta
+      name="description"
+      content="Independent equipment-based Pilates studio in Seattle's Central District at 21st and Union since 1999. Reformer, Wall System, Wunda Chair group classes and private instruction."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318201E'/%3E%3Crect x='14' y='14' width='36' height='36' fill='none' stroke='%23D4A028' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23F6F3EC'%3EMB%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pine: #18201e;
+        --pine-deep: #111715;
+        --pine-mid: #24312d;
+        --linen: #f6f3ec;
+        --linen-2: #ece7dc;
+        --ink: #1a211f;
+        --ink-soft: #545d59;
+        --cream: #f6f3ec;
+        --cream-soft: rgba(246, 243, 236, 0.74);
+        --ochre: #d4a028;
+        --ochre-deep: #9e7211;
+        --line-light: rgba(26, 33, 31, 0.14);
+        --line-dark: rgba(246, 243, 236, 0.16);
+        --serif: "Instrument Serif", Georgia, serif;
+        --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --max-w: 1320px;
+        --pad-x: clamp(20px, 4vw, 56px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--pine-deep);
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--linen);
+        color: var(--ink);
+        line-height: 1.65;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ochre);
+        outline-offset: 2px;
+      }
+
+      /* Preview Banner */
+      .preview-bar {
+        background: var(--pine-deep);
+        color: var(--cream-soft);
+        border-bottom: 1px solid rgba(212, 160, 40, 0.28);
+        padding: 10px var(--pad-x);
+        font-size: 12.5px;
+      }
+
+      .preview-bar-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .preview-bar strong {
+        color: var(--cream);
+        font-weight: 600;
+      }
+
+      .preview-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .preview-toggle {
+        background: transparent;
+        border: 1px solid rgba(212, 160, 40, 0.55);
+        color: var(--ochre);
+        padding: 5px 13px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease;
+      }
+
+      .preview-toggle:hover {
+        background: var(--ochre);
+        color: var(--pine-deep);
+      }
+
+      .preview-credit {
+        color: var(--cream-soft);
+        border-bottom: 1px solid rgba(246, 243, 236, 0.28);
+      }
+
+      .preview-credit:hover {
+        color: var(--cream);
+      }
+
+      .audit-drawer {
+        display: none;
+        background: var(--pine);
+        color: var(--cream);
+        border-bottom: 1px solid var(--line-dark);
+        padding: 26px var(--pad-x) 30px;
+      }
+
+      .audit-drawer.is-open {
+        display: block;
+      }
+
+      .audit-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+
+      .audit-heading {
+        margin: 0 0 18px;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ochre);
+      }
+
+      .audit-row {
+        display: grid;
+        grid-template-columns: 44px minmax(200px, 280px) minmax(0, 1fr);
+        gap: 18px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line-dark);
+        font-size: 14px;
+      }
+
+      .audit-row:first-of-type {
+        border-top: 1px solid var(--line-dark);
+      }
+
+      .audit-num {
+        font-family: var(--serif);
+        font-size: 20px;
+        color: var(--ochre);
+        line-height: 1.2;
+      }
+
+      .audit-row strong {
+        color: var(--cream);
+        font-weight: 600;
+      }
+
+      .audit-row span {
+        color: var(--cream-soft);
+      }
+
+      /* Navigation */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(246, 243, 236, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line-light);
+      }
+
+      .nav-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 15px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 12px;
+        height: 12px;
+        background: var(--ochre);
+        display: inline-block;
+        flex-shrink: 0;
+        transform: translateY(-1px);
+      }
+
+      .brand-name {
+        font-family: var(--serif);
+        font-size: 26px;
+        line-height: 1;
+        letter-spacing: 0.01em;
+      }
+
+      .brand-est {
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      .nav-cta-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
+        font-size: 13.5px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .btn-primary {
+        background: var(--pine);
+        color: var(--cream);
+      }
+
+      .btn-primary:hover {
+        background: var(--pine-mid);
+      }
+
+      .btn-ochre {
+        background: var(--ochre);
+        color: var(--pine-deep);
+        font-weight: 600;
+      }
+
+      .btn-ochre:hover {
+        background: #c28f1d;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border-color: var(--line-light);
+        color: var(--ink);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--ink);
+      }
+
+      .btn-outline-dark {
+        background: transparent;
+        border-color: var(--line-dark);
+        color: var(--cream);
+      }
+
+      .btn-outline-dark:hover {
+        border-color: var(--ochre);
+        color: var(--ochre);
+      }
+
+      /* Hero */
+      .hero {
+        padding: clamp(36px, 5vw, 68px) var(--pad-x) clamp(44px, 6vw, 76px);
+        border-bottom: 1px solid var(--line-light);
+      }
+
+      .hero-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+        gap: clamp(28px, 4.5vw, 64px);
+        align-items: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ochre-deep);
+        font-weight: 600;
+      }
+
+      .hero h1 {
+        margin: 0 0 22px;
+        font-family: var(--serif);
+        font-size: clamp(44px, 5.4vw, 76px);
+        font-weight: 400;
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--ochre-deep);
+      }
+
+      .hero-lead {
+        margin: 0 0 28px;
+        font-size: clamp(16px, 1.35vw, 18.5px);
+        color: var(--ink-soft);
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 34px;
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line-light);
+      }
+
+      .meta-label {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 4px;
+      }
+
+      .meta-val {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .hero-media {
+        position: relative;
+      }
+
+      .hero-media img {
+        width: 100%;
+        aspect-ratio: 16 / 11;
+        object-fit: cover;
+        background: var(--linen-2);
+      }
+
+      .hero-caption {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding-top: 12px;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        border-bottom: 1px solid var(--line-light);
+        padding-bottom: 12px;
+      }
+
+      /* Section Boilerplate */
+      .section {
+        padding: clamp(54px, 7vw, 96px) var(--pad-x);
+      }
+
+      .section-dark {
+        background: var(--pine);
+        color: var(--cream);
+      }
+
+      .section-alt {
+        background: var(--linen-2);
+      }
+
+      .container {
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 28px;
+        align-items: end;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line-light);
+        margin-bottom: 36px;
+      }
+
+      .section-dark .section-head {
+        border-bottom-color: var(--line-dark);
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(34px, 4vw, 54px);
+        font-weight: 400;
+        line-height: 1.06;
+      }
+
+      .section-head p {
+        margin: 0;
+        font-size: 15.5px;
+        color: var(--ink-soft);
+      }
+
+      .section-dark .section-head p {
+        color: var(--cream-soft);
+      }
+
+      .section-dark .eyebrow {
+        color: var(--ochre);
+      }
+
+      /* Interactive Apparatus Explorer (Split Editorial Stage) */
+      .stage-grid {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+
+      .stage-tabs {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--line-dark);
+      }
+
+      .stage-tab {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--line-dark);
+        padding: 20px 6px;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 12px;
+        color: var(--cream-soft);
+        transition: color 150ms ease, padding-left 150ms ease;
+      }
+
+      .stage-tab:hover {
+        color: var(--cream);
+      }
+
+      .stage-tab[aria-selected="true"] {
+        color: var(--cream);
+        padding-left: 12px;
+        border-bottom-color: var(--ochre);
+      }
+
+      .stage-tab-num {
+        font-family: var(--serif);
+        font-size: 20px;
+        color: var(--ochre);
+      }
+
+      .stage-tab-title {
+        font-family: var(--serif);
+        font-size: 27px;
+        line-height: 1.15;
+      }
+
+      .stage-tab-year {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cream-soft);
+      }
+
+      .stage-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 32px;
+        align-items: start;
+      }
+
+      .stage-copy h3 {
+        margin: 0 0 14px;
+        font-family: var(--serif);
+        font-size: clamp(30px, 3vw, 42px);
+        font-weight: 400;
+        line-height: 1.1;
+      }
+
+      .stage-copy p {
+        margin: 0 0 18px;
+        color: var(--cream-soft);
+        font-size: 15.5px;
+      }
+
+      .stage-facts {
+        border-top: 1px solid var(--line-dark);
+        margin: 22px 0 26px;
+      }
+
+      .stage-fact-row {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 14px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line-dark);
+        font-size: 14px;
+      }
+
+      .stage-fact-key {
+        color: var(--ochre);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .stage-media img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        background: var(--pine-mid);
+      }
+
+      .stage-note {
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--cream-soft);
+      }
+
+      /* Pricing Ledger (Hairline Table, Zero Cards) */
+      .pricing-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .mode-switcher {
+        display: inline-flex;
+        border-bottom: 1px solid var(--line-light);
+        gap: 6px;
+      }
+
+      .mode-btn {
+        background: transparent;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        padding: 10px 18px 12px;
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        cursor: pointer;
+        margin-bottom: -1px;
+      }
+
+      .mode-btn[aria-selected="true"] {
+        color: var(--ink);
+        border-bottom-color: var(--ochre-deep);
+      }
+
+      .pricing-policy {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      .ledger {
+        border-top: 2px solid var(--ink);
+      }
+
+      .ledger-row {
+        display: grid;
+        grid-template-columns: minmax(210px, 1.35fr) minmax(180px, 1.55fr) minmax(110px, 0.7fr) auto;
+        gap: 20px;
+        align-items: center;
+        padding: 18px 4px;
+        border-bottom: 1px solid var(--line-light);
+      }
+
+      .ledger-row.is-highlight {
+        background: rgba(212, 160, 40, 0.11);
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .ledger-name {
+        font-family: var(--serif);
+        font-size: 25px;
+        line-height: 1.15;
+      }
+
+      .ledger-desc {
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      .ledger-price {
+        font-size: 19px;
+        font-weight: 600;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .ledger-sub {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--ink-soft);
+      }
+
+      .ledger-action {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ochre-deep);
+        border-bottom: 1px solid rgba(158, 114, 17, 0.4);
+        padding-bottom: 2px;
+        white-space: nowrap;
+      }
+
+      .ledger-action:hover {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+
+      .pricing-footnote {
+        margin-top: 20px;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      /* Lineage & Instructors Spread */
+      .lineage-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+      }
+
+      .bio-block {
+        padding-top: 24px;
+        border-top: 1px solid var(--line-light);
+      }
+
+      .bio-role {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ochre-deep);
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .bio-block h3 {
+        margin: 0 0 14px;
+        font-family: var(--serif);
+        font-size: 34px;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+
+      .bio-block p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      .timeline-strip {
+        margin-top: 48px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line-light);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .timeline-year {
+        font-family: var(--serif);
+        font-size: 32px;
+        color: var(--ochre-deep);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .timeline-item p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      /* Yellow Door / Visit Section */
+      .visit-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+
+      .door-callout {
+        border-left: 4px solid var(--ochre);
+        padding-left: 22px;
+        margin-bottom: 28px;
+      }
+
+      .door-callout h3 {
+        margin: 0 0 10px;
+        font-family: var(--serif);
+        font-size: 34px;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+
+      .door-callout p {
+        margin: 0;
+        color: var(--cream-soft);
+        font-size: 15.5px;
+      }
+
+      .contact-list {
+        border-top: 1px solid var(--line-dark);
+      }
+
+      .contact-row {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 16px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line-dark);
+        font-size: 15px;
+      }
+
+      .contact-key {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ochre);
+      }
+
+      .copy-inline {
+        background: transparent;
+        border: 1px solid var(--line-dark);
+        color: var(--cream);
+        padding: 3px 10px;
+        font-size: 12px;
+        margin-left: 10px;
+        cursor: pointer;
+      }
+
+      .copy-inline:hover {
+        border-color: var(--ochre);
+        color: var(--ochre);
+      }
+
+      .neighbors-list {
+        border-top: 1px solid var(--line-dark);
+      }
+
+      .neighbor-item {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line-dark);
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 16px;
+        font-size: 14.5px;
+      }
+
+      .neighbor-item strong {
+        color: var(--cream);
+        font-weight: 500;
+      }
+
+      .neighbor-item span {
+        color: var(--cream-soft);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--pine-deep);
+        color: var(--cream-soft);
+        padding: 28px var(--pad-x);
+        border-top: 1px solid var(--line-dark);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .nav-links {
+          display: none;
+        }
+        .hero-inner,
+        .section-head,
+        .stage-grid,
+        .stage-panel,
+        .lineage-grid,
+        .visit-grid {
+          grid-template-columns: 1fr;
+        }
+        .timeline-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ledger-row {
+          grid-template-columns: 1fr auto;
+          gap: 8px 16px;
+        }
+        .ledger-desc {
+          grid-column: 1 / -1;
+          order: 3;
+        }
+        .ledger-action {
+          order: 4;
+          justify-self: start;
+        }
+        .audit-row {
+          grid-template-columns: 36px 1fr;
+          gap: 6px 12px;
+        }
+        .audit-row span {
+          grid-column: 2;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero-meta,
+        .timeline-strip {
+          grid-template-columns: 1fr;
+        }
+        .contact-row,
+        .neighbor-item,
+        .stage-fact-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .nav-cta-group .btn-outline {
+          display: none;
+        }
+        .brand-est {
+          display: none;
+        }
+        .brand-name {
+          font-size: 21px;
+        }
+        .nav-cta-group .btn {
+          padding: 8px 13px;
+          font-size: 12.5px;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-bar" role="region" aria-label="Redesign Concept Notice">
+      <div class="preview-bar-inner">
+        <div>
+          <strong>Custom Redesign Preview</strong> for Mind &amp; Body Pilates (Seattle Central District)
+        </div>
+        <div class="preview-actions">
+          <button
+            type="button"
+            class="preview-toggle"
+            id="auditToggle"
+            aria-expanded="false"
+            aria-controls="auditDrawer"
+          >
+            4 Live Site Fixes Included
+          </button>
+          <a class="preview-credit" href="https://kimtaewoo.dev/en/" target="_blank" rel="noopener">
+            Built by Taewoo Kim
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="audit-drawer" id="auditDrawer">
+      <div class="audit-inner">
+        <p class="audit-heading">What This Redesign Fixes on seattlepilates.com</p>
+        <div class="audit-row">
+          <div class="audit-num">01</div>
+          <strong>Clean HTTPS + Working Mindbody Links</strong>
+          <span>Replaces the plain HTTP Google Maps destination ("Not Secure" warning in Chrome/Safari), hardcoded HTTP Home URL, and legacy javascript:launchWS client login with direct HTTPS booking.</span>
+        </div>
+        <div class="audit-row">
+          <div class="audit-num">02</div>
+          <strong>Instant Mobile Load Time</strong>
+          <span>Eliminates the 2.5-second WordPress server response delay with lightweight static HTML that opens cleanly on mobile without monthly theme bloat.</span>
+        </div>
+        <div class="audit-row">
+          <div class="audit-num">03</div>
+          <strong>Transparent Intro &amp; Class Card Ledger</strong>
+          <span>Surfaces your $36 3-Class Trial, $62 Intro Private, $198 Duet, Senior (72+) and Student rates right on the homepage so new Central District clients know how to start immediately.</span>
+        </div>
+        <div class="audit-row">
+          <div class="audit-num">04</div>
+          <strong>Search Snippet &amp; Story Polish</strong>
+          <span>Fixes live search meta description typos ("ind and Body", "offeres Pilates") and gives your 1999 lineage, Wall System, and Yellow Door directions clear visual hierarchy.</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Mind &amp; Body Pilates</span>
+          <span class="brand-est">Central District / Est. 1999</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#apparatus">Apparatus</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#lineage">Instructors</a>
+          <a href="#visit">Find the Yellow Door</a>
+        </nav>
+        <div class="nav-cta-group">
+          <a
+            class="btn btn-outline"
+            href="https://clients.mindbodyonline.com/classic/ws?studioid=20342&stype=-7"
+            target="_blank"
+            rel="noopener"
+          >
+            Client Login
+          </a>
+          <a class="btn btn-primary" href="#pricing">Start $36 Trial</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">21st &amp; East Union, Seattle</p>
+            <h1>A Different Kind of <em>Pilates Studio</em>.</h1>
+            <p class="hero-lead">
+              We take movement seriously, without taking ourselves too seriously. Since 1999,
+              Mind &amp; Body Pilates has brought equipment-based group classes and thoughtful
+              private instruction to Seattle's Central District.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-ochre"
+                href="https://clients.mindbodyonline.com/classic/ws?studioid=20342&stype=-7"
+                target="_blank"
+                rel="noopener"
+              >
+                Book on Mindbody
+              </a>
+              <a class="btn btn-outline" href="#pricing">Compare Intro Packages</a>
+            </div>
+            <div class="hero-meta">
+              <div>
+                <span class="meta-label">New Client Group Trial</span>
+                <span class="meta-val">3 Classes for $36</span>
+              </div>
+              <div>
+                <span class="meta-label">Location</span>
+                <span class="meta-val">2022 E Union St (Yellow Door)</span>
+              </div>
+              <div>
+                <span class="meta-label">Direct Contact</span>
+                <span class="meta-val">206.325.3328</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="./hero-studio.jpg"
+              alt="Sunlit Mind and Body Pilates studio in Seattle with maple Reformers, Wunda Chair, and Wall System"
+              width="1200"
+              height="825"
+            />
+            <div class="hero-caption">
+              <span>Reformer, Wall System, Wunda Chair &amp; Private Apparatus</span>
+              <span>Adaptable room at 21st &amp; Union since 2001</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="apparatus">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Beyond the Mat</p>
+              <h2>Equipment-Based Pilates, Built for Curious Movers</h2>
+            </div>
+            <p>
+              We respect the classical repertoire without being confined by it. Our Reformers even
+              lift out of the way so the studio transforms smoothly between apparatus group classes,
+              Wall System work, and Wunda Chair sessions.
+            </p>
+          </div>
+
+          <div class="stage-grid">
+            <div class="stage-tabs" role="tablist" aria-label="Studio apparatus and class formats">
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="true"
+                data-stage="reformer"
+              >
+                <span class="stage-tab-num">01</span>
+                <span class="stage-tab-title">Reformer Group Classes</span>
+                <span class="stage-tab-year">Accessible</span>
+              </button>
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="false"
+                data-stage="wall"
+              >
+                <span class="stage-tab-num">02</span>
+                <span class="stage-tab-title">Signature Wall System</span>
+                <span class="stage-tab-year">Est. 1998</span>
+              </button>
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="false"
+                data-stage="chair"
+              >
+                <span class="stage-tab-num">03</span>
+                <span class="stage-tab-title">Dedicated Wunda Chair</span>
+                <span class="stage-tab-year">Est. 2001</span>
+              </button>
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="false"
+                data-stage="private"
+              >
+                <span class="stage-tab-num">04</span>
+                <span class="stage-tab-title">Private &amp; Small Groups</span>
+                <span class="stage-tab-year">45 Min + Stretch</span>
+              </button>
+            </div>
+
+            <div class="stage-panel" id="stagePanel" role="tabpanel">
+              <div class="stage-copy">
+                <h3 id="stageTitle">Universal Reformer Group Classes</h3>
+                <p id="stageBody">
+                  From day one in 1999, our goal was to make apparatus Pilates affordable in a group
+                  setting without losing individual attention. Classes adapt each exercise to the
+                  person in front of us rather than forcing every body into one rigid shape.
+                </p>
+                <div class="stage-facts" id="stageFacts">
+                  <div class="stage-fact-row">
+                    <span class="stage-fact-key">Focus</span>
+                    <span>Strength, spring regulation, coordination, and full-body control</span>
+                  </div>
+                  <div class="stage-fact-row">
+                    <span class="stage-fact-key">Good For</span>
+                    <span>Complete beginners through decades-long practitioners</span>
+                  </div>
+                  <div class="stage-fact-row">
+                    <span class="stage-fact-key">Start With</span>
+                    <span>$36 3-Class Trial (2 weeks) or $72 5-Class Intro Card</span>
+                  </div>
+                </div>
+                <a
+                  class="btn btn-ochre"
+                  href="https://clients.mindbodyonline.com/classic/ws?studioid=20342&stype=-7"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Live Schedule on Mindbody
+                </a>
+              </div>
+              <div class="stage-media">
+                <img
+                  src="./apparatus-detail.jpg"
+                  alt="Close-up of maple Pilates Reformer springs, leather straps, and Wunda Chair"
+                  width="960"
+                  height="720"
+                />
+                <p class="stage-note" id="stageNote">
+                  Our private studio also houses Cadillacs (Trapeze Tables), Ladder Barrels, and
+                  Step Barrels for deeper one-on-one exploration.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Classes, Packages &amp; Pricing</p>
+              <h2>Straightforward Packages, No Memberships Required</h2>
+            </div>
+            <p>
+              Purchase class cards online through Mindbody or directly at the studio. New clients
+              can even combine one introductory group package and one introductory private package
+              when purchased at the same time.
+            </p>
+          </div>
+
+          <div class="pricing-controls">
+            <div class="mode-switcher" role="tablist" aria-label="Pricing categories">
+              <button
+                type="button"
+                class="mode-btn"
+                role="tab"
+                aria-selected="true"
+                data-price-tab="intro"
+              >
+                New Client Intros
+              </button>
+              <button
+                type="button"
+                class="mode-btn"
+                role="tab"
+                aria-selected="false"
+                data-price-tab="group"
+              >
+                Group Class Cards
+              </button>
+              <button
+                type="button"
+                class="mode-btn"
+                role="tab"
+                aria-selected="false"
+                data-price-tab="private"
+              >
+                Privates, Duets &amp; Small Groups
+              </button>
+            </div>
+            <div class="pricing-policy">
+              Group cancel window: 110 minutes prior | Private cancel window: 24 hours prior
+            </div>
+          </div>
+
+          <div class="ledger" id="pricingLedger" role="tabpanel"></div>
+
+          <div class="pricing-footnote">
+            <span>All prices listed before applicable Washington sales tax.</span>
+            <span>
+              Student 10-Class Card ($140) is available for purchase in person at the studio.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="lineage">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Thinking Teachers</p>
+              <h2>Rooted in Seattle's Earliest Pilates Community</h2>
+            </div>
+            <p>
+              Knowing the exercises is only the beginning of teaching Pilates. A great teacher
+              observes, questions, and adapts to the person in front of them, while remaining a
+              student themselves.
+            </p>
+          </div>
+
+          <div class="lineage-grid">
+            <article class="bio-block">
+              <div class="bio-role">Founder &amp; Senior Instructor / Teaching Since 1994</div>
+              <h3>Dana-Joel Belkholm</h3>
+              <p>
+                Studying Pilates since 1993, Dana trained at Erskine Fitness before apprenticing
+                and partnering with Cary Regan, who taught at the original New York Pilates studio
+                under Romana Kryzanowska. After teaching Pilates and pursuing opera in Hamburg,
+                Germany, Dana returned to Seattle and founded Mind &amp; Body Pilates in 1999.
+              </p>
+              <p>
+                Today Dana focuses on helping clients understand not just how to perform an
+                exercise, but why it works, so studio awareness carries naturally into daily life.
+              </p>
+            </article>
+
+            <article class="bio-block">
+              <div class="bio-role">Certified Instructor / Cornish BFA Dance</div>
+              <h3>Joshua Shuell</h3>
+              <p>
+                A cum laude Dance graduate from Cornish College of the Arts with two Outstanding
+                Achievement in Dance honors, Joshua studied Pilates under Michele Miller and earned
+                his certification in 2018.
+              </p>
+              <p>
+                He brings creative choreography, thoughtful cues, an energetic soundtrack, and
+                plenty of humor to group classes and private sessions alike.
+              </p>
+            </article>
+          </div>
+
+          <div class="timeline-strip">
+            <div class="timeline-item">
+              <div class="timeline-year">1998</div>
+              <p>Dana develops the studio's signature Wall System to bring Cadillac springs into group classes.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">1999</div>
+              <p>Mind &amp; Body Pilates launches in Seattle with a vision of approachable apparatus instruction.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2001</div>
+              <p>Moves to 21st &amp; Union in the Central District and launches dedicated Wunda Chair group classes.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2026</div>
+              <p>27 years later, still independent on the same corner, welcoming brand-new and lifelong movers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="visit">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Central District, Near Madrona &amp; Capitol Hill</p>
+              <h2>Find the Yellow Door at 21st &amp; Union</h2>
+            </div>
+            <p>
+              Plan an extra few minutes for street parking on your first visit, and feel free to
+              linger on the block afterward.
+            </p>
+          </div>
+
+          <div class="visit-grid">
+            <div>
+              <div class="door-callout">
+                <h3>2022 East Union Street</h3>
+                <p>
+                  Look for the yellow door on the northwest corner of 21st Avenue and East Union
+                  Street. If you have found the camels, you have found us. Our side entrance at
+                  1407 21st Avenue (the black door) leads directly into our smaller studio by
+                  access code.
+                </p>
+              </div>
+
+              <div class="contact-list">
+                <div class="contact-row">
+                  <span class="contact-key">Address</span>
+                  <span>2022 East Union Street, Seattle, WA 98122</span>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-key">Best Contact</span>
+                  <span>
+                    <a href="mailto:info@seattlepilates.com">info@seattlepilates.com</a>
+                    <button type="button" class="copy-inline" id="copyEmailBtn">Copy</button>
+                  </span>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-key">Phone</span>
+                  <a href="tel:2063253328">206.325.3328</a>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-key">Booking</span>
+                  <a
+                    href="https://clients.mindbodyonline.com/classic/ws?studioid=20342&stype=-7"
+                    target="_blank"
+                    rel="noopener"
+                    style="color: var(--ochre);"
+                  >
+                    Mindbody Class Schedule &amp; Store
+                  </a>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a
+                  class="btn btn-ochre"
+                  href="https://maps.google.com/?q=2022+East+Union+Street+Seattle+WA+98122"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open in Google Maps
+                </a>
+                <a class="btn btn-outline-dark" href="mailto:info@seattlepilates.com">
+                  Email a Question
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p class="eyebrow" style="margin-bottom: 14px;">Right Here on Our Block</p>
+              <div class="neighbors-list">
+                <div class="neighbor-item">
+                  <strong>Mind Meets Body Massage</strong>
+                  <span>Right upstairs inside our studio space, run independently by George.</span>
+                </div>
+                <div class="neighbor-item">
+                  <strong>CommuniTea Kombucha</strong>
+                  <span>Next door on the block, occupying what was once our original Reformer studio.</span>
+                </div>
+                <div class="neighbor-item">
+                  <strong>Katy's Corner Cafe</strong>
+                  <span>Coffee and a bite to eat right after your morning class.</span>
+                </div>
+                <div class="neighbor-item">
+                  <strong>Central Cinema</strong>
+                  <span>Neighborhood dine-in movie theater steps from our front door.</span>
+                </div>
+                <div class="neighbor-item">
+                  <strong>Chuck's Hop Shop</strong>
+                  <span>Meet friends for a drink and visiting Seattle food trucks.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Mind &amp; Body Pilates, 2022 East Union Street, Seattle, WA 98122</span>
+        <span>
+          Redesign concept prepared by
+          <a
+            href="https://kimtaewoo.dev/en/"
+            target="_blank"
+            rel="noopener"
+            style="color: var(--cream); text-decoration: underline;"
+          >
+            Taewoo Kim
+          </a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const auditToggle = document.getElementById("auditToggle");
+      const auditDrawer = document.getElementById("auditDrawer");
+      auditToggle.addEventListener("click", () => {
+        const open = auditDrawer.classList.toggle("is-open");
+        auditToggle.setAttribute("aria-expanded", String(open));
+      });
+
+      const stages = {
+        reformer: {
+          title: "Universal Reformer Group Classes",
+          body: "From day one in 1999, our goal was to make apparatus Pilates affordable in a group setting without losing individual attention. Classes adapt each exercise to the person in front of us rather than forcing every body into one rigid shape.",
+          facts: [
+            ["Focus", "Strength, spring regulation, coordination, and full-body control"],
+            ["Good For", "Complete beginners through decades-long practitioners"],
+            ["Start With", "$36 3-Class Trial (2 weeks) or $72 5-Class Intro Card"]
+          ],
+          note: "Our Reformers lift neatly out of the way so the same room transforms for open matwork, Wall System, and movement workshops."
+        },
+        wall: {
+          title: "Signature Wall System (Developed 1998)",
+          body: "Created by founder Dana Belkholm in 1998 to bring traditional Cadillac spring exercises into a group class setting. Expect deep spinal articulation, asymmetrical spring feedback, and length you cannot replicate on a flat mat.",
+          facts: [
+            ["Lineage", "Adapts classical Trapeze Table repertoire for shared classes"],
+            ["Equipment", "Wall-mounted spring towers with roll-back bars and leg springs"],
+            ["Why Clients Love It", "Builds steady control and postural awareness without joint compression"]
+          ],
+          note: "Designed in-house and refined across nearly three decades of Central District teaching."
+        },
+        chair: {
+          title: "Dedicated Wunda Chair Classes (Est. 2001)",
+          body: "Named after Joseph Pilates' German pronunciation of 'wonder,' the Wunda Chair offers a compact footprint with surprisingly athletic balance, stability, and unilateral strength challenges.",
+          facts: [
+            ["Focus", "Standing balance, hip stability, shoulder mechanics, and core integration"],
+            ["Format", "Dedicated group apparatus class introduced at our studio in 2001"],
+            ["Feel", "Playful, focused, and deeply clarifying for posture"]
+          ],
+          note: "One of the few Seattle studios offering dedicated group Wunda Chair classes alongside Reformer."
+        },
+        private: {
+          title: "Private, Duet, Trio & Quartet Sessions",
+          body: "Forty-five minutes tailored completely to your questions, physical concerns, or advanced goals across Reformers, Cadillacs, Wunda Chairs, Ladder Barrels, and Step Barrels. Arrive 10 minutes early to warm up and finish with our signature PushThruGoHome assisted stretch.",
+          facts: [
+            ["Duration", "45-minute instruction (plan roughly 1 hour with warm-up and stretch)"],
+            ["Intro Offers", "1 Intro Private $62 | 3 Intro Privates $180 | Intro Duet $198/couple"],
+            ["Small Groups", "Bring your own partner for Duets ($44 pp), Trios ($40 pp), or Quartets ($33 pp)"]
+          ],
+          note: "Even longtime group class regulars book occasional privates to unlock one exercise that transforms every class afterward."
+        }
+      };
+
+      const stageTabs = document.querySelectorAll(".stage-tab");
+      const stageTitle = document.getElementById("stageTitle");
+      const stageBody = document.getElementById("stageBody");
+      const stageFacts = document.getElementById("stageFacts");
+      const stageNote = document.getElementById("stageNote");
+
+      stageTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stageTabs.forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          const item = stages[btn.dataset.stage];
+          stageTitle.textContent = item.title;
+          stageBody.textContent = item.body;
+          stageNote.textContent = item.note;
+          stageFacts.innerHTML = item.facts
+            .map(
+              ([k, v]) =>
+                `<div class="stage-fact-row"><span class="stage-fact-key">${k}</span><span>${v}</span></div>`
+            )
+            .join("");
+        });
+      });
+
+      const mindbodyUrl = "https://clients.mindbodyonline.com/classic/ws?studioid=20342&stype=-7";
+      const pricingData = {
+        intro: [
+          {
+            name: "3-Class Trial Package",
+            desc: "New clients only. 2-week expiration. Choose either 3-Class or 5-Class intro.",
+            price: "$36",
+            sub: "$12.00 / class",
+            highlight: true,
+            cta: "Buy Trial"
+          },
+          {
+            name: "5-Class Card Intro",
+            desc: "New clients ready to explore Reformer, Wall System, and Wunda Chair.",
+            price: "$72",
+            sub: "$14.40 / class",
+            cta: "Buy Intro"
+          },
+          {
+            name: "1 Intro Private Session",
+            desc: "45-minute one-on-one session across our full traditional apparatus suite.",
+            price: "$62",
+            sub: "Single intro",
+            cta: "Book Private"
+          },
+          {
+            name: "3 Intro Private Sessions",
+            desc: "Three 45-minute private sessions to build confidence before or alongside classes.",
+            price: "$180",
+            sub: "$60.00 / session",
+            cta: "Buy 3-Pack"
+          },
+          {
+            name: "Introductory Duet Package",
+            desc: "Three 45-minute sessions for two people attending together ($33 per person/session).",
+            price: "$198",
+            sub: "Per couple (3 sessions)",
+            cta: "Buy Duet Intro"
+          }
+        ],
+        group: [
+          {
+            name: "Single Drop-In Class",
+            desc: "Advance registration required. Cancel up to 110 minutes before class.",
+            price: "$30",
+            sub: "Single visit",
+            cta: "Book Drop-In"
+          },
+          {
+            name: "5-Class Card",
+            desc: "6-month expiration from date of purchase.",
+            price: "$105",
+            sub: "$21.00 / class",
+            cta: "Purchase"
+          },
+          {
+            name: "10-Class Card",
+            desc: "6-month expiration. Most popular rhythm for weekly practice.",
+            price: "$192",
+            sub: "$19.20 / class",
+            highlight: true,
+            cta: "Purchase"
+          },
+          {
+            name: "20-Class Card",
+            desc: "5-month expiration for consistent twice-weekly movers.",
+            price: "$360",
+            sub: "$18.00 / class",
+            cta: "Purchase"
+          },
+          {
+            name: "35-Class Card",
+            desc: "Strict 4-month expiration. Lowest standard per-class rate.",
+            price: "$528",
+            sub: "$15.09 / class",
+            cta: "Purchase"
+          },
+          {
+            name: "Senior 10-Class Card (72+)",
+            desc: "Dedicated neighborhood rate for movers age 72 and older.",
+            price: "$145",
+            sub: "$14.50 / class",
+            cta: "Purchase"
+          },
+          {
+            name: "Student 10-Class Card",
+            desc: "Available for purchase directly at the studio with student ID.",
+            price: "$140",
+            sub: "$14.00 / class",
+            cta: "In Studio"
+          }
+        ],
+        private: [
+          {
+            name: "Private Session (1-on-1)",
+            desc: "45-minute full-apparatus instruction tailored around your body. 24-hour cancel policy.",
+            price: "$70",
+            sub: "5-Pack $320 | 10-Pack $620",
+            highlight: true,
+            cta: "Schedule"
+          },
+          {
+            name: "Duet Session (2 People)",
+            desc: "Per-person rate when attending with a partner or friend.",
+            price: "$44 pp",
+            sub: "5-Pack $205 | 10-Pack $390",
+            cta: "Schedule"
+          },
+          {
+            name: "Trio Session (3 People)",
+            desc: "Per-person rate for a small group of three arranging sessions together.",
+            price: "$40 pp",
+            sub: "5-Pack $175 | 10-Pack $330",
+            cta: "Schedule"
+          },
+          {
+            name: "Quartet Session (4 People)",
+            desc: "Per-person rate for a private four-person apparatus group.",
+            price: "$33 pp",
+            sub: "5-Pack $155 | 10-Pack $297",
+            cta: "Schedule"
+          }
+        ]
+      };
+
+      const ledgerEl = document.getElementById("pricingLedger");
+      const priceTabs = document.querySelectorAll(".mode-btn");
+
+      function renderPricing(key) {
+        ledgerEl.innerHTML = pricingData[key]
+          .map(
+            (row) => `
+            <div class="ledger-row ${row.highlight ? "is-highlight" : ""}">
+              <div class="ledger-name">${row.name}</div>
+              <div class="ledger-desc">${row.desc}</div>
+              <div class="ledger-price">
+                ${row.price}
+                <span class="ledger-sub">${row.sub}</span>
+              </div>
+              <a class="ledger-action" href="${mindbodyUrl}" target="_blank" rel="noopener">${row.cta}</a>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      priceTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          priceTabs.forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          renderPricing(btn.dataset.priceTab);
+        });
+      });
+      renderPricing("intro");
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("info@seattlepilates.com");
+          copyBtn.textContent = "Copied";
+          setTimeout(() => {
+            copyBtn.textContent = "Copy";
+          }, 1800);
+        } catch {
+          copyBtn.textContent = "info@seattlepilates.com";
+        }
+      });
+    </script>
+  </body>
+</html>
