@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>리프필라테스 청담본점 | 청담동 클래식 필라테스 & 자이로토닉</title>
+    <meta
+      name="description"
+      content="6,000명의 고객이 선택한 청담동 필라테스 & 자이로토닉 스튜디오 리프필라테스 청담본점. CP USA 클래식 필라테스 및 자이로토닉 공식 국제 교육 센터."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318201B'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23C79A73'%3EL%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <style>
+      :root {
+        --forest: #18201b;
+        --forest-2: #212b25;
+        --stone: #f7f4ee;
+        --stone-2: #eee9df;
+        --ink: #1b221e;
+        --ink-soft: #5a635d;
+        --cream: #f7f4ee;
+        --cream-soft: rgba(247, 244, 238, 0.74);
+        --clay: #b8845c;
+        --clay-deep: #8c5c39;
+        --line-dark: rgba(247, 244, 238, 0.15);
+        --line-light: rgba(27, 34, 30, 0.13);
+        --serif-kr: "Noto Serif KR", Georgia, serif;
+        --serif-en: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+        --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        --max-w: 1240px;
+        --pad-x: clamp(20px, 4.5vw, 56px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        background: var(--forest);
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--stone);
+        color: var(--ink);
+        line-height: 1.72;
+        word-break: keep-all;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      /* Preview Banner */
+      .preview-bar {
+        background: #101512;
+        color: rgba(247, 244, 238, 0.76);
+        border-bottom: 1px solid rgba(184, 132, 92, 0.25);
+        padding: 9px var(--pad-x);
+        font-size: 12.5px;
+      }
+      .preview-bar-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .preview-bar strong {
+        color: var(--cream);
+      }
+      .preview-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .preview-toggle {
+        background: transparent;
+        color: var(--clay);
+        border: 1px solid rgba(184, 132, 92, 0.45);
+        padding: 4px 12px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .preview-toggle:hover {
+        background: var(--clay);
+        color: var(--forest);
+      }
+      .audit-drawer {
+        display: none;
+        background: #141b17;
+        color: var(--cream);
+        border-bottom: 1px solid var(--line-dark);
+        padding: 24px var(--pad-x) 28px;
+      }
+      .audit-drawer.is-open {
+        display: block;
+      }
+      .audit-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+      .audit-row {
+        display: grid;
+        grid-template-columns: 44px minmax(180px, 250px) minmax(0, 1fr);
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line-dark);
+        font-size: 13.5px;
+      }
+      .audit-row:first-of-type {
+        border-top: 1px solid var(--line-dark);
+      }
+      .audit-num {
+        font-family: var(--serif-en);
+        font-size: 17px;
+        color: var(--clay);
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(24, 32, 27, 0.92);
+        backdrop-filter: blur(12px);
+        color: var(--cream);
+        border-bottom: 1px solid var(--line-dark);
+      }
+      .nav-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 16px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .brand-en {
+        font-family: var(--serif-en);
+        font-size: 23px;
+        letter-spacing: 0.14em;
+        font-weight: 500;
+      }
+      .brand-kr {
+        font-family: var(--serif-kr);
+        font-size: 12px;
+        color: var(--clay);
+        letter-spacing: 0.1em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        font-size: 13.5px;
+        color: var(--cream-soft);
+      }
+      .nav-links a:hover {
+        color: var(--cream);
+      }
+      .nav-cta {
+        padding: 9px 18px;
+        border: 1px solid var(--clay);
+        color: var(--clay);
+        font-size: 13px;
+        transition: background 0.2s, color 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--clay);
+        color: var(--forest);
+      }
+      .menu-btn {
+        display: none;
+        background: transparent;
+        color: var(--cream);
+        border: 1px solid var(--line-dark);
+        padding: 7px 12px;
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+      .mobile-drawer {
+        display: none;
+        background: var(--forest-2);
+        border-top: 1px solid var(--line-dark);
+        padding: 16px var(--pad-x) 22px;
+      }
+      .mobile-drawer.is-open {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: min(86svh, 800px);
+        background: var(--forest);
+        color: var(--cream);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: clamp(72px, 9vw, 120px) var(--pad-x) 0;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+      }
+      .hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: brightness(0.76);
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(96deg, rgba(20, 28, 23, 0.88) 0%, rgba(20, 28, 23, 0.52) 52%, rgba(20, 28, 23, 0.2) 100%),
+          linear-gradient(180deg, rgba(20, 28, 23, 0.18) 0%, rgba(20, 28, 23, 0.78) 100%);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: var(--max-w);
+        width: 100%;
+        margin: 0 auto;
+        padding-bottom: clamp(44px, 6vw, 72px);
+      }
+      .hero-kicker {
+        margin: 0 0 16px;
+        font-family: var(--serif-en);
+        font-size: 14px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--clay);
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: var(--serif-kr);
+        font-weight: 400;
+        font-size: clamp(34px, 4.9vw, 62px);
+        line-height: 1.24;
+        letter-spacing: -0.02em;
+        max-width: 760px;
+      }
+      .hero-sub {
+        margin: 22px 0 34px;
+        max-width: 560px;
+        font-size: 16px;
+        color: var(--cream-soft);
+        font-weight: 300;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-solid {
+        padding: 14px 28px;
+        background: var(--clay);
+        color: var(--forest);
+        border: 1px solid var(--clay);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-solid:hover {
+        background: #c7956d;
+      }
+      .btn-ghost {
+        padding: 14px 26px;
+        border: 1px solid rgba(247, 244, 238, 0.4);
+        color: var(--cream);
+        font-size: 14px;
+      }
+      .btn-ghost:hover {
+        border-color: var(--cream);
+      }
+
+      .hero-strip {
+        position: relative;
+        z-index: 1;
+        margin: 0 calc(var(--pad-x) * -1);
+        padding: 20px var(--pad-x);
+        background: rgba(24, 32, 27, 0.78);
+        border-top: 1px solid var(--line-dark);
+      }
+      .hero-strip-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .strip-cell span {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--clay);
+        text-transform: uppercase;
+      }
+      .strip-cell strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 14.5px;
+        font-weight: 400;
+        color: var(--cream);
+      }
+
+      /* Sections */
+      .section {
+        padding: clamp(74px, 9vw, 124px) var(--pad-x);
+      }
+      .section-dark {
+        background: var(--forest);
+        color: var(--cream);
+      }
+      .section-light {
+        background: var(--stone);
+        color: var(--ink);
+      }
+      .section-tint {
+        background: var(--stone-2);
+        color: var(--ink);
+      }
+      .container {
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+      .eyebrow {
+        margin: 0 0 12px;
+        font-family: var(--serif-en);
+        font-size: 13.5px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--clay-deep);
+      }
+      .section-dark .eyebrow {
+        color: var(--clay);
+      }
+      .section-title {
+        margin: 0;
+        font-family: var(--serif-kr);
+        font-weight: 400;
+        font-size: clamp(28px, 3.6vw, 44px);
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+
+      /* Interactive Split Program Showcase (Zero Box Grid) */
+      .program-stage {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(32px, 5vw, 76px);
+        align-items: start;
+      }
+      .prog-list {
+        border-top: 1px solid var(--line-light);
+      }
+      .prog-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--line-light);
+        padding: 22px 0;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        cursor: pointer;
+        color: var(--ink-soft);
+        transition: color 0.2s, padding-left 0.2s;
+      }
+      .prog-btn-left {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+      }
+      .prog-num {
+        font-family: var(--serif-en);
+        font-size: 20px;
+        color: var(--clay-deep);
+      }
+      .prog-name {
+        font-family: var(--serif-kr);
+        font-size: 20px;
+        font-weight: 400;
+      }
+      .prog-meta {
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      .prog-btn.is-active,
+      .prog-btn:hover {
+        color: var(--ink);
+        padding-left: 8px;
+      }
+      .prog-btn.is-active {
+        border-bottom-color: var(--ink);
+      }
+      .prog-detail {
+        padding-top: 6px;
+      }
+      .prog-detail-tag {
+        margin: 0 0 10px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--clay-deep);
+        font-weight: 600;
+      }
+      .prog-detail h3 {
+        margin: 0 0 16px;
+        font-family: var(--serif-kr);
+        font-weight: 400;
+        font-size: 28px;
+        line-height: 1.35;
+      }
+      .prog-detail p {
+        margin: 0 0 22px;
+        font-size: 15.5px;
+        color: var(--ink-soft);
+        line-height: 1.85;
+      }
+      .prog-points {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line-light);
+      }
+      .prog-points li {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line-light);
+        font-size: 14.5px;
+      }
+
+      /* Director Notice & Education Spread */
+      .director-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(36px, 6vw, 84px);
+        align-items: start;
+      }
+      .notice-date {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        color: var(--clay);
+        margin-bottom: 12px;
+      }
+      .lang-inline {
+        margin-top: 26px;
+        border-top: 1px solid var(--line-dark);
+      }
+      .lang-inline-row {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 16px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line-dark);
+        font-size: 14px;
+      }
+      .lang-inline-row strong {
+        color: var(--clay);
+        font-weight: 500;
+        font-size: 12.5px;
+        letter-spacing: 0.08em;
+      }
+
+      .edu-ledger {
+        border-top: 1px solid var(--line-dark);
+      }
+      .edu-item {
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line-dark);
+      }
+      .edu-item span {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        color: var(--clay);
+        text-transform: uppercase;
+      }
+      .edu-item h3 {
+        margin: 8px 0 10px;
+        font-family: var(--serif-kr);
+        font-weight: 400;
+        font-size: 22px;
+      }
+      .edu-item p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--cream-soft);
+      }
+
+      /* Visit & Inquiry */
+      .visit-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: start;
+      }
+      .info-list {
+        margin-top: 30px;
+        border-top: 1px solid var(--line-light);
+      }
+      .info-row {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 16px;
+        padding: 17px 0;
+        border-bottom: 1px solid var(--line-light);
+        font-size: 14.5px;
+      }
+      .info-row dt {
+        color: var(--clay-deep);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .info-row dd {
+        margin: 0;
+      }
+      .inquiry-box {
+        background: #fff;
+        border: 1px solid var(--line-light);
+        padding: clamp(26px, 3.5vw, 42px);
+      }
+      .inquiry-box h3 {
+        margin: 0 0 8px;
+        font-family: var(--serif-kr);
+        font-weight: 400;
+        font-size: 24px;
+      }
+      .inquiry-box > p {
+        margin: 0 0 22px;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .form-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .field label {
+        font-size: 12px;
+        color: var(--ink-soft);
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid rgba(27, 34, 30, 0.22);
+        background: var(--stone);
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--forest);
+      }
+      .form-done {
+        display: none;
+        padding: 20px;
+        border: 1px solid var(--forest);
+        background: var(--stone);
+      }
+      .form-done.is-visible {
+        display: block;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: #111713;
+        color: var(--cream-soft);
+        padding: 36px var(--pad-x);
+        font-size: 13px;
+      }
+      .footer-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 980px) {
+        .program-stage,
+        .director-grid,
+        .visit-grid {
+          grid-template-columns: 1fr;
+        }
+        .audit-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+      @media (max-width: 760px) {
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .hero-strip-inner {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .form-2,
+        .info-row,
+        .lang-inline-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .prog-meta {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-bar">
+      <div class="preview-bar-inner">
+        <span><strong>리디자인 시안</strong> 리프필라테스 청담본점 전용 미리보기</span>
+        <div class="preview-actions">
+          <button type="button" class="preview-toggle" id="auditToggle" aria-expanded="false">기존 사이트 대비 개선점 4가지</button>
+          <a href="https://kimtaewoo.dev/" target="_blank" rel="noopener" style="text-decoration: underline">제작: 김태우</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="audit-drawer" id="auditDrawer">
+      <div class="audit-inner">
+        <div class="audit-row">
+          <span class="audit-num">01</span>
+          <strong>모바일 화면 깨짐 해결 (가로 649px 잘림 제거)</strong>
+          <span>기존 PC 전용 1,024px 고정 레이아웃을 스마트폰에서 여백과 가독성이 살아 있는 완전 반응형으로 재설계했습니다.</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-num">02</span>
+          <strong>쇼핑몰 메뉴(ORDER, CART) 제거 및 브랜드 톤 정립</strong>
+          <span>카페24 쇼핑몰 틀을 벗겨내고 청담동 클래식 필라테스 및 자이로토닉 랜드마크에 걸맞은 스튜디오 브랜드 UI로 정리했습니다.</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-num">03</span>
+          <strong>오래된 2024 배너와 오타(Leapilates) 정비</strong>
+          <span>2024년 구배너 대신 2026년 11월 박한나 원장 청담본점 복귀 및 4개 국어 레슨 소식을 전면에 반영했습니다.</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-num">04</span>
+          <strong>월 유지비 0원 경량 구조 및 콘솔 오류 9건 제거</strong>
+          <span>샘플 이미지는 실제 적용 시 리프필라테스 청담본점 공간과 강사진 촬영본으로 교체해 기존 도메인에 연결합니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-en">LEAF PILATES</span>
+          <span class="brand-kr">청담본점</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#programs">통합 프로그램</a>
+          <a href="#director">원장 및 교육센터</a>
+          <a href="#visit">오시는 길</a>
+        </nav>
+        <a class="nav-cta" href="#visit">1회 체험 및 교육 문의</a>
+        <button type="button" class="menu-btn" id="menuBtn">메뉴</button>
+      </div>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#programs">통합 프로그램</a>
+        <a href="#director">원장 및 교육센터</a>
+        <a href="#visit">오시는 길 및 체험 문의</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-bg">
+          <img src="./hero-leaf.jpg" alt="청담동 리프필라테스 채광이 드는 원목 기구 스튜디오 (컨셉 샘플 사진)" width="1440" height="810" />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+        <div class="hero-content">
+          <p class="hero-kicker">CHEONGDAM LANDMARK / CLASSIC PILATES &amp; GYROTONIC</p>
+          <h1>6,000명의 움직임이 증명한<br />청담 필라테스와 자이로토닉</h1>
+          <p class="hero-sub">
+            클래식 필라테스 정통 기법과 자이로토닉 통합 시스템을 한 공간에서 경험합니다. 개인 맞춤형 프라이빗 레슨부터
+            CP USA 및 자이로토닉 공식 국제 강사 교육까지 리프필라테스 청담본점에서 시작해 보십시오.
+          </p>
+          <div class="hero-btns">
+            <a class="btn-solid" href="#visit">프라이빗 체험 상담 신청</a>
+            <a class="btn-ghost" href="#director">CP USA / 자이로토닉 교육 안내</a>
+          </div>
+        </div>
+        <div class="hero-strip">
+          <div class="hero-strip-inner">
+            <div class="strip-cell">
+              <span>TRACK RECORD</span>
+              <strong>누적 6,000명+ 고객 선택</strong>
+            </div>
+            <div class="strip-cell">
+              <span>SYSTEM</span>
+              <strong>자이로토닉 X 클래식 필라테스</strong>
+            </div>
+            <div class="strip-cell">
+              <span>OFFICIAL EDUCATION</span>
+              <strong>CP USA &amp; GYROTONIC 교육센터</strong>
+            </div>
+            <div class="strip-cell">
+              <span>MULTILINGUAL</span>
+              <strong>한 / 영 / 스페인 / 포르투갈어 레슨</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-light" id="programs">
+        <div class="container">
+          <p class="eyebrow">INTEGRATED PROGRAMS</p>
+          <h2 class="section-title">체형과 목적에 맞춰 설계하는<br />자이로토닉과 클래식 필라테스</h2>
+
+          <div class="program-stage">
+            <div class="prog-list" role="tablist" aria-label="리프필라테스 프로그램">
+              <button type="button" class="prog-btn is-active" data-prog="integrated" role="tab" aria-selected="true">
+                <span class="prog-btn-left">
+                  <span class="prog-num">01</span>
+                  <span class="prog-name">자이로토닉 X 필라테스 통합</span>
+                </span>
+                <span class="prog-meta">대표 시그니처</span>
+              </button>
+              <button type="button" class="prog-btn" data-prog="private" role="tab" aria-selected="false">
+                <span class="prog-btn-left">
+                  <span class="prog-num">02</span>
+                  <span class="prog-name">1:1 프라이빗 맞춤 레슨</span>
+                </span>
+                <span class="prog-meta">국제 인증 강사진</span>
+              </button>
+              <button type="button" class="prog-btn" data-prog="global" role="tab" aria-selected="false">
+                <span class="prog-btn-left">
+                  <span class="prog-num">03</span>
+                  <span class="prog-name">4개 국어 글로벌 프라이빗</span>
+                </span>
+                <span class="prog-meta">KOR / ENG / ESP / POR</span>
+              </button>
+              <button type="button" class="prog-btn" data-prog="edu" role="tab" aria-selected="false">
+                <span class="prog-btn-left">
+                  <span class="prog-num">04</span>
+                  <span class="prog-name">국제 지도자 교육 과정</span>
+                </span>
+                <span class="prog-meta">CP USA / GYROTONIC</span>
+              </button>
+            </div>
+
+            <div class="prog-detail" aria-live="polite">
+              <p class="prog-detail-tag" id="pTag">SIGNATURE INTEGRATED SYSTEM</p>
+              <h3 id="pTitle">자이로토닉 X 클래식 필라테스 통합 프로그램</h3>
+              <p id="pDesc">
+                척추의 3차원 가동성과 관절의 부드러운 확장을 이끄는 자이로토닉과, 깊은 코어 안정성을 구축하는
+                클래식 필라테스를 결합했습니다. 단순 근력 운동을 넘어 몸의 정렬과 움직임의 질 자체를 바꿉니다.
+              </p>
+              <ul class="prog-points" id="pPoints">
+                <li>초기 체형 평가 후 개인별 기구 시퀀스 설계</li>
+                <li>국제 인증 마스터 및 전문 강사진 1:1 밀착 지도</li>
+                <li>셀레브리티, 전문 무용수, 일반 직장인까지 목적별 커리큘럼</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="director">
+        <div class="container director-grid">
+          <div>
+            <span class="notice-date">2026.11 CHEONGDAM UPDATE</span>
+            <h2 class="section-title">박한나 원장 청담본점 복귀 및<br />글로벌 교육 라인업 강화</h2>
+            <p style="margin: 22px 0 0; color: var(--cream-soft); font-size: 15.5px; line-height: 1.85">
+              리프필라테스 반포점을 이끌며 십수 년간 해외 마스터 강사들의 교육 행정과 통역을 맡아 온 박한나 원장이
+              청담본점으로 복귀했습니다. 브렛 하워드(Brett Howard) 마스터의 CP USA 교육 티칭과 함께 프라이빗 레슨을
+              직접 진행합니다.
+            </p>
+            <div class="lang-inline">
+              <div class="lang-inline-row">
+                <strong>4개 국어 레슨</strong>
+                <span>한국어, 영어, 스페인어, 포르투갈어(KOR / ENG / ESP / POR) 직접 소통</span>
+              </div>
+              <div class="lang-inline-row">
+                <strong>레슨 예약 채널</strong>
+                <span>인스타그램 @leaf_pilates DM 또는 리프필라테스 카카오톡 채널</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-ledger">
+            <div class="edu-item">
+              <span>EDUCATION 01</span>
+              <h3>Classic Pilates Institute (CP USA)</h3>
+              <p>
+                브렛 하워드 마스터가 이끄는 정통 클래식 필라테스 지도자 교육 과정. 정통 메소드의 원리와 현장 티칭
+                노하우를 체계적으로 이수할 수 있습니다.
+              </p>
+            </div>
+            <div class="edu-item">
+              <span>EDUCATION 02</span>
+              <h3>GYROTONIC® 공식 국제 교육 센터</h3>
+              <p>
+                글로벌 마스터 트레이너와 함께하는 자이로토닉 공식 코스. 강사 커리어 확장과 심화 워크숍 일정을
+                청담본점에서 직접 운영합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="visit">
+        <div class="container visit-grid">
+          <div>
+            <p class="eyebrow">VISIT &amp; RESERVATION</p>
+            <h2 class="section-title">리프필라테스 청담본점<br />오시는 길 및 상담 안내</h2>
+            <dl class="info-list">
+              <div class="info-row">
+                <dt>주소</dt>
+                <dd>서울특별시 강남구 청담동 영동대로137길 6 백송빌딩 4층</dd>
+              </div>
+              <div class="info-row">
+                <dt>전화 문의</dt>
+                <dd><a href="tel:025486687" style="text-decoration: underline">02-548-6687</a></dd>
+              </div>
+              <div class="info-row">
+                <dt>이메일</dt>
+                <dd>olivetw@naver.com</dd>
+              </div>
+              <div class="info-row">
+                <dt>인스타그램</dt>
+                <dd>
+                  <a href="https://www.instagram.com/leaf_pilates/" target="_blank" rel="noopener" style="text-decoration: underline">
+                    @leaf_pilates
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="inquiry-box">
+            <h3>체험 레슨 및 교육 과정 문의</h3>
+            <p>원하시는 프로그램과 연락처를 남겨 주시면 청담본점에서 빠르게 안내해 드립니다.</p>
+            <form id="leafForm" novalidate>
+              <div class="form-2">
+                <div class="field">
+                  <label for="lName">성함</label>
+                  <input id="lName" type="text" placeholder="홍길동" required />
+                </div>
+                <div class="field">
+                  <label for="lPhone">연락처</label>
+                  <input id="lPhone" type="tel" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="lType">문의 분야</label>
+                <select id="lType">
+                  <option>1:1 자이로토닉 X 필라테스 체험 레슨</option>
+                  <option>박한나 원장님 레슨 (한국어 / 외국어)</option>
+                  <option>CP USA 클래식 필라테스 국제 교육</option>
+                  <option>GYROTONIC® 국제 자격증 교육</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lMsg">희망 요일 및 참고 사항 (선택)</label>
+                <textarea id="lMsg" rows="3" placeholder="희망 시간대나 체형 고민을 편하게 적어 주세요."></textarea>
+              </div>
+              <button type="submit" class="btn-solid" style="width: 100%">상담 신청 미리보기 확인</button>
+            </form>
+            <div class="form-done" id="leafDone">
+              <strong style="display: block; margin-bottom: 6px">상담 접수 미리보기 확인 완료</strong>
+              <p id="leafSummary" style="margin: 0 0 10px; font-size: 14px; color: var(--ink-soft)"></p>
+              <p style="margin: 0 0 14px; font-size: 12.5px; color: var(--ink-soft)">실제 적용 시 olivetw@naver.com 또는 카카오톡 채널로 즉시 전달됩니다.</p>
+              <button type="button" class="preview-toggle" id="leafReset" style="color: var(--ink); border-color: var(--ink)">다시 작성</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>리프필라테스 청담본점 (서울 강남구 영동대로137길 6 백송빌딩 4층, 컨셉 시안 샘플 이미지 사용)</span>
+        <span>Prepared by <a href="https://kimtaewoo.dev/" style="color: var(--cream); text-decoration: underline">Taewoo Kim</a></span>
+      </div>
+    </footer>
+
+    <script>
+      const PROGRAMS = {
+        integrated: {
+          tag: "SIGNATURE INTEGRATED SYSTEM",
+          title: "자이로토닉 X 클래식 필라테스 통합 프로그램",
+          desc: "척추의 3차원 가동성과 관절의 부드러운 확장을 이끄는 자이로토닉과, 깊은 코어 안정성을 구축하는 클래식 필라테스를 결합했습니다. 단순 근력 운동을 넘어 몸의 정렬과 움직임의 질 자체를 바꿉니다.",
+          points: [
+            "초기 체형 평가 후 개인별 기구 시퀀스 설계",
+            "국제 인증 마스터 및 전문 강사진 1:1 밀착 지도",
+            "셀레브리티, 전문 무용수, 일반 직장인까지 목적별 커리큘럼",
+          ],
+        },
+        private: {
+          tag: "1:1 PRIVATE SESSION",
+          title: "체형 교정 및 퍼포먼스 1:1 프라이빗",
+          desc: "개인의 신체 컨디션, 과거 부상 이력, 일상 습관을 정밀하게 파악해 매 회차 맞춤 시퀀스를 구성합니다. 쾌적한 청담본점 공간에서 온전히 나만의 움직임에 집중할 수 있습니다.",
+          points: [
+            "풍부한 현장 커리어를 보유한 국제 인증 강사진 전담",
+            "리포머, 캐딜락, 체어, 자이로토닉 풀 기구 활용",
+            "월별 프로모션 및 장기 등록 맞춤 상담 가능",
+          ],
+        },
+        global: {
+          tag: "MULTILINGUAL PRIVATE LESSONS",
+          title: "4개 국어 글로벌 프라이빗 레슨",
+          desc: "한국어, 영어, 스페인어, 포르투갈어(KOR / ENG / ESP / POR) 4개 국어 구사가 가능한 박한나 원장이 외국인 회원 및 해외 방문객과 언어 장벽 없이 정교한 큐잉으로 레슨을 진행합니다.",
+          points: [
+            "해외 주재원, 외교관, 글로벌 아티스트 맞춤 소통",
+            "인스타그램 DM(@leaf_pilates) 및 카카오톡 채널 예약",
+            "CP USA 정통 메소드에 기반한 국제 표준 티칭",
+          ],
+        },
+        edu: {
+          tag: "OFFICIAL INTERNATIONAL EDUCATION",
+          title: "CP USA & GYROTONIC 국제 지도자 교육",
+          desc: "브렛 하워드(Brett Howard) 마스터가 이끄는 CP USA 클래식 필라테스 교육과 글로벌 마스터의 자이로토닉 공식 코스를 통해 전문 강사로서의 커리어를 완성합니다.",
+          points: [
+            "청담본점 내 공식 교육 일정 및 마스터 워크숍 상시 운영",
+            "실전 티칭 참관 및 파트너 스튜디오 네트워크 연계",
+            "예비 강사 및 현직 강사 심화 과정 별도 상담",
+          ],
+        },
+      };
+
+      const pTag = document.getElementById("pTag");
+      const pTitle = document.getElementById("pTitle");
+      const pDesc = document.getElementById("pDesc");
+      const pPoints = document.getElementById("pPoints");
+      document.querySelectorAll(".prog-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = PROGRAMS[btn.dataset.prog];
+          if (!item) return;
+          document.querySelectorAll(".prog-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          pTag.textContent = item.tag;
+          pTitle.textContent = item.title;
+          pDesc.textContent = item.desc;
+          pPoints.innerHTML = item.points.map((t) => "<li>" + t + "</li>").join("");
+        });
+      });
+
+      const auditToggle = document.getElementById("auditToggle");
+      const auditDrawer = document.getElementById("auditDrawer");
+      auditToggle?.addEventListener("click", () => {
+        const open = auditDrawer.classList.toggle("is-open");
+        auditToggle.setAttribute("aria-expanded", String(open));
+        auditToggle.textContent = open ? "개선점 닫기" : "기존 사이트 대비 개선점 4가지";
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      menuBtn?.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("is-open");
+        menuBtn.textContent = open ? "닫기" : "메뉴";
+      });
+      mobileDrawer?.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("is-open");
+          menuBtn.textContent = "메뉴";
+        })
+      );
+
+      const form = document.getElementById("leafForm");
+      const done = document.getElementById("leafDone");
+      const summary = document.getElementById("leafSummary");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("lName").value.trim() || "방문자";
+        const phone = document.getElementById("lPhone").value.trim();
+        if (!phone) {
+          document.getElementById("lPhone").focus();
+          return;
+        }
+        summary.textContent = name + " (" + phone + ") / " + document.getElementById("lType").value;
+        form.style.display = "none";
+        done.classList.add("is-visible");
+      });
+      document.getElementById("leafReset")?.addEventListener("click", () => {
+        form.reset();
+        form.style.display = "block";
+        done.classList.remove("is-visible");
+      });
+    </script>
+  </body>
+</html>
