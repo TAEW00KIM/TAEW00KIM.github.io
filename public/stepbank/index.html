@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StepBank | Walk to Earn Screen Time on iPhone</title>
+    <meta
+      name="description"
+      content="Convert Apple Health steps into Instagram, YouTube, and TikTok minutes. Zero broken camera pushup detection, no $15/mo trap, 100% on-device privacy."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D1117'/%3E%3Cpath d='M18 36l9 9 19-24' fill='none' stroke='%2334D399' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <style>
+      :root {
+        --bg: #0b0e12;
+        --bg-soft: #12171e;
+        --surface: #171d26;
+        --ink: #f3f5f7;
+        --ink-soft: #9aa5b4;
+        --mint: #34d399;
+        --mint-deep: #10b981;
+        --amber: #f59e0b;
+        --red: #f87171;
+        --line: rgba(243, 245, 247, 0.12);
+        --sans: "Instrument Sans", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        --max-w: 1280px;
+        --pad-x: clamp(20px, 4vw, 52px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.62;
+        word-break: keep-all;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 2px;
+      }
+
+      /* Top Nav */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(11, 14, 18, 0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 14px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        background: var(--mint);
+        display: inline-block;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--line);
+      }
+
+      .lang-btn {
+        background: transparent;
+        border: 0;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        cursor: pointer;
+      }
+
+      .lang-btn[aria-pressed="true"] {
+        background: var(--mint);
+        color: #06130e;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+      }
+
+      .btn-mint {
+        background: var(--mint);
+        color: #06130e;
+      }
+
+      .btn-mint:hover {
+        background: #2bc48c;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: var(--line);
+        color: var(--ink);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+
+      /* Hero + Interactive Simulator */
+      .hero {
+        padding: clamp(38px, 5.5vw, 76px) var(--pad-x) clamp(48px, 6vw, 84px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: clamp(30px, 5vw, 68px);
+        align-items: center;
+      }
+
+      .kicker {
+        margin: 0 0 14px;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mint);
+      }
+
+      .hero h1 {
+        margin: 0 0 18px;
+        font-size: clamp(36px, 4.8vw, 62px);
+        line-height: 1.07;
+        letter-spacing: -0.03em;
+      }
+
+      .hero h1 span {
+        color: var(--mint);
+      }
+
+      .hero-desc {
+        margin: 0 0 28px;
+        font-size: clamp(16px, 1.35vw, 18.5px);
+        color: var(--ink-soft);
+      }
+
+      .hero-ctas {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .metric-num {
+        font-family: var(--mono);
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .metric-label {
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        margin-top: 3px;
+      }
+
+      /* Interactive Phone Simulator */
+      .sim-shell {
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        padding: clamp(20px, 3vw, 30px);
+      }
+
+      .sim-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 18px;
+      }
+
+      .sim-title {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .sim-status {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--red);
+      }
+
+      .sim-status.is-unlocked {
+        color: var(--mint);
+      }
+
+      .balance-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .balance-big {
+        font-family: var(--mono);
+        font-size: clamp(34px, 4vw, 48px);
+        font-weight: 600;
+        line-height: 1;
+        color: var(--mint);
+      }
+
+      .balance-sub {
+        font-size: 13px;
+        color: var(--ink-soft);
+        text-align: right;
+      }
+
+      .slider-wrap {
+        margin-bottom: 20px;
+      }
+
+      .slider-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--ink-soft);
+        margin-bottom: 8px;
+      }
+
+      .slider-label strong {
+        color: var(--ink);
+        font-family: var(--mono);
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--mint);
+        cursor: pointer;
+      }
+
+      .withdraw-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .withdraw-btn {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 11px 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 140ms ease, background 140ms ease;
+      }
+
+      .withdraw-btn:hover:not(:disabled) {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+
+      .withdraw-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .shield-preview {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .shield-app {
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .shield-msg {
+        font-size: 13px;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+
+      .reset-btn {
+        background: transparent;
+        border: 1px solid var(--line);
+        padding: 6px 11px;
+        font-size: 12px;
+        color: var(--ink-soft);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .reset-btn:hover {
+        color: var(--ink);
+        border-color: var(--ink-soft);
+      }
+
+      /* Editorial Comparison & Features */
+      .section {
+        padding: clamp(50px, 6.5vw, 88px) var(--pad-x);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-alt {
+        background: var(--bg-soft);
+      }
+
+      .container {
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 28px;
+        align-items: end;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(28px, 3.3vw, 44px);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+      }
+
+      .section-head p {
+        margin: 0;
+        font-size: 15.5px;
+        color: var(--ink-soft);
+      }
+
+      .ledger-row {
+        display: grid;
+        grid-template-columns: 48px minmax(200px, 0.9fr) minmax(0, 1.3fr);
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+      }
+
+      .ledger-num {
+        font-family: var(--mono);
+        font-size: 15px;
+        color: var(--mint);
+      }
+
+      .ledger-title {
+        font-size: 19px;
+        font-weight: 600;
+      }
+
+      .ledger-desc {
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      /* Pricing Ledger */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+      }
+
+      .plan-col {
+        border-top: 2px solid var(--line);
+        padding-top: 22px;
+      }
+
+      .plan-col.is-pro {
+        border-top-color: var(--mint);
+      }
+
+      .plan-name {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mint);
+        margin-bottom: 8px;
+      }
+
+      .plan-price {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+      }
+
+      .plan-sub {
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+
+      .plan-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .plan-list li {
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14.5px;
+        color: var(--ink-soft);
+      }
+
+      /* Beta Join Band */
+      .beta-band {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: 32px;
+        align-items: center;
+      }
+
+      .beta-band h2 {
+        margin: 0 0 10px;
+        font-size: clamp(28px, 3.2vw, 42px);
+        line-height: 1.1;
+      }
+
+      .beta-band p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 15.5px;
+      }
+
+      .beta-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .site-footer {
+        padding: 26px var(--pad-x);
+        font-size: 13px;
+        color: var(--ink-soft);
+      }
+
+      .footer-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 960px) {
+        .hero-inner,
+        .section-head,
+        .pricing-grid,
+        .beta-band {
+          grid-template-columns: 1fr;
+        }
+        .ledger-row {
+          grid-template-columns: 40px 1fr;
+          gap: 6px 14px;
+        }
+        .ledger-desc {
+          grid-column: 2;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero-metrics {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .nav-right .btn-mint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>StepBank</span>
+        </a>
+        <div class="nav-right">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+          </div>
+          <a class="btn btn-mint" href="#beta" data-i18n="navCta">TestFlight 사전 신청</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="kicker" data-i18n="kicker">iOS Native Screen Time Bank</p>
+            <h1 data-i18n="heroTitle">
+              걸은 만큼만 열리는<br /><span>스크린타임 은행</span>
+            </h1>
+            <p class="hero-desc" data-i18n="heroDesc">
+              인스타 릴스, 유튜브 쇼츠, 틱톡 중독을 끊는 가장 정직한 방법. Apple 건강 걸음 수를
+              스크린타임 분으로 적립하고, 필요할 때만 10분에서 30분씩 출금해 쓰세요. 카메라 인식
+              오류도, 월 2만 원 구독 함정도 없습니다.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-mint" href="#beta" data-i18n="ctaPrimary">TestFlight 1차 테스터 신청</a>
+              <a class="btn btn-ghost" href="#why" data-i18n="ctaSecondary">기존 차단 앱과 다른 점</a>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <div class="metric-num">0%</div>
+                <div class="metric-label" data-i18n="m1">카메라 인식 실패(Apple 건강 연동)</div>
+              </div>
+              <div>
+                <div class="metric-num">100%</div>
+                <div class="metric-label" data-i18n="m2">기기 내 로컬 처리(서버 전송 없음)</div>
+              </div>
+              <div>
+                <div class="metric-num">Free + ₩29k</div>
+                <div class="metric-label" data-i18n="m3">1개 앱 영구 무료, 평생권 옵션</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-shell" aria-label="Interactive StepBank Simulator">
+            <div class="sim-head">
+              <span class="sim-title" data-i18n="simLabel">Live Balance Simulator</span>
+              <span class="sim-status" id="simStatus">LOCKED</span>
+            </div>
+            <div class="balance-row">
+              <div class="balance-big" id="balanceMin">24m</div>
+              <div class="balance-sub">
+                <div id="earnedInfo">2,400 steps = 24 min</div>
+                <div data-i18n="rateNote">100 steps = 1 scroll min</div>
+              </div>
+            </div>
+
+            <div class="slider-wrap">
+              <div class="slider-label">
+                <span data-i18n="sliderPrompt">오늘 걸음 수 시뮬레이션</span>
+                <strong id="stepsVal">2,400 steps</strong>
+              </div>
+              <input id="stepsSlider" type="range" min="0" max="10000" step="100" value="2400" />
+            </div>
+
+            <div class="withdraw-row">
+              <button type="button" class="withdraw-btn" data-withdraw="10">-10m Unlock</button>
+              <button type="button" class="withdraw-btn" data-withdraw="20">-20m Unlock</button>
+              <button type="button" class="withdraw-btn" data-withdraw="30">-30m Unlock</button>
+            </div>
+
+            <div class="shield-preview">
+              <div>
+                <div class="shield-app" id="shieldApp">Instagram / YouTube / TikTok</div>
+                <div class="shield-msg" id="shieldMsg">
+                  잔액에서 시간을 출금하면 바로 잠금이 풀립니다.
+                </div>
+              </div>
+              <button type="button" class="reset-btn" id="resetSimBtn" data-i18n="resetBtn">초기화</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="why">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker" data-i18n="whyKicker">Built From 370+ 1-Star Reviews</p>
+              <h2 data-i18n="whyTitle">기존 스크린타임 앱의 4가지 악습을 없앴습니다</h2>
+            </div>
+            <p data-i18n="whyLead">
+              Opal, Pushscroll, 터닝, 지키자 등 인기 앱의 1점 리뷰를 직접 분석해 유저들이 가장
+              분노한 4가지를 설계 단계에서 원천 차단했습니다.
+            </p>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-num">01</div>
+            <div class="ledger-title" data-i18n="f1Title">인식 실패 없는 Apple 건강 걸음 수</div>
+            <div class="ledger-desc" data-i18n="f1Desc">
+              푸시업 20개 했는데 카메라가 2개만 인식하던 스트레스를 없앴습니다. 아이폰과 애플워치의
+              Apple 건강 걸음 수를 그대로 읽어 도서관, 지하철, 산책 중에도 오차 없이 적립됩니다.
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">02</div>
+            <div class="ledger-title" data-i18n="f2Title">원하는 만큼 한 번에 출금하는 은행 UX</div>
+            <div class="ledger-desc" data-i18n="f2Desc">
+              5분마다 앱에 다시 들어가 시간을 늘릴 필요가 없습니다. 모아둔 잔액에서 10분, 20분, 30분
+              원하는 만큼 출금하고 시간이 끝나면 FamilyControls가 자동으로 다시 잠급니다.
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">03</div>
+            <div class="ledger-title" data-i18n="f3Title">앱 인질극과 삭제 불가 다크패턴 금지</div>
+            <div class="ledger-desc" data-i18n="f3Desc">
+              무료로 앱을 잠가놓고 결제 안 하면 못 풀거나 삭제를 막는 약탈적 구조를 절대 쓰지
+              않습니다. 삭제 방지는 기본 꺼짐이며, 언제든 안전하게 해제하고 삭제할 수 있습니다.
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">04</div>
+            <div class="ledger-title" data-i18n="f4Title">100% 온디바이스 프라이버시</div>
+            <div class="ledger-desc" data-i18n="f4Desc">
+              어떤 앱을 얼마나 쓰는지, 하루에 몇 걸음 걷는지 외부 서버로 단 1바이트도 보내지
+              않습니다. 모든 계산은 사용자의 아이폰 안에서만 이루어집니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker" data-i18n="priceKicker">Honest Pricing</p>
+              <h2 data-i18n="priceTitle">연 13만 원 구독 대신, 정직한 가격</h2>
+            </div>
+            <p data-i18n="priceLead">
+              나쁜 습관을 고치려고 헬스장보다 비싼 구독료를 낼 필요는 없습니다. 핵심 기능은 무료로
+              쓰고, 필요할 때만 업그레이드하세요.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="plan-col">
+              <div class="plan-name">FREE FOREVER</div>
+              <div class="plan-price" data-i18n="freePrice">₩0 / $0</div>
+              <p class="plan-sub" data-i18n="freeSub">가장 중독되는 앱 1개부터 바로 시작하세요.</p>
+              <ul class="plan-list">
+                <li data-i18n="free1">핵심 앱 1개 영구 무료 차단 (예: 인스타그램)</li>
+                <li data-i18n="free2">Apple 건강 걸음 수 실시간 적립 및 출금</li>
+                <li data-i18n="free3">홈 화면 및 잠금화면 잔액 위젯 포함</li>
+                <li data-i18n="free4">광고 없음, 계정 가입 없음</li>
+              </ul>
+            </div>
+
+            <div class="plan-col is-pro">
+              <div class="plan-name">STEPBANK PRO</div>
+              <div class="plan-price" data-i18n="proPrice">₩19,000/yr or ₩29,000 Lifetime</div>
+              <p class="plan-sub" data-i18n="proSub">글로벌 $19.99/년 또는 $29.99 평생 소장.</p>
+              <ul class="plan-list">
+                <li data-i18n="pro1">차단 앱 및 카테고리 무제한 등록</li>
+                <li data-i18n="pro2">시간대별 자동 차단 스케줄 (취침/업무/시험 모드)</li>
+                <li data-i18n="pro3">추가 적립 미션 (스쿼트, 책상/하늘 1초 인증 예정)</li>
+                <li data-i18n="pro4">1차 TestFlight 베타 참여자 평생권 50% 할인</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="beta">
+        <div class="container">
+          <div class="beta-band">
+            <div>
+              <p class="kicker" data-i18n="betaKicker">Early Access (iOS 17+)</p>
+              <h2 data-i18n="betaTitle">TestFlight 1차 테스터 50명을 모집합니다</h2>
+              <p data-i18n="betaDesc">
+                Apple FamilyControls 배포 승인이 완료되는 즉시 TestFlight 초대 링크를 보내드립니다.
+                초기 피드백을 주신 베타 참여자분께는 Pro 평생권 50% 할인 코드를 드립니다.
+              </p>
+            </div>
+            <div class="beta-actions">
+              <a
+                class="btn btn-mint"
+                href="mailto:twkk0819@gmail.com?subject=StepBank%20TestFlight%20Early%20Access&body=Hi%20Taewoo%2C%0A%0APlease%20add%20me%20to%20the%20StepBank%20iOS%20TestFlight%20beta.%0A%0ATop%20app%20I%20want%20to%20block%3A%20"
+                data-i18n="betaBtn"
+              >
+                이메일로 TestFlight 신청하기
+              </a>
+              <button type="button" class="btn btn-ghost" id="copyMailBtn" data-i18n="copyBtn">
+                개발자 이메일 복사 (twkk0819@gmail.com)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 StepBank by Taewoo Kim</span>
+        <div class="footer-links">
+          <a href="./privacy/">Privacy Policy</a>
+          <a href="https://kimtaewoo.dev/" target="_blank" rel="noopener">Developer Portfolio</a>
+          <a href="mailto:twkk0819@gmail.com">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const copy = {
+        ko: {
+          navCta: "TestFlight 사전 신청",
+          kicker: "iOS Native Screen Time Bank",
+          heroTitle: "걸은 만큼만 열리는<br /><span>스크린타임 은행</span>",
+          heroDesc:
+            "인스타 릴스, 유튜브 쇼츠, 틱톡 중독을 끊는 가장 정직한 방법. Apple 건강 걸음 수를 스크린타임 분으로 적립하고, 필요할 때만 10분에서 30분씩 출금해 쓰세요. 카메라 인식 오류도, 월 2만 원 구독 함정도 없습니다.",
+          ctaPrimary: "TestFlight 1차 테스터 신청",
+          ctaSecondary: "기존 차단 앱과 다른 점",
+          m1: "카메라 인식 실패 (Apple 건강 연동)",
+          m2: "기기 내 로컬 처리 (서버 전송 없음)",
+          m3: "1개 앱 영구 무료, 평생권 옵션",
+          simLabel: "Live Balance Simulator",
+          rateNote: "100걸음 = 1분 적립",
+          sliderPrompt: "오늘 걸음 수 시뮬레이션",
+          resetBtn: "초기화",
+          whyKicker: "Built From 370+ 1-Star Reviews",
+          whyTitle: "기존 스크린타임 앱의 4가지 악습을 없앴습니다",
+          whyLead:
+            "Opal, Pushscroll, 터닝, 지키자 등 인기 앱의 1점 리뷰를 직접 분석해 유저들이 가장 분노한 4가지를 설계 단계에서 원천 차단했습니다.",
+          f1Title: "인식 실패 없는 Apple 건강 걸음 수",
+          f1Desc:
+            "푸시업 20개 했는데 카메라가 2개만 인식하던 스트레스를 없앴습니다. 아이폰과 애플워치의 Apple 건강 걸음 수를 그대로 읽어 도서관, 지하철, 산책 중에도 오차 없이 적립됩니다.",
+          f2Title: "원하는 만큼 한 번에 출금하는 은행 UX",
+          f2Desc:
+            "5분마다 앱에 다시 들어가 시간을 늘릴 필요가 없습니다. 모아둔 잔액에서 10분, 20분, 30분 원하는 만큼 출금하고 시간이 끝나면 FamilyControls가 자동으로 다시 잠급니다.",
+          f3Title: "앱 인질극과 삭제 불가 다크패턴 금지",
+          f3Desc:
+            "무료로 앱을 잠가놓고 결제 안 하면 못 풀거나 삭제를 막는 약탈적 구조를 절대 쓰지 않습니다. 삭제 방지는 기본 꺼짐이며, 언제든 안전하게 해제하고 삭제할 수 있습니다.",
+          f4Title: "100% 온디바이스 프라이버시",
+          f4Desc:
+            "어떤 앱을 얼마나 쓰는지, 하루에 몇 걸음 걷는지 외부 서버로 단 1바이트도 보내지 않습니다. 모든 계산은 사용자의 아이폰 안에서만 이루어집니다.",
+          priceKicker: "Honest Pricing",
+          priceTitle: "연 13만 원 구독 대신, 정직한 가격",
+          priceLead:
+            "나쁜 습관을 고치려고 헬스장보다 비싼 구독료를 낼 필요는 없습니다. 핵심 기능은 무료로 쓰고, 필요할 때만 업그레이드하세요.",
+          freePrice: "₩0 / 영구 무료",
+          freeSub: "가장 중독되는 앱 1개부터 바로 시작하세요.",
+          free1: "핵심 앱 1개 영구 무료 차단 (예: 인스타그램)",
+          free2: "Apple 건강 걸음 수 실시간 적립 및 출금",
+          free3: "홈 화면 및 잠금화면 잔액 위젯 포함",
+          free4: "광고 없음, 계정 가입 없음",
+          proPrice: "연 ₩19,000 / 평생 ₩29,000",
+          proSub: "글로벌 $19.99/년 또는 $29.99 평생 소장.",
+          pro1: "차단 앱 및 카테고리 무제한 등록",
+          pro2: "시간대별 자동 차단 스케줄 (취침/업무/시험 모드)",
+          pro3: "추가 적립 미션 (스쿼트, 책상/하늘 1초 인증 예정)",
+          pro4: "1차 TestFlight 베타 참여자 평생권 50% 할인",
+          betaKicker: "Early Access (iOS 17+)",
+          betaTitle: "TestFlight 1차 테스터 50명을 모집합니다",
+          betaDesc:
+            "Apple FamilyControls 배포 승인이 완료되는 즉시 TestFlight 초대 링크를 보내드립니다. 초기 피드백을 주신 베타 참여자분께는 Pro 평생권 50% 할인 코드를 드립니다.",
+          betaBtn: "이메일로 TestFlight 신청하기",
+          copyBtn: "개발자 이메일 복사 (twkk0819@gmail.com)",
+          msgLocked: "잔액에서 시간을 출금하면 바로 잠금이 풀립니다.",
+          msgEmpty: "잔액이 부족합니다. 걸음 수 슬라이더를 올려 시간을 적립해 보세요.",
+          msgUnlocked: (m) => `${m}분 출금 완료! 타이머 종료 시 자동으로 다시 잠깁니다.`
+        },
+        en: {
+          navCta: "Join TestFlight",
+          kicker: "iOS Native Screen Time Bank",
+          heroTitle: "Walk to Earn<br /><span>Your Screen Time</span>",
+          heroDesc:
+            "Break Instagram, YouTube, and TikTok autopilot without broken camera rep counters or $100/yr subscriptions. Convert real Apple Health steps into a Scroll Balance and withdraw 10 to 30 minutes whenever you want.",
+          ctaPrimary: "Request TestFlight Beta",
+          ctaSecondary: "Why StepBank?",
+          m1: "Camera detection bugs (uses Apple Health)",
+          m2: "On-device processing (zero server tracking)",
+          m3: "1 app free forever, Lifetime option",
+          simLabel: "Live Balance Simulator",
+          rateNote: "100 steps = 1 scroll min",
+          sliderPrompt: "Simulate today's Apple Health steps",
+          resetBtn: "Reset",
+          whyKicker: "Built From 370+ 1-Star Reviews",
+          whyTitle: "Four broken habits in blocker apps we refused to ship",
+          whyLead:
+            "We analyzed 370+ recent 1-star App Store reviews across top screen-time and pushup blockers and designed StepBank to eliminate every major complaint.",
+          f1Title: "Apple Health Steps, Zero Camera Frustration",
+          f1Desc:
+            "No more doing 20 pushups only for a camera to count 2. StepBank reads verified iPhone and Apple Watch steps from HealthKit so you earn minutes walking to class, commuting, or running errands.",
+          f2Title: "Withdraw What You Earned in One Tap",
+          f2Desc:
+            "No returning to the app every 5 minutes to beg for another extension. Withdraw 10, 20, or 30 minutes from your balance at once, and FamilyControls re-locks automatically when time is up.",
+          f3Title: "No Hostage Paywalls or Uninstall Traps",
+          f3Desc:
+            "We never lock your apps first and demand $15/mo to get them back. Uninstall protection is strictly opt-in, and you always have an instant safe unlock path.",
+          f4Title: "100% On-Device Privacy",
+          f4Desc:
+            "Your steps and app usage never leave your iPhone. Zero accounts, zero analytics brokers, zero ad SDKs.",
+          priceKicker: "Honest Pricing",
+          priceTitle: "Stop paying gym prices to use your phone less",
+          priceLead:
+            "Start with your #1 distraction app free forever. Upgrade only if you want unlimited apps, schedules, or lifetime ownership.",
+          freePrice: "$0 Forever",
+          freeSub: "Everything you need to curb your biggest time sink.",
+          free1: "Block 1 core distraction app free forever (e.g. Instagram)",
+          free2: "Automatic Apple Health step-to-minute earning and withdrawal",
+          free3: "Home Screen and Lock Screen balance widgets",
+          free4: "No ads, no sign-up required",
+          proPrice: "$19.99/yr or $29.99 Lifetime",
+          proSub: "Less than two months of most subscription blockers.",
+          pro1: "Unlimited apps and category shields",
+          pro2: "Scheduled focus blocks (bedtime, study, deep work)",
+          pro3: "Bonus earning modes (squats and desk/outdoor photo check-ins)",
+          pro4: "50% off Lifetime for early TestFlight testers",
+          betaKicker: "Early Access (iOS 17+)",
+          betaTitle: "Join the first 50 TestFlight testers",
+          betaDesc:
+            "As soon as Apple approves our FamilyControls distribution entitlement, we will send your TestFlight invite. Early testers who share feedback get 50% off Lifetime Pro.",
+          betaBtn: "Request Invite via Email",
+          copyBtn: "Copy Developer Email (twkk0819@gmail.com)",
+          msgLocked: "Withdraw minutes from your balance to unlock temporarily.",
+          msgEmpty: "Not enough balance. Drag the step slider up to earn scroll minutes.",
+          msgUnlocked: (m) => `Withdrew ${m} min. FamilyControls will automatically re-lock at 00:00.`
+        },
+        pt: {
+          navCta: "Entrar no TestFlight",
+          kicker: "Banco de Tempo de Tela para iOS",
+          heroTitle: "Caminhe para liberar<br /><span>suas redes sociais</span>",
+          heroDesc:
+            "Converta seus passos reais do Apple Saúde em minutos para Instagram, YouTube e TikTok. Sem erros de câmera para contar flexões e sem assinaturas abusivas.",
+          ctaPrimary: "Pedir acesso ao TestFlight",
+          ctaSecondary: "Por que StepBank?",
+          m1: "Falhas de câmera (usa Apple Saúde)",
+          m2: "Processamento local no iPhone",
+          m3: "1 app grátis para sempre + Vitalício",
+          simLabel: "Simulador de Saldo",
+          rateNote: "100 passos = 1 min de tela",
+          sliderPrompt: "Simule seus passos de hoje",
+          resetBtn: "Resetar",
+          whyKicker: "Baseado em 370+ avaliações 1 estrela",
+          whyTitle: "4 problemas dos apps de bloqueio que eliminamos",
+          whyLead:
+            "Analisamos centenas de reclamações reais na App Store para criar um bloqueador honesto, rápido e sem pegadinhas.",
+          f1Title: "Passos do Apple Saúde, sem falha de câmera",
+          f1Desc:
+            "Chega de fazer 20 flexões e o app contar só 2. O StepBank lê diretamente seus passos do iPhone e Apple Watch no caminho do trabalho, faculdade ou caminhada.",
+          f2Title: "Saque o tempo que quiser de uma vez",
+          f2Desc:
+            "Escolha 10, 20 ou 30 minutos do seu saldo acumulado. Quando o tempo acabar, o FamilyControls bloqueia automaticamente de novo.",
+          f3Title: "Sem sequestro de apps ou trava para desinstalar",
+          f3Desc:
+            "Nunca travamos seus apps exigindo pagamento para liberar. A proteção contra desinstalação vem desligada por padrão.",
+          f4Title: "100% Privado no Dispositivo",
+          f4Desc:
+            "Seus passos e dados de uso nunca saem do seu iPhone. Sem login obrigatório e sem anúncios.",
+          priceKicker: "Preço Justo",
+          priceTitle: "Sem assinatura mensal cara para usar menos o celular",
+          priceLead:
+            "Comece grátis com seu principal app de distração e faça upgrade apenas se quiser apps ilimitados.",
+          freePrice: "Grátis para sempre",
+          freeSub: "Perfeito para controlar sua maior distração.",
+          free1: "1 app bloqueado grátis para sempre (ex: Instagram)",
+          free2: "Conversão automática de passos do Apple Saúde",
+          free3: "Widgets de saldo na Tela Inicial e Bloqueada",
+          free4: "Sem anúncios e sem cadastro",
+          proPrice: "$19.99/ano ou $29.99 Vitalício",
+          proSub: "Pagamento único vitalício disponível.",
+          pro1: "Apps e categorias ilimitados",
+          pro2: "Horários automáticos de foco (sono, estudo, trabalho)",
+          pro3: "Modos extras de ganho em breve",
+          pro4: "50% de desconto no Vitalício para testadores beta",
+          betaKicker: "Acesso Antecipado (iOS 17+)",
+          betaTitle: "Entre nos primeiros 50 testadores no TestFlight",
+          betaDesc:
+            "Assim que a Apple aprovar nossa permissão de distribuição do FamilyControls, enviaremos o convite do TestFlight.",
+          betaBtn: "Pedir convite por e-mail",
+          copyBtn: "Copiar e-mail (twkk0819@gmail.com)",
+          msgLocked: "Saque minutos do seu saldo para desbloquear temporariamente.",
+          msgEmpty: "Saldo insuficiente. Aumente os passos acima para ganhar minutos.",
+          msgUnlocked: (m) => `${m} min liberados. O bloqueio volta automaticamente ao zerar.`
+        }
+      };
+
+      let lang = "ko";
+      let steps = 2400;
+      let spentMin = 0;
+      let unlockedMin = 0;
+
+      const slider = document.getElementById("stepsSlider");
+      const stepsVal = document.getElementById("stepsVal");
+      const balanceMin = document.getElementById("balanceMin");
+      const earnedInfo = document.getElementById("earnedInfo");
+      const simStatus = document.getElementById("simStatus");
+      const shieldMsg = document.getElementById("shieldMsg");
+      const withdrawBtns = document.querySelectorAll(".withdraw-btn");
+
+      function updateSim() {
+        const earned = Math.floor(steps / 100);
+        const rem = Math.max(0, earned - spentMin);
+        stepsVal.textContent = `${steps.toLocaleString()} steps`;
+        balanceMin.textContent = `${rem}m`;
+        earnedInfo.textContent = `${steps.toLocaleString()} steps = ${earned} min`;
+        withdrawBtns.forEach((b) => {
+          const amt = Number(b.dataset.withdraw);
+          b.disabled = rem < amt;
+        });
+        if (unlockedMin > 0) {
+          simStatus.textContent = `UNLOCKED (${unlockedMin}m)`;
+          simStatus.classList.add("is-unlocked");
+          shieldMsg.textContent = copy[lang].msgUnlocked(unlockedMin);
+        } else {
+          simStatus.textContent = "LOCKED";
+          simStatus.classList.remove("is-unlocked");
+          shieldMsg.textContent = rem > 0 ? copy[lang].msgLocked : copy[lang].msgEmpty;
+        }
+      }
+
+      slider.addEventListener("input", (e) => {
+        steps = Number(e.target.value);
+        updateSim();
+      });
+
+      withdrawBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          const amt = Number(b.dataset.withdraw);
+          const earned = Math.floor(steps / 100);
+          if (earned - spentMin >= amt) {
+            spentMin += amt;
+            unlockedMin += amt;
+            updateSim();
+          }
+        });
+      });
+
+      document.getElementById("resetSimBtn").addEventListener("click", () => {
+        steps = 2400;
+        spentMin = 0;
+        unlockedMin = 0;
+        slider.value = "2400";
+        updateSim();
+      });
+
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.lang === next));
+        });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const val = copy[next][el.dataset.i18n];
+          if (!val) return;
+          if (el.dataset.i18n === "heroTitle") el.innerHTML = val;
+          else el.textContent = val;
+        });
+        updateSim();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.addEventListener("click", () => applyLang(b.dataset.lang));
+      });
+
+      const copyMailBtn = document.getElementById("copyMailBtn");
+      copyMailBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("twkk0819@gmail.com");
+          const prev = copyMailBtn.textContent;
+          copyMailBtn.textContent = "Copied: twkk0819@gmail.com";
+          setTimeout(() => {
+            copyMailBtn.textContent = prev;
+          }, 1800);
+        } catch {
+          copyMailBtn.textContent = "twkk0819@gmail.com";
+        }
+      });
+
+      updateSim();
+    </script>
+  </body>
+</html>
