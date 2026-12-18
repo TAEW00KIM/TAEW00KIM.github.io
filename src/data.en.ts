@@ -75,6 +75,18 @@ export const experience: { tabs: ExpTab[] } = {
       ],
     },
     {
+      id: "cert",
+      label: "Certifications",
+      items: [
+        {
+          title: "Engineer Information Processing (정보처리기사)",
+          org: "HRDK (Human Resources Development Service of Korea)",
+          period: "2026.12",
+          bullets: [],
+        },
+      ],
+    },
+    {
       id: "activity",
       label: "Activities",
       items: [

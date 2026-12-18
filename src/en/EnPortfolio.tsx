@@ -241,6 +241,7 @@ export default function EnPortfolio() {
   const eduExp = experience.tabs.find((t) => t.id === "edu");
   const actExp = experience.tabs.find((t) => t.id === "activity");
   const awardExp = experience.tabs.find((t) => t.id === "award");
+  const certExp = experience.tabs.find((t) => t.id === "cert");
   const activeWork = FEATURED_WORKS[activeIdx] ?? FEATURED_WORKS[0];
   const activeProject = byId.get(activeWork.id) ?? null;
 
@@ -603,9 +604,9 @@ export default function EnPortfolio() {
           <div className="ktw-info-grid">
             {eduExp && (
               <div className="ktw-info-col">
-                <h3 className="ktw-sub-label mono">EDUCATION &amp; LANGUAGES</h3>
+                <h3 className="ktw-sub-label mono">EDUCATION, CERTIFICATION &amp; LANGUAGES</h3>
                 <ul className="ktw-info-list">
-                  {eduExp.items.map((item) => (
+                  {[...eduExp.items, ...(certExp?.items ?? [])].map((item) => (
                     <li key={item.title}>
                       <strong>{item.title}</strong>
                       <span>{item.org} ({item.period})</span>

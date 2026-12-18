@@ -12,6 +12,7 @@ export default function App() {
   const work = tab("work");
   const activity = tab("activity");
   const edu = tab("edu");
+  const cert = tab("cert");
   const award = tab("award");
   return (
     <>
@@ -24,6 +25,7 @@ export default function App() {
           <Projects />
           {activity && <Entries id="activity" title={activity.label} items={activity.items} />}
           {edu && <Entries id="edu" title={edu.label} items={edu.items} />}
+          {cert && <Entries id="cert" title={cert.label} items={cert.items} />}
           {award && <Entries id="award" title={award.label} items={award.items} />}
           <Skills />
         </main>

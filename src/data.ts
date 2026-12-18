@@ -86,6 +86,18 @@ export const experience: { tabs: ExpTab[] } = {
       ],
     },
     {
+      id: "cert",
+      label: "자격증",
+      items: [
+        {
+          title: "정보처리기사",
+          org: "한국산업인력공단",
+          period: "2026.12",
+          bullets: [],
+        },
+      ],
+    },
+    {
       id: "activity",
       label: "활동",
       items: [
