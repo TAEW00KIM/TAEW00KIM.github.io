@@ -5,12 +5,10 @@ import ThemeToggle from "./ThemeToggle";
 export default function TopBar() {
   const { experience, resume, site, ui } = useData();
   const label = (id: string) => experience.tabs.find((t) => t.id === id)?.label;
-  const links: [string, string | undefined][] = [
-    ["work", label("work")],
+  const links: [string, string][] = [
+    ["work", label("work") ?? "경력"],
     ["projects", ui.projectsTitle],
-    ["activity", label("activity")],
-    ["edu", ui.navEdu],
-    ["award", label("award")],
+    ["background", "학력과 활동"],
     ["skills", resume.title],
   ];
   const [active, setActive] = useState<string | null>(null);
@@ -39,11 +37,9 @@ export default function TopBar() {
       }, 150);
       if (!raf) raf = requestAnimationFrame(update);
     };
-    // A jump to a section near the page end cannot scroll it to the top, so remember the clicked target.
     const onHash = () => {
       const id = location.hash.slice(1);
       if (!els.some((e) => e.id === id)) return;
-      // y stays null while smooth scrolling runs; it is fixed once scrolling stops.
       pinned = { id, y: null };
       setActive(id);
     };
@@ -66,31 +62,42 @@ export default function TopBar() {
           className="brand"
           href="#top"
           onClick={(e) => {
-            // 맨 위로만 올리고 주소창에 #top을 남기지 않는다(JS가 없으면 href로 이동).
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
             if (location.hash) history.replaceState(null, "", location.pathname + location.search);
           }}
         >
-          {ui.lang === "en" ? site.nameEn : site.nameKo}
+          <span className="brand-dot" aria-hidden="true" />
+          <span>{ui.lang === "en" ? site.nameEn : site.nameKo}</span>
         </a>
         <nav className="topnav" aria-label={site.nameEn}>
-          {links.map(([id, text]) =>
-            text ? (
-              <a key={id} className={active === id ? "navlink is-active" : "navlink"} href={`#${id}`} aria-current={active === id ? "true" : undefined}>{text}</a>
-            ) : null,
-          )}
+          {links.map(([id, text]) => (
+            <a
+              key={id}
+              className={active === id ? "navlink is-active" : "navlink"}
+              href={`#${id}`}
+              aria-current={active === id ? "true" : undefined}
+            >
+              {text}
+            </a>
+          ))}
+          <span className="nav-sep" aria-hidden="true" />
           <a href="/lab/" hrefLang="en">Lab</a>
           <a href={ui.langLinkHref} hrefLang={ui.lang === "en" ? "ko" : "en"}>{ui.langLinkLabel}</a>
           <ThemeToggle />
         </nav>
       </div>
       <nav className="topnav-m wrap" aria-label={ui.lang === "en" ? "Sections" : "섹션"}>
-        {links.map(([id, text]) =>
-          text ? (
-            <a key={id} className={active === id ? "is-active" : undefined} href={`#${id}`} aria-current={active === id ? "true" : undefined}>{text}</a>
-          ) : null,
-        )}
+        {links.map(([id, text]) => (
+          <a
+            key={id}
+            className={active === id ? "is-active" : undefined}
+            href={`#${id}`}
+            aria-current={active === id ? "true" : undefined}
+          >
+            {text}
+          </a>
+        ))}
       </nav>
     </div>
   );

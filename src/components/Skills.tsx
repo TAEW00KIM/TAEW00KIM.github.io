@@ -4,7 +4,9 @@ export default function Skills() {
   const { resume } = useData();
   return (
     <section className="section" id="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">{resume.title}</h2>
+      <div className="section-head">
+        <h2 id="skills-h">{resume.title}</h2>
+      </div>
       <dl className="skills">
         {resume.skills.map((g) => (
           <div key={g.group}>

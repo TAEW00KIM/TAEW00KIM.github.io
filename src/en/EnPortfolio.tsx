@@ -63,7 +63,7 @@ const FEATURED_WORKS: FeaturedWork[] = [
     discipline: "Real-time Web & Operations",
     year: "2026",
     metric: "97.3% desktop records",
-    metricDetail: "~210K GA views, ~7.6K active users",
+    metricDetail: "~210K GA views, ~7.6K active users (mock-data cheer UI preview)",
     surface: "#E5E4DE",
     kind: "phones",
     image: "/hufscheer-cheer.png",
@@ -90,7 +90,7 @@ const FEATURED_WORKS: FeaturedWork[] = [
     discipline: "SwiftUI, Security & QA Gate",
     year: "2026",
     metric: "App Store 1.0",
-    metricDetail: "13 audit findings closed to 0 before release",
+    metricDetail: "Successful hijacks cut from 13 to 0 in 20 attack runs",
     surface: "#1D1C1A",
     kind: "ios-card",
   },
@@ -103,7 +103,7 @@ const HERO_METRICS = [
     label: "Vling staging search layout stability",
   },
   {
-    value: "210K+",
+    value: "~210K",
     delta: "~7.6K active users",
     label: "Hufscheer live GA views (Jan - Nov 2026)",
   },
@@ -147,7 +147,7 @@ function WorkStageVisual({ item, isFirst }: { item: FeaturedWork; isFirst: boole
         <div className="ktw-phone-primary">
           <PhoneFrame
             src={item.image}
-            alt="Hufscheer live cheering screen"
+            alt="Hufscheer live cheering screen (mock data)"
             width={item.imgWidth ?? 416}
             height={item.imgHeight ?? 900}
             size="md"
@@ -157,7 +157,7 @@ function WorkStageVisual({ item, isFirst }: { item: FeaturedWork; isFirst: boole
           <div className="ktw-phone-secondary">
             <PhoneFrame
               src={item.secondaryImage}
-              alt="Hufscheer live timeline screen"
+              alt="Hufscheer live timeline screen (mock data)"
               width={item.imgWidth ?? 416}
               height={item.imgHeight ?? 900}
               size="sm"
@@ -205,16 +205,16 @@ function WorkStageVisual({ item, isFirst }: { item: FeaturedWork; isFirst: boole
           </div>
           <div className="ktw-ios-cards">
             <div className="ktw-ios-card">
-              <span className="mono">SECURITY AUDIT</span>
-              <strong>13 -&gt; 0 findings</strong>
+              <span className="mono">SECURITY REVIEW</span>
+              <strong>13 -&gt; 0 hijacks / 20</strong>
             </div>
             <div className="ktw-ios-card">
               <span className="mono">QA PIPELINE</span>
               <strong>Build &amp; QA separated</strong>
             </div>
             <div className="ktw-ios-card">
-              <span className="mono">DELIVERY</span>
-              <strong>TestFlight -&gt; Live</strong>
+              <span className="mono">RELEASE STATUS</span>
+              <strong>Approved (Manual release)</strong>
             </div>
           </div>
         </div>
@@ -375,7 +375,7 @@ export default function EnPortfolio() {
           <h1 className="ktw-headline">
             <span className="ktw-line"><span style={{ animationDelay: "0ms" }}>I engineer fast,</span></span>
             <span className="ktw-line"><span style={{ animationDelay: "80ms" }}>resilient web products</span></span>
-            <span className="ktw-line"><span style={{ animationDelay: "160ms" }}>measured in <em>production</em>.</span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "160ms" }}>backed by <em>measurements</em>.</span></span>
           </h1>
 
           <div className="ktw-hero-grid">

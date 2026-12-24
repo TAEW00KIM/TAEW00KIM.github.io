@@ -490,75 +490,9 @@ button:focus-visible > .ktw-slot .ktw-slot-inner {
   justify-content: center;
 }
 
-.ktw-device-browser {
-  width: 100%;
-  max-height: 100%;
-  border-radius: 9px;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(17, 17, 16, 0.14);
-  box-shadow:
-    0 22px 46px -18px rgba(17, 17, 16, 0.26),
-    0 4px 12px -4px rgba(17, 17, 16, 0.1);
-  display: flex;
-  flex-direction: column;
-}
-.ktw-browser-bar {
-  height: 28px;
-  flex: none;
-  padding: 0 11px;
-  background: #f3f2ee;
-  border-bottom: 1px solid rgba(17, 17, 16, 0.08);
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
-  gap: 8px;
-}
-.ktw-browser-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.ktw-browser-dots i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #d5d2ca;
-  transition: background 0.22s;
-}
-.ktw-stage-frame:hover .ktw-browser-dots i:nth-child(1),
-.ktw-device-browser:hover .ktw-browser-dots i:nth-child(1) { background: #ee6a5f; }
-.ktw-stage-frame:hover .ktw-browser-dots i:nth-child(2),
-.ktw-device-browser:hover .ktw-browser-dots i:nth-child(2) { background: #f4bf4f; }
-.ktw-stage-frame:hover .ktw-browser-dots i:nth-child(3),
-.ktw-device-browser:hover .ktw-browser-dots i:nth-child(3) { background: #61c554; }
-.ktw-browser-dots.is-dark i { background: rgba(255, 255, 255, 0.22); }
-.ktw-browser-url {
-  justify-self: center;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 2px 12px;
-  border-radius: 4px;
-  background: rgba(17, 17, 16, 0.05);
-  font-size: 10px;
-  color: #6b6861;
-  letter-spacing: 0.01em;
-}
-.ktw-browser-viewport {
-  width: 100%;
-  overflow: hidden;
-  background: #ffffff;
-}
-.ktw-browser-viewport img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
+/* Browser & iPhone base frame styles live in src/components/device-frames.css */
 
-/* iPhone Studio Frame */
+/* iPhone Studio Stage positioning (/en/ only) */
 .ktw-stage-phones {
   width: 100%;
   height: 100%;
@@ -579,81 +513,6 @@ button:focus-visible > .ktw-slot .ktw-slot-inner {
   margin-left: -42px;
   transform: translateY(14px);
   opacity: 0.94;
-}
-
-.ktw-iphone {
-  position: relative;
-  padding: 7px;
-  border-radius: 30px;
-  background: linear-gradient(155deg, #323234 0%, #141416 55%, #262629 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 24px 44px -16px rgba(17, 17, 16, 0.36),
-    0 6px 14px -4px rgba(17, 17, 16, 0.18);
-  flex: none;
-}
-.ktw-iphone.is-md {
-  width: 168px;
-}
-.ktw-iphone.is-sm {
-  width: 146px;
-}
-.ktw-iphone-btn-l1,
-.ktw-iphone-btn-l2,
-.ktw-iphone-btn-r {
-  position: absolute;
-  width: 2px;
-  background: #3a3a3d;
-  border-radius: 2px;
-}
-.ktw-iphone-btn-l1 { left: -2px; top: 56px; height: 18px; }
-.ktw-iphone-btn-l2 { left: -2px; top: 82px; height: 28px; }
-.ktw-iphone-btn-r { right: -2px; top: 70px; height: 36px; }
-
-.ktw-iphone-screen {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 416 / 900;
-  border-radius: 23px;
-  overflow: hidden;
-  background: #ffffff;
-}
-.ktw-iphone.is-dark .ktw-iphone-screen {
-  background: #121213;
-  color: #f7f6f3;
-}
-.ktw-iphone-screen img {
-  width: 100%;
-  height: calc(100% - 18px);
-  margin-top: 18px;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-.ktw-iphone-island {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 34%;
-  height: 11px;
-  border-radius: 999px;
-  background: #0a0a0b;
-  z-index: 3;
-}
-.ktw-iphone-home {
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 36%;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(17, 17, 16, 0.25);
-  z-index: 3;
-}
-.ktw-iphone.is-dark .ktw-iphone-home {
-  background: rgba(247, 246, 243, 0.3);
 }
 
 /* Native iOS Card inside iPhone for Hanpan */

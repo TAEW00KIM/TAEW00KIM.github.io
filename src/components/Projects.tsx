@@ -1,6 +1,9 @@
-import { Fragment, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Bullet, Project } from "../data";
+import { BrowserFrame, PhoneFrame } from "../en/DeviceFrame";
 import { useData } from "../i18n";
+
+export const FEATURED_IDS = ["vling-search", "vling-perf", "cheer-spam", "history-mcp"] as const;
 
 // [글](주소)는 새 창 링크로 바꾼다(PR 번호 등).
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
@@ -16,7 +19,7 @@ const linkify = (t: string) => {
   return out;
 };
 
-// **강조** 표시는 <strong>으로 바꾼다(개요, 카드 문제/해결/결과, 자세히 보기, 경력 불릿).
+// **강조** 표시는 <strong>으로 바꾼다.
 export const emph = (t: string) =>
   t.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{linkify(part)}</strong> : <Fragment key={i}>{linkify(part)}</Fragment>));
 
@@ -46,263 +49,496 @@ export function DashList({ items, className = "dash" }: { items: Bullet[]; class
 }
 
 const num = (n: number) => String(n).padStart(2, "0");
-const range = (ns: number[]) => (ns.length > 1 ? `${num(ns[0])}~${num(ns[ns.length - 1])}` : ns.length ? num(ns[0]) : "");
 
-// zoom: wide screenshots link to the full-size file so small screens can open them at full size
-function Figures({ images, zoom = false }: { images: NonNullable<Project["images"]>; zoom?: boolean }) {
-  const { ui } = useData();
-  return (
-    <div className="figures">
-      {images.map((im) => (
-        <figure key={im.src}>
-          {zoom ? (
-            <a className="figlink" href={im.src2x ?? im.src} target="_blank" rel="noopener noreferrer" aria-label={`${im.alt} (${ui.openImage})`}>
-              <img src={im.src} srcSet={im.src2x ? `${im.src} 1x, ${im.src2x} 2x` : undefined} width={im.width} height={im.height} alt={im.alt} loading="lazy" />
-            </a>
-          ) : (
-            <img src={im.src} width={im.width} height={im.height} alt={im.alt} loading="lazy" />
-          )}
-          <figcaption>
-            {im.caption}
-            {im.live && (
-              <>
-                {" "}
-                <a className="figlive" href={im.live} target="_blank" rel="noopener noreferrer">
-                  {ui.liveLink}
-                  <span aria-hidden="true"> ↗</span>
-                </a>
-              </>
-            )}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  );
+// 화면 표시 순서(대표작 4건 먼저, 나머지 7건은 원래 묶음 순서대로)에 맞춰 01~11 번호를 매긴다.
+export function useOrder() {
+  const { projects, projectGroups: groups } = useData();
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  const allGroupOrder = groups.flatMap((g) => g.ids.filter((id) => byId.has(id)));
+  const featured = FEATURED_IDS.filter((id) => byId.has(id));
+  const featuredSet = new Set<string>(featured);
+  const rest = allGroupOrder.filter((id) => !featuredSet.has(id));
+  const order = [...featured, ...rest];
+  return { byId, order, featured, rest, groups, numOf: (id: string) => order.indexOf(id) + 1 };
 }
 
 // 전후 막대: 바꾸기 전을 100으로 두고 바꾼 뒤를 비율로 그린다
 function Bars({ bars }: { bars: NonNullable<Project["bars"]> }) {
   const fmt = (v: number, unit: string) => `${v.toLocaleString("en-US")}${unit}`;
   return (
-    <div className="bars">
-      {bars.map((b) => (
-        <div className="bar" key={b.label}>
-          <p className="bar-label">{b.label}</p>
-          <div className="bar-row">
-            <span className="bar-track"><span className="bar-fill is-before" style={{ width: "100%" }} /></span>
-            <span className="bar-val mono">{fmt(b.before, b.unit)}</span>
+    <div className="stage-panel stage-bars">
+      <p className="stage-kicker">샌드박스 측정 전후 비교</p>
+      <div className="bars">
+        {bars.map((b) => (
+          <div className="bar" key={b.label}>
+            <p className="bar-label">{b.label}</p>
+            <div className="bar-row">
+              <span className="bar-track"><span className="bar-fill is-before" style={{ width: "100%" }} /></span>
+              <span className="bar-val mono">{fmt(b.before, b.unit)}</span>
+            </div>
+            <div className="bar-row">
+              <span className="bar-track"><span className="bar-fill is-after" style={{ width: `${Math.max((b.after / b.before) * 100, 1.5)}%` }} /></span>
+              <span className="bar-val mono is-after">{fmt(b.after, b.unit)}</span>
+            </div>
           </div>
-          <div className="bar-row">
-            <span className="bar-track"><span className="bar-fill" style={{ width: `${Math.max((b.after / b.before) * 100, 0.8)}%` }} /></span>
-            <span className="bar-val mono is-after">{fmt(b.after, b.unit)}</span>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
 
-type ItemProps = { p: Project; n: number; showOrg: boolean; wide: boolean; right: boolean; open: boolean; onToggle: () => void };
+function BrowserShowcase({ p }: { p: Project }) {
+  const { ui } = useData();
+  const images = p.images ?? [];
+  const [idx, setIdx] = useState(0);
+  if (images.length === 0) return null;
+  const tabLabel = (src: string, i: number) =>
+    src.includes("video-search") ? "영상 검색" : src.includes("channel-search") ? "채널 검색" : `화면 ${i + 1}`;
 
-// 자세히 보기: 누른 카드가 그 자리에서 행 전체 폭으로 넓어지고, 상세가 같은 카드 안에서 이어서 열린다.
-// 카드의 번호와 제목이 곧 출처다. 열거나 닫아 카드 위치가 바뀌면 카드 위끝이 보이게 스크롤한다.
-function Item({ p, n, showOrg, wide, right, open, onToggle }: ItemProps) {
+  return (
+    <div className="stage-panel stage-browser">
+      {images.length > 1 && (
+        <div className="stage-tabs" role="group" aria-label="화면 전환">
+          {images.map((im, i) => (
+            <button
+              key={im.src}
+              type="button"
+              aria-pressed={i === idx}
+              className={`stage-tab${i === idx ? " is-active" : ""}`}
+              onClick={() => setIdx(i)}
+            >
+              {tabLabel(im.src, i)}
+            </button>
+          ))}
+        </div>
+      )}
+      {images.map((im, i) => {
+        const shotUrl = im.src.includes("channel-search") ? "vling.net/search" : "vling.net/algorithm-score";
+        return (
+          <div key={im.src} className="stage-shot-item" hidden={i !== idx}>
+            <a
+              className="stage-shot-link"
+              href={im.src2x ?? im.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${im.alt} (${ui.openImage})`}
+            >
+              <BrowserFrame
+                url={shotUrl}
+                src={im.src}
+                srcSet={im.src2x ? `${im.src} 1x, ${im.src2x} 2x` : undefined}
+                alt={im.alt}
+                width={im.width}
+                height={im.height}
+                eager={i === 0}
+              />
+            </a>
+            <p className="stage-caption">
+              {im.caption}
+              {im.live && (
+                <>
+                  {" "}
+                  <a className="figlive" href={im.live} target="_blank" rel="noopener noreferrer">
+                    {ui.liveLink}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                </>
+              )}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PhonesShowcase({ p }: { p: Project }) {
+  const images = p.images ?? [];
+  if (images.length === 0) return null;
+  const [first, second] = images;
+  return (
+    <div className="stage-panel stage-phones-panel">
+      <div className="ko-phones-wrap">
+        <div className="ko-phone-primary">
+          <PhoneFrame src={first.src} alt={first.alt} width={first.width} height={first.height} size="md" />
+        </div>
+        {second && (
+          <div className="ko-phone-secondary">
+            <PhoneFrame src={second.src} alt={second.alt} width={second.width} height={second.height} size="sm" />
+          </div>
+        )}
+      </div>
+      <p className="stage-caption">
+        응원 화면과 타임라인 화면. 로컬 환경에서 가짜 데이터로 찍은 화면입니다. 실제 서비스 화면이 아닙니다.
+      </p>
+    </div>
+  );
+}
+
+function MetricShowcase({ p }: { p: Project }) {
+  return (
+    <div className="stage-panel stage-metric">
+      <p className="stage-kicker">벤치마크 실측 (2026.11 기준)</p>
+      {p.stat && (
+        <div className="stage-big-stat">
+          <span className="stage-big-val tnum">{p.stat.value}</span>
+          <span className="stage-big-label">{p.stat.label}</span>
+        </div>
+      )}
+      <dl className="stage-metric-rows">
+        <div>
+          <dt>전문 검색 색인</dt>
+          <dd className="tnum">약 54만 건 (임베딩 약 9만 건)</dd>
+        </div>
+        <div>
+          <dt>결정 기록</dt>
+          <dd className="tnum">약 1,400건 (11/11 기준)</dd>
+        </div>
+        <div>
+          <dt>표현을 바꾼 질문 정답</dt>
+          <dd className="tnum">30개 중 8 → 13개</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+function FeaturedVisual({ p }: { p: Project }) {
+  if (p.id === "vling-search") return <BrowserShowcase p={p} />;
+  if (p.bars && p.bars.length > 0) return <Bars bars={p.bars} />;
+  if (p.id === "cheer-spam") return <PhonesShowcase p={p} />;
+  return <MetricShowcase p={p} />;
+}
+
+function DetailBody({ p, includeSolution, includeAllLines }: { p: Project; includeSolution: boolean; includeAllLines?: boolean }) {
+  const { ui } = useData();
+  const fullLines = includeAllLines
+    ? [
+        [ui.labelProblem, p.problem],
+        [ui.labelSolution, p.solution],
+        [ui.labelResult, p.result],
+      ].filter((l): l is [string, string] => !!l[1])
+    : [];
+
+  return (
+    <div className="detail-in">
+      {includeAllLines && fullLines.length > 0 && (
+        <dl className="psr psr-detail">
+          {fullLines.map(([label, text]) => (
+            <div key={label} className={label === ui.labelResult ? "is-result" : undefined}>
+              <dt>{label}</dt>
+              <dd>{emph(text)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {!includeAllLines && includeSolution && p.solution && (
+        <div className="detail-solution">
+          <h4>{ui.labelSolution}</h4>
+          <p>{emph(p.solution)}</p>
+        </div>
+      )}
+      <div className="detail-text">
+        {p.sections.map((s) => (
+          <section key={s.heading}>
+            <h4>{s.heading}</h4>
+            <DashList items={s.paras} />
+          </section>
+        ))}
+      </div>
+      <div className="detail-side">
+        <p className="stack mono">{p.tags.join(" / ")}</p>
+        {p.links && (
+          <p className="plinks">
+            {p.links.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && " / "}
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: boolean; onToggle: () => void }) {
   const { ui } = useData();
   const panel = `proj-${p.id}`;
   const ref = useRef<HTMLLIElement>(null);
   const before = useRef<number | null>(null);
+
   const toggle = () => {
     before.current = ref.current ? ref.current.getBoundingClientRect().top : null;
     onToggle();
   };
+
   useLayoutEffect(() => {
     const el = ref.current;
     const was = before.current;
     before.current = null;
     if (!el || was === null) return;
-    const bar = document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
-    const top = el.getBoundingClientRect().top;
     const detail = open ? document.getElementById(panel)?.getBoundingClientRect().top ?? null : null;
-    let to: number | null = null;
-    if (Math.abs(top - was) > 2) {
-      // 카드가 다른 줄로 옮겨졌다(오른쪽 카드를 펼치거나 접을 때): 카드 위끝을 상단 바 바로 아래로
-      to = window.scrollY + top - bar - 16;
-    } else if (detail !== null && detail > window.innerHeight - 160) {
-      // 제자리에서 펼쳤지만 상세가 화면 아래에 있다: 상세 시작이 화면 가운데쯤 오게, 카드 위끝은 바 아래까지만
+    if (detail !== null && detail > window.innerHeight - 140) {
+      const bar = document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+      const top = el.getBoundingClientRect().top;
       let by = detail - window.innerHeight / 2;
       if (top > bar) by = Math.min(by, top - bar - 16);
-      to = window.scrollY + by;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, window.scrollY + by), behavior: reduce ? "auto" : "smooth" });
     }
-    if (to === null) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: Math.max(0, to), behavior: reduce ? "auto" : "smooth" });
   }, [open, panel]);
-  const lines = [
+
+  const frontLines = [
     [ui.labelProblem, p.problem],
-    [ui.labelSolution, p.solution],
     [ui.labelResult, p.result],
   ].filter((l): l is [string, string] => !!l[1]);
-  const showStat = !p.visual && !p.bars && !!p.stat;
-  const hasBars = !!p.bars;
-  const psrBlock =
-    lines.length > 0 ? (
-      <dl className="psr">
-        {lines.map(([label, text]) => (
-          <div key={label} className={label === ui.labelResult ? "is-result" : undefined}>
-            <dt>{label}</dt>
-            <dd>{emph(text)}</dd>
-          </div>
-        ))}
-      </dl>
-    ) : (
-      <p className="lead">{p.summary}</p>
-    );
+
   return (
-    <li ref={ref} className={`project${open ? " is-open" : ""}${wide ? " is-wide" : ""}${right ? " is-right" : ""}`} id={`p-${p.id}`}>
-      <div className="pmeta mono">
-        <span>{num(n)}</span>
-        <span>{p.period}</span>
-      </div>
-      <h3 className="ptitle">{p.title}</h3>
-      {!showStat && (p.key ?? p.metric) && <p className="pkey">{p.key ?? p.metric}</p>}
-      {showOrg && <p className="org">{p.org}</p>}
-      {p.visual && p.images && <div className="pvisual"><Figures images={p.images} zoom /></div>}
-      {showStat && p.stat && (
-        <p className="pstat">
-          <span className="pstat-value">{p.stat.value}</span>
-          <span className="pstat-label">{p.stat.label}</span>
-        </p>
-      )}
-      {hasBars ? (
-        <div className="pbody has-bars">
-          <div className="pvisual"><Bars bars={p.bars!} /></div>
-          {psrBlock}
+    <li ref={ref} className={`feat-card${open ? " is-open" : ""}`} id={`p-${p.id}`}>
+      <div className="feat-grid">
+        <div className="feat-copy">
+          <div className="pmeta mono">
+            <span className="pnum">{num(n)}</span>
+            <span>{p.org}</span>
+            <span className="pperiod">{p.period}</span>
+          </div>
+          <h3 className="ptitle">{p.title}</h3>
+          {p.stat && p.id !== "history-mcp" && (
+            <p className="pstat-inline">
+              <span className="pstat-val tnum">{p.stat.value}</span>
+              <span className="pstat-desc">{p.stat.label}</span>
+            </p>
+          )}
+          <dl className="psr">
+            {frontLines.map(([label, text]) => (
+              <div key={label} className={label === ui.labelResult ? "is-result" : undefined}>
+                <dt>{label}</dt>
+                <dd>{emph(text)}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="feat-actions">
+            <button type="button" className="more" aria-expanded={open} aria-controls={panel} onClick={toggle}>
+              {open ? ui.less : ui.more}
+              <span aria-hidden="true">{open ? " −" : " +"}</span>
+            </button>
+            {p.links && p.links.length > 0 && (
+              <span className="feat-ext-links">
+                {p.links.map((l, i) => (
+                  <span key={l.href}>
+                    {i > 0 && " / "}
+                    <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.label}
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
+                  </span>
+                ))}
+              </span>
+            )}
+          </div>
         </div>
-      ) : (
-        psrBlock
-      )}
-      <button type="button" className="more" aria-expanded={open} aria-controls={panel} onClick={toggle}>
-        {open ? ui.less : ui.more}
-        <span aria-hidden="true">{open ? " −" : " +"}</span>
-      </button>
-      <Detail p={p} open={open} />
+        <div className="feat-visual">
+          <FeaturedVisual p={p} />
+        </div>
+      </div>
+
+      <div id={panel} className="detail" hidden={!open}>
+        <DetailBody p={p} includeSolution />
+      </div>
     </li>
   );
 }
 
-// 자세히 보기 내용. 닫혀 있어도 DOM에 남긴다(JS 없이도 읽히게, 인쇄 때 펼침).
-function Detail({ p, open }: { p: Project; open: boolean }) {
+function HufscheerContext() {
+  const { projectGroups } = useData();
+  const [open, setOpen] = useState(false);
+  const group = projectGroups.find((g) => g.id === "hufscheer");
+  if (!group || !group.about) return null;
+
+  // 앞 3줄(서비스 소개, 합류 시점, GA 조회와 사용자 수)만 기본 노출하고, WebSocket과 권한 사례는 펼침에 둔다.
+  const lead = group.about.slice(0, 3);
+  const extra = group.about.slice(3);
+
   return (
-    <div id={`proj-${p.id}`} className="detail" hidden={!open}>
-      {/* 넓은 화면: 왼쪽은 글, 오른쪽은 그 프로젝트의 화면, 기술, 링크 */}
-      <div className="detail-in">
-        <div className="detail-text">
-          {p.sections.map((s) => (
-            <section key={s.heading}>
-              <h4>{s.heading}</h4>
-              <DashList items={s.paras} />
-            </section>
-          ))}
+    <div className="service-context" id="g-hufscheer">
+      <div className="service-context-head">
+        <div>
+          <span className="service-kicker">운영 서비스 배경</span>
+          <h3 className="service-title">{group.name}</h3>
+          {group.note && <p className="service-note">{group.note}</p>}
         </div>
-        <div className="detail-side">
-          {p.images && !p.visual && <Figures images={p.images} />}
-          <p className="stack">{p.tags.join(", ")}</p>
-          {p.links && (
-            <p className="plinks">
-              {p.links.map((l, i) => (
-                <span key={l.href}>
-                  {i > 0 && " / "}
-                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
-                </span>
-              ))}
-            </p>
-          )}
-        </div>
+        {group.links && (
+          <p className="glinks">
+            {group.links.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && " / "}
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </span>
+            ))}
+          </p>
+        )}
       </div>
+      <DashList items={lead} className="dash service-lead" />
+      {extra.length > 0 && (
+        <>
+          <button
+            type="button"
+            className="inline-toggle"
+            aria-expanded={open}
+            aria-controls="hufscheer-extra"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "WebSocket과 권한 사례 접기 −" : "WebSocket 126초 끊김과 권한 분리 사례 보기 +"}
+          </button>
+          <div id="hufscheer-extra" className="service-extra" hidden={!open}>
+            <DashList items={extra} />
+          </div>
+        </>
+      )}
     </div>
   );
 }
 
-// 화면에 나오는 순서대로 01, 02 ... 번호를 매긴다
-export function useOrder() {
-  const { projects, projectGroups: groups } = useData();
-  const byId = new Map(projects.map((p) => [p.id, p]));
-  const order = groups.flatMap((g) => g.ids.filter((id) => byId.has(id)));
-  return { byId, order, groups, numOf: (id: string) => order.indexOf(id) + 1 };
-}
+function AiContext() {
+  const { projectGroups } = useData();
+  const group = projectGroups.find((g) => g.id === "ai-personal");
+  if (!group || !group.about) return null;
 
-// 2열 격자에서 두 칸을 쓰는 카드: 시각 자료가 있는 카드, 펼친 카드, 짝 없이 혼자 남는 카드.
-// 펼친 카드가 두 칸을 쓰면 짝이던 카드는 순서를 지킨 채 앞 줄이나 다음 줄로 옮겨 다시 짝을 짓는다.
-function wides(ps: Project[], openIds: string[]): [Project, boolean][] {
-  const full = ps.map((p) => !!(p.visual || p.bars || p.featured) || openIds.includes(p.id));
-  const wide = [...full];
-  let run: number[] = [];
-  const flush = () => {
-    if (run.length % 2 === 1) wide[run[run.length - 1]] = true;
-    run = [];
-  };
-  ps.forEach((_, i) => (full[i] ? flush() : run.push(i)));
-  flush();
-  return ps.map((p, i) => [p, wide[i]]);
-}
-
-// 2열에서 오른쪽 칸에 놓이는 카드(앞에 짝이 되는 왼쪽 카드가 있는 경우). 가운데 구분선을 이 카드 왼쪽에 긋는다.
-function rights(ws: [Project, boolean][]): boolean[] {
-  let col = 0;
-  return ws.map(([, wide]) => {
-    if (wide) {
-      col = 0;
-      return false;
-    }
-    const right = col === 1;
-    col = right ? 0 : 1;
-    return right;
-  });
-}
-
-function Grid({ ps, showOrg, numOf }: { ps: Project[]; showOrg: boolean; numOf: (id: string) => number }) {
-  const [openIds, setOpenIds] = useState<string[]>([]);
-  const toggle = (id: string) => setOpenIds((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]));
   return (
-    <ul className="projects">
-      {(() => {
-        const ws = wides(ps, openIds);
-        const rs = rights(ws);
-        return ws.map(([p, wide], i) => (
-          <Item key={p.id} p={p} n={numOf(p.id)} showOrg={showOrg} wide={wide} right={rs[i]} open={openIds.includes(p.id)} onToggle={() => toggle(p.id)} />
-        ));
-      })()}
-    </ul>
+    <div className="service-context" id="g-ai-personal">
+      <div className="service-context-head">
+        <div>
+          <span className="service-kicker">AI 워크플로우와 개인 시스템</span>
+          <h3 className="service-title">{group.name}</h3>
+          {group.note && <p className="service-note">{group.note}</p>}
+        </div>
+      </div>
+      <DashList items={group.about} className="dash service-lead" />
+    </div>
+  );
+}
+
+function ArchiveRow({ p, n, open, onToggle }: { p: Project; n: number; open: boolean; onToggle: () => void }) {
+  const panel = `proj-${p.id}`;
+  const statText = p.stat?.value ?? p.key ?? p.metric ?? "";
+  return (
+    <li className={`arch-item${open ? " is-open" : ""}`} id={`p-${p.id}`}>
+      <h4 className="arch-heading">
+        <button type="button" className="arch-row" aria-expanded={open} aria-controls={panel} onClick={onToggle}>
+          <span className="arch-num mono">{num(n)}</span>
+          <span className="arch-main">
+            <span className="arch-title">{p.title}</span>
+            <span className="arch-meta">{p.org} ({p.period})</span>
+          </span>
+          <span className="arch-stat tnum">{statText}</span>
+          <span className="arch-sign mono" aria-hidden="true">{open ? "−" : "+"}</span>
+        </button>
+      </h4>
+      <div id={panel} className="detail arch-detail" hidden={!open}>
+        {p.stat && (
+          <p className="pstat-inline">
+            <span className="pstat-val tnum">{p.stat.value}</span>
+            <span className="pstat-desc">{p.stat.label}</span>
+          </p>
+        )}
+        <DetailBody p={p} includeSolution={false} includeAllLines />
+      </div>
+    </li>
   );
 }
 
 export default function Projects() {
   const { ui } = useData();
-  const { byId, groups, numOf } = useOrder();
+  const { byId, featured, rest, numOf } = useOrder();
+  const [openIds, setOpenIds] = useState<string[]>([]);
+
+  const toggle = (id: string) =>
+    setOpenIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+  const restRef = useRef(rest);
+  restRef.current = rest;
+
+  // 처음 진입 시와 해시 변경(#p-xxx) 시에만 접힌 색인 항목을 자동으로 펼친다(닫은 항목이 다시 열리지 않게).
+  useEffect(() => {
+    const syncHash = () => {
+      const h = location.hash;
+      if (!h.startsWith("#p-")) return;
+      const id = h.slice(3);
+      if (restRef.current.includes(id)) {
+        setOpenIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
   return (
     <section className="section" id="projects" aria-labelledby="proj-h">
-      <h2 id="proj-h">{ui.projectsTitle}</h2>
-      {groups.map((g) => (
-        <div className="pgroup" key={g.name} id={g.id ? `g-${g.id}` : undefined}>
-          <p className="gname">
-            {g.name}
-            {g.note && <span className="gnote">{g.note}</span>}
-            <span className="grange mono">{range(g.ids.filter((id) => byId.has(id)).map(numOf))}</span>
-          </p>
-          {g.links && (
-            <p className="glinks">
-              {g.links.map((l, i) => (
-                <span key={l.href}>
-                  {i > 0 && " / "}
-                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
-                </span>
-              ))}
-            </p>
-          )}
-          {g.about && <DashList items={g.about} className="gabout dash" />}
-          <Grid ps={g.ids.filter((id) => byId.has(id)).map((id) => byId.get(id)!)} showOrg={!!g.showOrg} numOf={numOf} />
+      <div className="section-head">
+        <h2 id="proj-h">{ui.projectsTitle}</h2>
+        <span className="section-meta tnum">대표작 {featured.length}건 / 전체 {featured.length + rest.length}건</span>
+      </div>
+
+      <ol className="featured-list">
+        {featured.map((id) => {
+          const p = byId.get(id)!;
+          return (
+            <Fragment key={id}>
+              {id === "cheer-spam" && (
+                <li className="service-context-slot">
+                  <HufscheerContext />
+                </li>
+              )}
+              {id === "history-mcp" && (
+                <li className="service-context-slot">
+                  <AiContext />
+                </li>
+              )}
+              <FeaturedCard p={p} n={numOf(id)} open={openIds.includes(id)} onToggle={() => toggle(id)} />
+            </Fragment>
+          );
+        })}
+      </ol>
+
+      <div className="lab-strip">
+        <div className="lab-strip-copy">
+          <span className="lab-strip-title">프론트엔드 실험실 (영문)</span>
+          <span className="lab-strip-desc">CLS 재현, GraphQL alias 배치, 1,500행 가상화 테이블을 브라우저에서 직접 확인할 수 있습니다.</span>
         </div>
-      ))}
+        <a className="lab-strip-link" href="/lab/" hrefLang="en">
+          열어 보기 ↗
+        </a>
+      </div>
+
+      <div className="archive-wrap">
+        <div className="archive-head">
+          <h3>나머지 프로젝트 색인</h3>
+          <span className="archive-count tnum">{rest.length}건, 누르면 그 자리에서 펼쳐집니다</span>
+        </div>
+        <ol className="archive-list">
+          {rest.map((id) => {
+            const p = byId.get(id)!;
+            return (
+              <ArchiveRow
+                key={id}
+                p={p}
+                n={numOf(id)}
+                open={openIds.includes(id)}
+                onToggle={() => toggle(id)}
+              />
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }

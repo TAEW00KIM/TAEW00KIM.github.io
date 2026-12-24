@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "../components/device-frames.css";
 
 interface BrowserFrameProps {
   url: string;
