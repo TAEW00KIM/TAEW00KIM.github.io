@@ -139,7 +139,7 @@ ul, ol { list-style: none; }
   text-decoration: none;
   letter-spacing: -0.015em;
 }
-.brand:hover { color: var(--ink); }
+.ko-page .brand:hover { color: var(--ink); }
 .brand-dot {
   width: 7px;
   height: 7px;
@@ -155,7 +155,7 @@ ul, ol { list-style: none; }
   color: var(--sub);
 }
 .topnav a { text-decoration: none; }
-.topnav a:hover { color: var(--ink); }
+.ko-page .topnav a:hover { color: var(--ink); }
 .topnav .is-active { color: var(--accent); font-weight: 600; }
 .nav-sep { width: 1px; height: 12px; background: var(--rule-strong); flex: none; }
 .theme-toggle {
@@ -239,9 +239,10 @@ ul, ol { list-style: none; }
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
 }
-.hero-cta:hover {
+.ko-page .hero-cta:hover {
   background: var(--accent-fill);
   color: #ffffff;
+  text-decoration: none;
 }
 .hero-link {
   display: inline-flex;
@@ -847,7 +848,7 @@ ul, ol { list-style: none; }
   border-bottom: 1px solid var(--footer-rule);
   padding-bottom: 2px;
 }
-.ko-footer-links a:hover { color: #ffffff; border-color: #ffffff; }
+.ko-page .ko-footer-links a:hover { color: #ffffff; border-color: #ffffff; }
 .ko-footer-bottom {
   padding-top: 22px;
   display: flex;
@@ -860,7 +861,7 @@ ul, ol { list-style: none; }
 }
 .ko-footer-nav { display: inline-flex; gap: 18px; }
 .ko-footer-nav a { color: var(--footer-sub); text-decoration: none; }
-.ko-footer-nav a:hover { color: var(--footer-ink); }
+.ko-page .ko-footer-nav a:hover { color: var(--footer-ink); }
 
 /* ==================== RESPONSIVE ==================== */
 @media (min-width: 1100px) {
@@ -906,7 +907,7 @@ ul, ol { list-style: none; }
   .feat-card, .arch-item, .service-context { scroll-margin-top: 136px; }
   .topnav { gap: 0 8px; }
   .topnav a:not(.navlink), .theme-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
-  .hero-cta, .hero-link, .related a, .glinks a, .more, .inline-toggle, .lab-strip-link, .ko-footer-links a, .stage-tab {
+  .hero-cta, .hero-link, .num-title, .related a, .glinks a, .plinks a, .figlive, .more, .inline-toggle, .lab-strip-link, .ko-footer-links a, .ko-footer-nav a, .stage-tab {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
