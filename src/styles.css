@@ -145,6 +145,8 @@ ul, ol { list-style: none; }
 .collapse-inner {
   overflow: hidden;
   min-height: 0;
+  padding-inline: 6px;
+  margin-inline: -6px;
 }
 
 /* 기하학적 + / − 전환 아이콘 */
@@ -1074,7 +1076,8 @@ ul, ol { list-style: none; }
   .ko-phone-primary,
   .ko-phone-secondary,
   .bar-fill.is-after,
-  .arch-title {
+  .arch-title,
+  .stage-shot-item:not([hidden]) {
     transition: none !important;
     animation: none !important;
   }

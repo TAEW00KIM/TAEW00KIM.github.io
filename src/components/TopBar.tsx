@@ -54,10 +54,13 @@ export default function TopBar() {
       setActive(id);
     };
     update();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateProgress) : null;
+    ro?.observe(document.documentElement);
     window.addEventListener("hashchange", onHash);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      ro?.disconnect();
       window.removeEventListener("hashchange", onHash);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
