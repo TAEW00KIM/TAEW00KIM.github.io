@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import Entries from "./components/Entries";
 import Projects, { DashList, emph } from "./components/Projects";
 import Skills from "./components/Skills";
+import { Magnetic } from "./en/Magnetic";
 import { useData } from "./i18n";
 import type { ExpItem } from "./data";
 
@@ -89,14 +90,25 @@ export default function App() {
               <h2 className="ko-footer-title">채용 제안이나 프로젝트에 대해 궁금한 점이 있으면 편하게 연락해 주세요.</h2>
             </div>
             <div className="ko-footer-actions">
-              <button type="button" className="ko-footer-email" onClick={() => void copyEmail()}>
-                <span>{copied ? "이메일 주소를 복사했습니다" : site.email}</span>
-                <span className="ko-footer-copy" aria-hidden="true">{copied ? "✓" : "복사"}</span>
-              </button>
+              <Magnetic strength={0.12}>
+                <button type="button" className="ko-footer-email" onClick={() => void copyEmail()}>
+                  <span>{copied ? "이메일 주소를 복사했습니다" : site.email}</span>
+                  <span className="ko-footer-copy" aria-hidden="true">{copied ? "✓" : "복사"}</span>
+                </button>
+              </Magnetic>
               <div className="ko-footer-links">
-                <a href={site.resumePdf} target="_blank" rel="noopener noreferrer">{resume.pdfLabel} ↗</a>
-                <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href={`mailto:${site.email}`}>메일 앱 열기 ↗</a>
+                <a href={site.resumePdf} target="_blank" rel="noopener noreferrer">
+                  <span>{resume.pdfLabel}</span>
+                  <span className="ext-arrow" aria-hidden="true"> ↗</span>
+                </a>
+                <a href={site.github} target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span className="ext-arrow" aria-hidden="true"> ↗</span>
+                </a>
+                <a href={`mailto:${site.email}`}>
+                  <span>메일 앱 열기</span>
+                  <span className="ext-arrow" aria-hidden="true"> ↗</span>
+                </a>
               </div>
             </div>
           </div>

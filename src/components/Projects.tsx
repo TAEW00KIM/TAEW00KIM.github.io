@@ -62,14 +62,41 @@ export function useOrder() {
   return { byId, order, featured, rest, groups, numOf: (id: string) => order.indexOf(id) + 1 };
 }
 
-// 전후 막대: 바꾸기 전을 100으로 두고 바꾼 뒤를 비율로 그린다
+// 전후 막대: 바꾸기 전을 100으로 두고 바꾼 뒤를 비율로 그린다.
+// SSR에서는 전체 폭으로 보이고, 클라이언트에서 화면 아래에 있으면 진입 시 한 번만 부드럽게 채운다.
 function Bars({ bars }: { bars: NonNullable<Project["bars"]> }) {
   const fmt = (v: number, unit: string) => `${v.toLocaleString("en-US")}${unit}`;
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [stage, setStage] = useState<"idle" | "armed" | "inview">("idle");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      setStage("inview");
+      return;
+    }
+    setStage("armed");
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setStage("inview");
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <div className="stage-panel stage-bars">
+    <div ref={ref} className={`stage-panel stage-bars is-${stage}`}>
       <p className="stage-kicker">샌드박스 측정 전후 비교</p>
       <div className="bars">
-        {bars.map((b) => (
+        {bars.map((b, i) => (
           <div className="bar" key={b.label}>
             <p className="bar-label">{b.label}</p>
             <div className="bar-row">
@@ -77,7 +104,15 @@ function Bars({ bars }: { bars: NonNullable<Project["bars"]> }) {
               <span className="bar-val mono">{fmt(b.before, b.unit)}</span>
             </div>
             <div className="bar-row">
-              <span className="bar-track"><span className="bar-fill is-after" style={{ width: `${Math.max((b.after / b.before) * 100, 1.5)}%` }} /></span>
+              <span className="bar-track">
+                <span
+                  className="bar-fill is-after"
+                  style={{
+                    width: `${Math.max((b.after / b.before) * 100, 1.5)}%`,
+                    transitionDelay: `${i * 70}ms`,
+                  }}
+                />
+              </span>
               <span className="bar-val mono is-after">{fmt(b.after, b.unit)}</span>
             </div>
           </div>
@@ -140,7 +175,7 @@ function BrowserShowcase({ p }: { p: Project }) {
                   {" "}
                   <a className="figlive" href={im.live} target="_blank" rel="noopener noreferrer">
                     {ui.liveLink}
-                    <span aria-hidden="true"> ↗</span>
+                    <span className="ext-arrow" aria-hidden="true"> ↗</span>
                   </a>
                 </>
               )}
@@ -255,7 +290,7 @@ function DetailBody({ p, includeSolution, includeAllLines }: { p: Project; inclu
                 {i > 0 && " / "}
                 <a href={l.href} target="_blank" rel="noopener noreferrer">
                   {l.label}
-                  <span aria-hidden="true"> ↗</span>
+                  <span className="ext-arrow" aria-hidden="true"> ↗</span>
                 </a>
               </span>
             ))}
@@ -324,8 +359,8 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
           </dl>
           <div className="feat-actions">
             <button type="button" className="more" aria-expanded={open} aria-controls={panel} onClick={toggle}>
-              {open ? ui.less : ui.more}
-              <span aria-hidden="true">{open ? " −" : " +"}</span>
+              <span>{open ? ui.less : ui.more}</span>
+              <span className="plus-icon" aria-hidden="true" />
             </button>
             {p.links && p.links.length > 0 && (
               <span className="feat-ext-links">
@@ -334,7 +369,7 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
                     {i > 0 && " / "}
                     <a href={l.href} target="_blank" rel="noopener noreferrer">
                       {l.label}
-                      <span aria-hidden="true"> ↗</span>
+                      <span className="ext-arrow" aria-hidden="true"> ↗</span>
                     </a>
                   </span>
                 ))}
@@ -347,8 +382,12 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
         </div>
       </div>
 
-      <div id={panel} className="detail" hidden={!open}>
-        <DetailBody p={p} includeSolution />
+      <div id={panel} className={`collapse${open ? " is-open" : ""}`} aria-hidden={!open}>
+        <div className="collapse-inner">
+          <div className="detail">
+            <DetailBody p={p} includeSolution />
+          </div>
+        </div>
       </div>
     </li>
   );
@@ -379,7 +418,7 @@ function HufscheerContext() {
                 {i > 0 && " / "}
                 <a href={l.href} target="_blank" rel="noopener noreferrer">
                   {l.label}
-                  <span aria-hidden="true"> ↗</span>
+                  <span className="ext-arrow" aria-hidden="true"> ↗</span>
                 </a>
               </span>
             ))}
@@ -391,15 +430,20 @@ function HufscheerContext() {
         <>
           <button
             type="button"
-            className="inline-toggle"
+            className={`inline-toggle${open ? " is-open" : ""}`}
             aria-expanded={open}
             aria-controls="hufscheer-extra"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? "WebSocket과 권한 사례 접기 −" : "WebSocket 126초 끊김과 권한 분리 사례 보기 +"}
+            <span>{open ? "WebSocket과 권한 사례 접기" : "WebSocket 126초 끊김과 권한 분리 사례 보기"}</span>
+            <span className="plus-icon" aria-hidden="true" />
           </button>
-          <div id="hufscheer-extra" className="service-extra" hidden={!open}>
-            <DashList items={extra} />
+          <div id="hufscheer-extra" className={`collapse${open ? " is-open" : ""}`} aria-hidden={!open}>
+            <div className="collapse-inner">
+              <div className="service-extra">
+                <DashList items={extra} />
+              </div>
+            </div>
           </div>
         </>
       )}
@@ -439,17 +483,23 @@ function ArchiveRow({ p, n, open, onToggle }: { p: Project; n: number; open: boo
             <span className="arch-meta">{p.org} ({p.period})</span>
           </span>
           <span className="arch-stat tnum">{statText}</span>
-          <span className="arch-sign mono" aria-hidden="true">{open ? "−" : "+"}</span>
+          <span className="arch-sign" aria-hidden="true">
+            <span className="plus-icon" />
+          </span>
         </button>
       </h4>
-      <div id={panel} className="detail arch-detail" hidden={!open}>
-        {p.stat && (
-          <p className="pstat-inline">
-            <span className="pstat-val tnum">{p.stat.value}</span>
-            <span className="pstat-desc">{p.stat.label}</span>
-          </p>
-        )}
-        <DetailBody p={p} includeSolution={false} includeAllLines />
+      <div id={panel} className={`collapse${open ? " is-open" : ""}`} aria-hidden={!open}>
+        <div className="collapse-inner">
+          <div className="detail arch-detail">
+            {p.stat && (
+              <p className="pstat-inline">
+                <span className="pstat-val tnum">{p.stat.value}</span>
+                <span className="pstat-desc">{p.stat.label}</span>
+              </p>
+            )}
+            <DetailBody p={p} includeSolution={false} includeAllLines />
+          </div>
+        </div>
       </div>
     </li>
   );
@@ -515,7 +565,8 @@ export default function Projects() {
           <span className="lab-strip-desc">CLS 재현, GraphQL alias 배치, 1,500행 가상화 테이블을 브라우저에서 직접 확인할 수 있습니다.</span>
         </div>
         <a className="lab-strip-link" href="/lab/" hrefLang="en">
-          열어 보기 ↗
+          <span>열어 보기</span>
+          <span className="ext-arrow" aria-hidden="true"> ↗</span>
         </a>
       </div>
 

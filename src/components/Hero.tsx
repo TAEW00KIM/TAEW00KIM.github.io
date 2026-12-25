@@ -1,3 +1,4 @@
+import { Magnetic } from "../en/Magnetic";
 import { useData } from "../i18n";
 import { Numbers } from "./Highlights";
 
@@ -38,10 +39,12 @@ export default function Hero() {
             ))}
           </p>
           <div className="hero-links">
-            <a className="hero-cta" href={site.resumePdf} target="_blank" rel="noopener noreferrer">
-              <Icon d={DOWNLOAD} />
-              <span>{resume.pdfLabel}</span>
-            </a>
+            <Magnetic strength={0.12}>
+              <a className="hero-cta" href={site.resumePdf} target="_blank" rel="noopener noreferrer">
+                <Icon d={DOWNLOAD} />
+                <span>{resume.pdfLabel}</span>
+              </a>
+            </Magnetic>
             <a className="hero-link" href={site.github} target="_blank" rel="noopener noreferrer">
               <Icon d={GITHUB} />
               <span>GitHub</span>

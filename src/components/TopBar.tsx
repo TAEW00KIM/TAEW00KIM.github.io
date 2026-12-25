@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useData } from "../i18n";
 import ThemeToggle from "./ThemeToggle";
 
@@ -12,13 +12,23 @@ export default function TopBar() {
     ["skills", resume.title],
   ];
   const [active, setActive] = useState<string | null>(null);
+  const progressRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const els = links.map(([id]) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
     let raf = 0;
     let pinned: { id: string; y: number | null } | null = null;
     let settle = 0;
+    const updateProgress = () => {
+      const bar = progressRef.current;
+      if (!bar) return;
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
     const update = () => {
       raf = 0;
+      updateProgress();
       if (pinned && (pinned.y === null || Math.abs(window.scrollY - pinned.y) < 40)) {
         setActive(pinned.id);
         return;
@@ -99,6 +109,7 @@ export default function TopBar() {
           </a>
         ))}
       </nav>
+      <div ref={progressRef} className="topbar-progress" aria-hidden="true" />
     </div>
   );
 }

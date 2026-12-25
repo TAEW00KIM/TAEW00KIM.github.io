@@ -33,15 +33,20 @@ function EntryRow({ it, compactRelated }: { it: ExpItem; compactRelated: boolean
             <>
               <button
                 type="button"
-                className="inline-toggle"
+                className={`inline-toggle${open ? " is-open" : ""}`}
                 aria-expanded={open}
                 aria-controls={foldId}
                 onClick={() => setOpen((v) => !v)}
               >
-                {open ? "업무 상세 접기 −" : "업무 상세 보기 +"}
+                <span>{open ? "업무 상세 접기" : "업무 상세 보기"}</span>
+                <span className="plus-icon" aria-hidden="true" />
               </button>
-              <div id={foldId} className="entry-extra" hidden={!open}>
-                <DashList items={extraBullets} />
+              <div id={foldId} className={`collapse${open ? " is-open" : ""}`} aria-hidden={!open}>
+                <div className="collapse-inner">
+                  <div className="entry-extra">
+                    <DashList items={extraBullets} />
+                  </div>
+                </div>
               </div>
             </>
           )}
