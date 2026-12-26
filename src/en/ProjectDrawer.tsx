@@ -123,9 +123,9 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
               {project.images.map((img) => {
                 const isMobileShot = img.width < img.height;
                 const urlHint = img.src.includes("video-search")
-                  ? "vling.net/search/video"
+                  ? "vling.net/algorithm-score"
                   : img.src.includes("channel-search")
-                    ? "vling.net/search/channel"
+                    ? "vling.net/search"
                     : "kimtaewoo.dev";
                 return (
                   <figure key={img.src} className={isMobileShot ? "ktw-fig-phone" : "ktw-fig-desktop"}>

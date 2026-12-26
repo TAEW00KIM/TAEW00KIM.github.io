@@ -170,7 +170,7 @@ export type Project = {
   org: string;
   period: string;
   metric?: string;
-  images?: { src: string; width: number; height: number; alt: string; caption: string; live?: string; src2x?: string }[];
+  images?: { src: string; width: number; height: number; alt: string; caption: string; live?: string; src2x?: string; frame?: string }[];
   summary: string;
   // 접힌 상태에서 보이는 세 줄과 한눈에 보기용 핵심 결과
   // 백엔드는 큰 수치(stat), 프론트엔드는 화면(visual: 이미지를 접힌 상태에서 보여 줌)이나 전후 막대(bars)
@@ -178,6 +178,8 @@ export type Project = {
   // 묶음에서 대표 프로젝트로 첫 줄 전체 폭을 쓸 때 true
   featured?: boolean;
   visual?: boolean;
+  // 측정값 몇 줄을 그림 자리에 표로 보여 줄 때
+  facts?: { kicker: string; rows: [string, string][] };
   bars?: { label: string; before: number; after: number; unit: string }[];
   key?: string;
   problem?: string;
@@ -212,7 +214,7 @@ const hufscheerOverview = [
 
 const aiOverview = [
   "AI 모델과 에이전트를 제품과 개발 워크플로우에 직접 통합하되, 출력 검증, 정량 벤치마크, 개발과 검증 역할 분리로 품질을 통제합니다.",
-  "대화와 커밋에서 근거를 회수하는 하이브리드 검색 MCP 서버, 멀티봇 앞단 라우팅과 코드 가드레일, 보안 점검과 독립 QA 게이트를 거쳐 App Store 심사를 통과한 iOS 앱까지 직접 설계하고 운영합니다.",
+  "대화와 커밋에서 근거를 찾는 하이브리드 검색 MCP 서버와, 코딩 에이전트의 승인과 검증을 다루는 맥 앱을 직접 설계하고 운영합니다.",
 ];
 
 export const projects: Project[] = [
@@ -266,6 +268,43 @@ export const projects: Project[] = [
         ],
       },
     ],
+  },
+  {
+    id: "ws-heartbeat",
+    title: "조용한 경기에서 끊기던 WebSocket",
+    org: "Hufscheer, 백엔드", period: "2026.10",
+    summary: "조용한 경기에서 관객 WebSocket이 2분마다 끊겼습니다. 서버 STOMP 하트비트가 꺼져 있던 것이 원인이어서 10초로 켰습니다.",
+    stat: { value: "126초 → 260초 이상", label: "Cloudflare를 거친 연결이 유지된 시간(고친 뒤 값은 개발 서버에서 측정)" },
+    facts: {
+      kicker: "이벤트가 없을 때 연결이 유지된 시간",
+      rows: [
+        ["고치기 전, Cloudflare를 거친 연결", "126초에 끊김"],
+        ["고치기 전, 서버 안에서 직접 붙은 연결", "240초 이상"],
+        ["고친 뒤, Cloudflare를 거친 연결(개발 서버)", "260초 이상"],
+      ],
+    },
+    key: "126초 → 260초 이상",
+    problem: "조용한 경기에서 관객 WebSocket이 2분마다 끊겼습니다.",
+    solution: "Cloudflare를 거친 연결은 **126초** 만에 끊기고 서버 안에서 직접 붙은 연결은 **240초** 넘게 유지되는 차이를 측정해, 서버 STOMP 하트비트가 꺼져 있던 것(0,0)을 원인으로 찾았습니다. 하트비트를 10초로 켜고, 수정 전 코드에서는 실패하는 테스트를 추가했습니다([PR #753](https://github.com/hufscheer/spectator-server/pull/753)).",
+    result: "개발 서버에서 Cloudflare를 거친 연결이 **260초** 넘게 유지되는 것을 확인했습니다.",
+    bullets: [],
+    tags: ["Spring Boot", "WebSocket(STOMP)", "Cloudflare"],
+    links: [hufscheerRepo],
+    sections: [],
+  },
+  {
+    id: "school-auth",
+    title: "학교별 매니저 권한 분리",
+    org: "Hufscheer, 백엔드", period: "2026.04 ~ 2026.05",
+    summary: "팀과 선수에 소속 학교 정보가 없어 어느 학교 매니저든 수정할 수 있었습니다. 학교 정보를 넣고 수정과 삭제 API 7개에 권한 검증을 붙였습니다.",
+    key: "수정, 삭제 API 7개에 권한 검증",
+    problem: "여러 학교가 한 서비스를 함께 쓰게 됐는데 팀과 선수에는 소속 학교 정보가 없어, 어느 학교 매니저든 수정할 수 있었습니다.",
+    solution: "기존 데이터에 영향이 없도록 팀과 선수에 nullable 학교 FK를 먼저 넣고(Flyway), 이어서 권한 검증을 붙였습니다([PR #527](https://github.com/hufscheer/spectator-server/pull/527), [#543](https://github.com/hufscheer/spectator-server/pull/543)). 선수를 만들 때는 매니저의 학교가 자동으로 지정되고, 팀의 학교는 이후 단과대를 거쳐 정해지도록 했습니다([PR #666](https://github.com/hufscheer/spectator-server/pull/666)).",
+    result: "팀과 선수의 수정과 삭제 API **7개**를 같은 학교 매니저만 쓸 수 있습니다.",
+    bullets: [],
+    tags: ["Spring Boot", "JPA", "MySQL", "Flyway"],
+    links: [hufscheerRepo],
+    sections: [],
   },
   {
     id: "llm-masking",
@@ -648,6 +687,49 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "bridge",
+    images: [
+      { src: "/bridge-desktop.webp", width: 1440, height: 900, frame: "Bridge", alt: "Bridge 맥 앱의 대화 화면", caption: "한 세션이 다른 두 세션에 일을 나눠 주고 보고를 받는 화면. 지어낸 예시 데이터로 찍었습니다." },
+    ],
+    title: "Bridge 코딩 에이전트 통합 맥 앱",
+    org: "개인, 맥 앱과 서버", period: "2026.12 ~ 현재",
+    summary:
+      "Claude Code, Codex, Antigravity를 한 창에서 쓰는 맥 앱입니다. 속은 에이전트가 자기 승인 요청을 스스로 허용하지 못하도록, 접속한 프로그램이 사용자의 창인지 에이전트가 띄운 것인지 서버가 가립니다.",
+    visual: true,
+    key: "소스와 공증받은 맥 앱 공개",
+    problem: "코딩 에이전트 세 가지(Claude Code, Codex, Antigravity)를 한 앱에서 쓰려고 로컬 서버로 모으면, 에이전트가 실행한 프로그램도 그 서버에 접속할 수 있습니다. 외부 글에 속은 에이전트가 **자기 승인 요청을 스스로 허용**할 수 있는 구조입니다.",
+    solution: "요청에 적힌 내용은 믿지 않고, 접속한 프로그램의 실제 실행 파일과 그것을 띄운 프로그램을 macOS에서 조회해 사용자와 에이전트를 가립니다. 앱으로 띄운 서버에서는 Bridge 창과 등록한 기기에서만 승인하고 설정을 바꿀 수 있습니다.",
+    result: "공개 전 보안 점검에서, 실행 이름을 설치된 앱으로 꾸민 프로그램이 사용자로 통과하는 경로를 찾아 막았습니다. 소스(MIT)와 Apple 공증을 받은 맥 앱을 GitHub에 공개했습니다.",
+    bullets: [],
+    tags: ["TypeScript", "React", "Node.js", "Electron", "SQLite", "MCP", "Swift", "SwiftUI"],
+    links: [
+      { label: "GitHub", href: "https://github.com/TAEW00KIM/bridge" },
+      { label: "맥 앱 내려받기", href: "https://github.com/TAEW00KIM/bridge/releases/latest" },
+    ],
+    sections: [
+      {
+        heading: "결정과 근거",
+        paras: [
+          "실행 이름은 프로그램이 스스로 바꿀 수 있어, 운영체제가 알려 주는 실제 실행 파일 경로로 판정합니다. 경로를 읽지 못하면 설치된 앱으로 보지 않습니다.",
+          [
+            "앱이 꺼지고 서버만 남으면, 앱이 쓰던 프로세스 번호를 나중에 다른 프로그램이 받을 수 있습니다. 번호만 비교하던 것을, 그 프로세스가 지금도 서버를 띄운 부모인지 함께 확인하도록 바꿨습니다.",
+            "이 상황을 흉내 낸 테스트는 고치기 전 코드에서 실패합니다.",
+          ],
+          "앱 재시작이나 연결 끊김으로 멈춘 작업을 그대로 이어 하면 같은 명령이 두 번 실행될 수 있습니다. 도구가 시작하고 끝난 때를 기록해 두고, 무언가를 바꿨을 수 있는 명령이 도는 중에 끊겼으면 자동으로 잇지 않고 사용자에게 묻습니다.",
+          "코드를 고친 에이전트가 자기 결과를 스스로 통과시키지 않도록, 별도의 에이전트가 변경 내용을 읽고 통과나 수정을 판정하는 모드를 두었습니다.",
+        ],
+      },
+      {
+        heading: "한계",
+        paras: [
+          "실제로 쓰고 있다고 확인된 사람은 저 한 명입니다.",
+          "모든 명령을 허용한 에이전트가 디스크의 Bridge 파일을 고치거나, 설치된 다른 앱을 띄워 조작하는 것까지는 막지 못합니다.",
+        ],
+      },
+    ],
+  },
+  // hanpan과 agent-env는 화면 목록(projectGroups의 ids)에서 뺐다. ids에 넣으면 다시 보인다.
+  {
     id: "hanpan",
     title: "한판만더 게임 알림 iOS 앱",
     org: "개인, 서버와 iOS 앱", period: "2026.11 ~ 현재",
@@ -680,7 +762,7 @@ export const projects: Project[] = [
         heading: "한계",
         paras: [
           "지금 쓰는 사람은 두 명입니다.",
-          "보안 점검의 Medium 1건(한 사람이 라이엇 호출 한도를 다 쓰면 모두의 게임 감지가 멈춤)은 공개 범위를 넓히기 전에 고칠 일로 남겼습니다.",
+          "보안 점검에서 나온 호출 한도 문제(한 사람이 라이엇 호출 한도를 다 쓰면 모두의 게임 감지가 멈춤)는 12월 25일에 고쳐 배포했습니다. 가입과 확인 요청은 한도의 60%까지만 씁니다.",
         ],
       },
     ],
@@ -759,7 +841,7 @@ export const highlights: Highlight[] = [
 export const projectGroups: ProjectGroup[] = [
   { id: "hufscheer", name: "훕치치 (Hufscheer)", note: "대학 스포츠 응원 서비스, 백엔드와 매니저 웹", about: hufscheerOverview, links: [{ label: "서버 GitHub", href: "https://github.com/hufscheer/spectator-server" }, { label: "웹 GitHub", href: "https://github.com/hufscheer/web" }], ids: ["cheer-spam", "llm-masking", "ci-deploy", "manager-desktop"] },
   { name: "Vling", note: "버즈앤비 현장실습, 프론트엔드", ids: ["vling-search", "vling-perf"] },
-  { id: "ai-personal", name: "AI 시스템과 개인 프로젝트", note: "LLM 가드레일, MCP 검색, AI 에이전트 검증 워크플로우", about: aiOverview, ids: ["history-mcp", "hanpan", "agent-env"] },
+  { id: "ai-personal", name: "AI 시스템과 개인 프로젝트", note: "작업 기록 검색 서버와 코딩 에이전트 맥 앱", about: aiOverview, ids: ["history-mcp", "bridge"] },
   { name: "백엔드 사이드 프로젝트", ids: ["loci", "pinta"], showOrg: true },
 ];
 

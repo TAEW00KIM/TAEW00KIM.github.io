@@ -3,7 +3,7 @@ import type { Bullet, Project } from "../data";
 import { BrowserFrame, PhoneFrame } from "../en/DeviceFrame";
 import { useData } from "../i18n";
 
-export const FEATURED_IDS = ["vling-search", "vling-perf", "cheer-spam", "history-mcp"] as const;
+export const FEATURED_IDS = ["vling-search", "vling-perf", "cheer-spam", "history-mcp", "bridge"] as const;
 
 // [글](주소)는 새 창 링크로 바꾼다(PR 번호 등).
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
@@ -50,7 +50,7 @@ export function DashList({ items, className = "dash" }: { items: Bullet[]; class
 
 const num = (n: number) => String(n).padStart(2, "0");
 
-// 화면 표시 순서(대표작 4건 먼저, 나머지 7건은 원래 묶음 순서대로)에 맞춰 01~11 번호를 매긴다.
+// 화면 표시 순서(대표작 먼저, 나머지는 원래 묶음 순서대로)에 맞춰 01부터 번호를 매긴다.
 export function useOrder() {
   const { projects, projectGroups: groups } = useData();
   const byId = new Map(projects.map((p) => [p.id, p]));
@@ -148,7 +148,7 @@ function BrowserShowcase({ p }: { p: Project }) {
         </div>
       )}
       {images.map((im, i) => {
-        const shotUrl = im.src.includes("channel-search") ? "vling.net/search" : "vling.net/algorithm-score";
+        const shotUrl = im.frame ?? (im.src.includes("channel-search") ? "vling.net/search" : "vling.net/algorithm-score");
         return (
           <div key={im.src} className="stage-shot-item" hidden={i !== idx}>
             <a
@@ -238,8 +238,25 @@ function MetricShowcase({ p }: { p: Project }) {
   );
 }
 
+function FactsShowcase({ facts }: { facts: NonNullable<Project["facts"]> }) {
+  return (
+    <div className="stage-panel stage-metric">
+      <p className="stage-kicker">{facts.kicker}</p>
+      <dl className="stage-metric-rows">
+        {facts.rows.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd className="tnum">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function FeaturedVisual({ p }: { p: Project }) {
-  if (p.id === "vling-search") return <BrowserShowcase p={p} />;
+  if (p.facts) return <FactsShowcase facts={p.facts} />;
+  if (p.visual) return <BrowserShowcase p={p} />;
   if (p.bars && p.bars.length > 0) return <Bars bars={p.bars} />;
   if (p.id === "cheer-spam") return <PhonesShowcase p={p} />;
   return <MetricShowcase p={p} />;

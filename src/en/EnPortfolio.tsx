@@ -25,7 +25,7 @@ interface FeaturedWork {
   imgHeight?: number;
 }
 
-const FEATURED_WORKS: FeaturedWork[] = [
+const ALL_WORKS: FeaturedWork[] = [
   {
     id: "vling-perf",
     index: "01",
@@ -36,7 +36,7 @@ const FEATURED_WORKS: FeaturedWork[] = [
     metricDetail: "Measured on staging search page",
     surface: "#E7E4DC",
     kind: "browser",
-    url: "vling.net/search/video",
+    url: "vling.net/algorithm-score",
     image: "/vling-video-search@2x.webp",
     imgWidth: 2880,
     imgHeight: 1494,
@@ -51,7 +51,7 @@ const FEATURED_WORKS: FeaturedWork[] = [
     metricDetail: "Consolidated per-card video queries",
     surface: "#E2E4E0",
     kind: "browser",
-    url: "vling.net/search/channel",
+    url: "vling.net/search",
     image: "/vling-channel-search@2x.webp",
     imgWidth: 2880,
     imgHeight: 1868,
@@ -95,6 +95,10 @@ const FEATURED_WORKS: FeaturedWork[] = [
     kind: "ios-card",
   },
 ];
+
+// Only projects listed in projectGroups are shown; numbers follow the shown order.
+const SHOWN_IDS = new Set(enData.projectGroups.flatMap((g) => g.ids));
+const FEATURED_WORKS = ALL_WORKS.filter((w) => SHOWN_IDS.has(w.id)).map((w, i) => ({ ...w, index: String(i + 1).padStart(2, "0") }));
 
 const HERO_METRICS = [
   {
@@ -183,7 +187,7 @@ function WorkStageVisual({ item, isFirst }: { item: FeaturedWork; isFirst: boole
           <div className="ktw-term-rows mono">
             <div><span>sessions</span><span>conversations + decisions</span></div>
             <div><span>commits</span><span>git diffs + release notes</span></div>
-            <div><span>notes</span><span>notion + work email</span></div>
+            <div><span>documents</span><span>notes + plans</span></div>
           </div>
         </TerminalFrame>
       </div>
@@ -227,7 +231,7 @@ export default function EnPortfolio() {
   const { site, hero, experience, projects, resume } = enData;
   const byId = new Map(projects.map((p) => [p.id, p]));
   const featuredIds = new Set(FEATURED_WORKS.map((f) => f.id));
-  const extraProjects = projects.filter((p) => !featuredIds.has(p.id));
+  const extraProjects = projects.filter((p) => SHOWN_IDS.has(p.id) && !featuredIds.has(p.id));
 
   const [seoulTime, setSeoulTime] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);

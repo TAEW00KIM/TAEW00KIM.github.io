@@ -171,7 +171,7 @@ const hufscheerOverview = [
 
 const aiOverview = [
   "I integrate AI models and agents into products and engineering workflows while keeping quality bounded by output validation, quantitative benchmarks, and separate build and QA gates.",
-  "Projects below span a hybrid MCP search server over conversations and commits, multi-bot front-end routing with code guardrails, and an App Store approved iOS app shipped through security audits and independent QA gates.",
+  "I design and run a hybrid MCP search server over conversations and commits.",
 ];
 
 export const projects: Project[] = [
@@ -639,7 +639,7 @@ export const projects: Project[] = [
         heading: "Limits",
         paras: [
           "Two people use it now.",
-          "One Medium finding from the review (one user can use up the Riot API limit and stop game detection for everyone) is left to fix before opening it wider.",
+          "A rate limit problem from the review (one user could use up the Riot API limit and stop game detection for everyone) was fixed and deployed on December 25: sign-up and verification requests now use at most 60% of the limit.",
         ],
       },
     ],
@@ -712,7 +712,7 @@ export const highlights: Highlight[] = [
 export const projectGroups: ProjectGroup[] = [
   { id: "hufscheer", name: "Hufscheer", note: "live cheering service for university sports, backend and manager web", about: hufscheerOverview, links: [{ label: "Server on GitHub", href: "https://github.com/hufscheer/spectator-server" }, { label: "Web on GitHub", href: "https://github.com/hufscheer/web" }], ids: ["cheer-spam", "llm-masking", "ci-deploy", "manager-desktop"] },
   { name: "Vling", note: "Buzz & Beyond internship, frontend", ids: ["vling-search", "vling-perf"] },
-  { id: "ai-personal", name: "AI Systems & Personal Projects", note: "LLM guardrails, MCP search, and AI agent QA workflows", about: aiOverview, ids: ["history-mcp", "hanpan", "agent-env"] },
+  { id: "ai-personal", name: "AI Systems & Personal Projects", note: "LLM guardrails, MCP search, and AI agent QA workflows", about: aiOverview, ids: ["history-mcp"] },
   { name: "Backend Side Projects", ids: ["loci", "pinta"], showOrg: true },
 ];
 
