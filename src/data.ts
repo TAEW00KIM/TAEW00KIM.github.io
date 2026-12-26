@@ -689,16 +689,16 @@ export const projects: Project[] = [
   {
     id: "bridge",
     images: [
-      { src: "/bridge-desktop.webp", width: 1440, height: 900, frame: "Bridge", alt: "Bridge 맥 앱의 대화 화면", caption: "한 세션이 다른 두 세션에 일을 나눠 주고 보고를 받는 화면. 지어낸 예시 데이터로 찍었습니다." },
+      { src: "/bridge-desktop.webp", width: 1440, height: 900, frame: "Bridge", alt: "Bridge 맥 앱의 대화 화면", caption: "한 세션이 다른 두 세션에 일을 나눠 주고 보고를 받는 화면. 예시 데이터로 찍었습니다." },
     ],
     title: "Bridge 코딩 에이전트 통합 맥 앱",
     org: "개인, 맥 앱과 서버", period: "2026.12 ~ 현재",
     summary:
-      "Claude Code, Codex, Antigravity를 한 창에서 쓰는 맥 앱입니다. 속은 에이전트가 자기 승인 요청을 스스로 허용하지 못하도록, 접속한 프로그램이 사용자의 창인지 에이전트가 띄운 것인지 서버가 가립니다.",
+      "Claude Code, Codex, Antigravity를 한 창에서 쓰는 맥 앱입니다. 에이전트가 사용자 대신 '허용'을 누르지 못하도록, 요청이 사용자의 창에서 왔는지 에이전트가 띄운 프로그램에서 왔는지 가립니다.",
     visual: true,
     key: "소스와 공증받은 맥 앱 공개",
-    problem: "코딩 에이전트 세 가지(Claude Code, Codex, Antigravity)를 한 앱에서 쓰려고 로컬 서버로 모으면, 에이전트가 실행한 프로그램도 그 서버에 접속할 수 있습니다. 외부 글에 속은 에이전트가 **자기 승인 요청을 스스로 허용**할 수 있는 구조입니다.",
-    solution: "요청에 적힌 내용은 믿지 않고, 접속한 프로그램의 실제 실행 파일과 그것을 띄운 프로그램을 macOS에서 조회해 사용자와 에이전트를 가립니다. 앱으로 띄운 서버에서는 Bridge 창과 등록한 기기에서만 승인하고 설정을 바꿀 수 있습니다.",
+    problem: "코딩 에이전트는 허락이 필요한 명령을 실행하기 전에 사용자에게 묻습니다. 에이전트 세 가지(Claude Code, Codex, Antigravity)를 로컬 서버 하나로 모으면 에이전트가 실행한 프로그램도 그 서버에 접속할 수 있어, 웹 문서에 숨은 지시에 속은 에이전트가 **사용자 대신 '허용'이라고 답할 수** 있습니다.",
+    solution: "접속한 프로그램이 무엇이고 누가 띄웠는지를 macOS에서 조회해, 사용자의 창에서 온 요청인지 에이전트가 띄운 프로그램의 요청인지 가립니다. 맥 앱에서는 Bridge 창과 등록한 기기에서만 명령을 허용하고 설정을 바꿀 수 있습니다.",
     result: "공개 전 보안 점검에서, 실행 이름을 설치된 앱으로 꾸민 프로그램이 사용자로 통과하는 경로를 찾아 막았습니다. 소스(MIT)와 Apple 공증을 받은 맥 앱을 GitHub에 공개했습니다.",
     bullets: [],
     tags: ["TypeScript", "React", "Node.js", "Electron", "SQLite", "MCP", "Swift", "SwiftUI"],
