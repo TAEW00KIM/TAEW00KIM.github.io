@@ -224,7 +224,7 @@ function MetricShowcase({ p }: { p: Project }) {
       <dl className="stage-metric-rows">
         <div>
           <dt>전문 검색 색인</dt>
-          <dd className="tnum">약 54만 건 (임베딩 약 9만 건)</dd>
+          <dd className="tnum">약 54만 건 (임베딩 약 9만 건, 11/17 기준)</dd>
         </div>
         <div>
           <dt>결정 기록</dt>
@@ -275,6 +275,7 @@ function DetailBody({ p, includeAllLines }: { p: Project; includeAllLines?: bool
     ? [
         [ui.labelProblem, p.problem],
         [ui.labelSolution, p.solution],
+        [ui.labelReason, p.reason],
         [ui.labelResult, p.result],
       ].filter((l): l is [string, string] => !!l[1])
     : [];
@@ -349,6 +350,7 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
   const frontLines = [
     [ui.labelProblem, p.problem],
     [ui.labelSolution, p.solution],
+    [ui.labelReason, p.reason],
     [ui.labelResult, p.result],
   ].filter((l): l is [string, string] => !!l[1]);
 
@@ -445,6 +447,31 @@ function ArchiveRow({ p, n, open, onToggle }: { p: Project; n: number; open: boo
   );
 }
 
+// 훕치치 사례 앞에 한 번만 두는 서비스 소개: 무엇인지, 언제 합류해 무엇을 맡았는지, 얼마나 쓰는지
+function HufscheerIntro() {
+  const { projectGroups } = useData();
+  const g = projectGroups.find((x) => x.id === "hufscheer");
+  if (!g?.about) return null;
+  return (
+    <div className="case-intro" id="g-hufscheer">
+      <h3>{g.name}</h3>
+      <div>
+        {g.about.map((t) => typeof t === "string" && <p key={t}>{emph(t)}</p>)}
+        {g.links && (
+          <p className="glinks">
+            {g.links.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && " / "}
+                <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span className="ext-arrow" aria-hidden="true"> ↗</span></a>
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // 문제 해결 사례. 크게 보여 줄 것만 문제, 해결, 결과를 펼쳐 둔다.
 export default function Projects() {
   const { byId, featured, numOf } = useOrder();
@@ -457,7 +484,8 @@ export default function Projects() {
       <div className="section-head">
         <h2 id="proj-h">문제 해결 사례</h2>
       </div>
-      <ol className="featured-list" id="g-hufscheer">
+      <HufscheerIntro />
+      <ol className="featured-list">
         {featured.map((id) => (
           <FeaturedCard key={id} p={byId.get(id)!} n={numOf(id)} open={openIds.includes(id)} onToggle={() => toggle(id)} />
         ))}

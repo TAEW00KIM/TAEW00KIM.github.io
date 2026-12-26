@@ -1,119 +1,39 @@
 import { useEffect, useRef, useState } from "react";
+import { FEATURED_IDS } from "../components/Projects";
 import type { Project } from "../data";
 import * as enData from "../data.en";
 import { BrowserFrame, PhoneFrame, TerminalFrame } from "./DeviceFrame";
 import { Magnetic } from "./Magnetic";
-import ProjectDrawer from "./ProjectDrawer";
+import ProjectDrawer, { MeasuredBars, PsrList } from "./ProjectDrawer";
 import { RichText } from "./RichText";
 import { formatSeoulTime } from "./tactile";
 import "./en.css";
 
-interface FeaturedWork {
-  id: string;
-  index: string;
-  shortTitle: string;
-  discipline: string;
-  year: string;
-  metric: string;
-  metricDetail: string;
-  surface: string;
-  kind: "browser" | "phones" | "terminal" | "ios-card";
-  url?: string;
-  image?: string;
-  secondaryImage?: string;
-  imgWidth?: number;
-  imgHeight?: number;
-}
-
-const ALL_WORKS: FeaturedWork[] = [
-  {
-    id: "vling-perf",
-    index: "01",
-    shortTitle: "Vling Performance",
-    discipline: "Web Vitals & Layout Stability",
-    year: "2026",
-    metric: "CLS 0.246 -> 0.003",
-    metricDetail: "Measured on staging search page",
-    surface: "#E7E4DC",
-    kind: "browser",
-    url: "vling.net/algorithm-score",
-    image: "/vling-video-search@2x.webp",
-    imgWidth: 2880,
-    imgHeight: 1494,
-  },
-  {
-    id: "vling-search",
-    index: "02",
-    shortTitle: "Vling Search Redesign",
-    discipline: "Next.js & GraphQL Alias Batching",
-    year: "2026",
-    metric: "2 req / 10 cards",
-    metricDetail: "Consolidated per-card video queries",
-    surface: "#E2E4E0",
-    kind: "browser",
-    url: "vling.net/search",
-    image: "/vling-channel-search@2x.webp",
-    imgWidth: 2880,
-    imgHeight: 1868,
-  },
-  {
-    id: "manager-desktop",
-    index: "03",
-    shortTitle: "Hufscheer Live",
-    discipline: "Real-time Web & Operations",
-    year: "2026",
-    metric: "97.3% desktop records",
-    metricDetail: "~210K GA views, ~7.6K active users (mock-data cheer UI preview)",
-    surface: "#E5E4DE",
-    kind: "phones",
-    image: "/hufscheer-cheer.png",
-    secondaryImage: "/hufscheer-timeline.png",
-    imgWidth: 416,
-    imgHeight: 900,
-  },
-  {
-    id: "history-mcp",
-    index: "04",
-    shortTitle: "History MCP Search",
-    discipline: "Hybrid BM25 + Vector Pipeline",
-    year: "2026",
-    metric: "~540K indexed records",
-    metricDetail: "Private MCP server across sessions & commits",
-    surface: "#1B1B19",
-    kind: "terminal",
-    url: "history-mcp / hybrid-search",
-  },
-  {
-    id: "hanpan",
-    index: "05",
-    shortTitle: "Hanpan iOS",
-    discipline: "SwiftUI, Security & QA Gate",
-    year: "2026",
-    metric: "App Store 1.0",
-    metricDetail: "Successful hijacks cut from 13 to 0 in 20 attack runs",
-    surface: "#1D1C1A",
-    kind: "ios-card",
-  },
-];
-
-// Only projects listed in projectGroups are shown; numbers follow the shown order.
-const SHOWN_IDS = new Set(enData.projectGroups.flatMap((g) => g.ids));
-const FEATURED_WORKS = ALL_WORKS.filter((w) => SHOWN_IDS.has(w.id)).map((w, i) => ({ ...w, index: String(i + 1).padStart(2, "0") }));
+const byId = new Map(enData.projects.map((p) => [p.id, p]));
+const CASES = FEATURED_IDS.map((id) => byId.get(id)).filter((p): p is Project => !!p);
+// Only projects listed in projectGroups are shown; the rest keep the group order.
+const MORE = enData.projectGroups
+  .flatMap((g) => g.ids)
+  .filter((id) => !(FEATURED_IDS as readonly string[]).includes(id))
+  .map((id) => byId.get(id))
+  .filter((p): p is Project => !!p);
+const hufscheer = enData.projectGroups.find((g) => g.id === "hufscheer");
+const num = (n: number) => String(n).padStart(2, "0");
 
 const HERO_METRICS = [
-  {
-    value: "0.003",
-    delta: "from 0.246 CLS",
-    label: "Vling staging search layout stability",
-  },
   {
     value: "~210K",
     delta: "~7.6K active users",
     label: "Hufscheer live GA views (Jan - Nov 2026)",
   },
   {
-    value: "540K",
-    delta: "BM25 + vector",
+    value: "0.003",
+    delta: "from 0.246 CLS",
+    label: "Vling staging search layout stability",
+  },
+  {
+    value: "~540K",
+    delta: "~90K embedded",
     label: "Indexed records in personal History MCP",
   },
 ];
@@ -129,113 +49,102 @@ function SlotText({ label }: { label: string }) {
   );
 }
 
-function WorkStageVisual({ item, isFirst }: { item: FeaturedWork; isFirst: boolean }) {
-  if (item.kind === "browser" && item.image) {
+function CaseVisual({ p }: { p: Project }) {
+  if (p.facts) {
     return (
-      <div className="ktw-stage-pad-desktop">
-        <BrowserFrame
-          url={item.url ?? "kimtaewoo.dev"}
-          src={item.image}
-          alt={item.shortTitle}
-          width={item.imgWidth ?? 1440}
-          height={item.imgHeight ?? 900}
-          eager={isFirst}
-        />
+      <div className="ktw-case-panel">
+        <p className="ktw-sub-label mono">{p.facts.kicker}</p>
+        {p.stat && <p className="ktw-case-stat">{p.stat.value}</p>}
+        <dl className="ktw-case-facts">
+          {p.facts.rows.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     );
   }
 
-  if (item.kind === "phones" && item.image) {
+  if (p.bars) {
     return (
-      <div className="ktw-stage-phones">
-        <div className="ktw-phone-primary">
-          <PhoneFrame
-            src={item.image}
-            alt="Hufscheer live cheering screen (mock data)"
-            width={item.imgWidth ?? 416}
-            height={item.imgHeight ?? 900}
-            size="md"
-          />
+      <div className="ktw-case-panel">
+        <MeasuredBars bars={p.bars} label="Measured before and after (sandbox)" />
+      </div>
+    );
+  }
+
+  if (p.id === "history-mcp") {
+    return (
+      <TerminalFrame title="history-mcp">
+        <div className="ktw-term-line mono">
+          <span className="ktw-term-prompt">$</span>
+          <span>search_history &quot;CLS regression vling&quot;</span>
         </div>
-        {item.secondaryImage && (
-          <div className="ktw-phone-secondary">
-            <PhoneFrame
-              src={item.secondaryImage}
-              alt="Hufscheer live timeline screen (mock data)"
-              width={item.imgWidth ?? 416}
-              height={item.imgHeight ?? 900}
-              size="sm"
-            />
-          </div>
-        )}
-      </div>
+        <div className="ktw-term-stat">
+          <strong>{p.stat?.value}</strong>
+          <span className="mono">{p.stat?.label}</span>
+        </div>
+        <div className="ktw-term-rows mono">
+          <div><span>reworded questions</span><span>8 → 13 of 30</span></div>
+          <div><span>index (Nov 17, 2026)</span><span>~540K records, ~90K embedded</span></div>
+          <div><span>decisions (Nov 11, 2026)</span><span>~1,400 records</span></div>
+        </div>
+      </TerminalFrame>
     );
   }
 
-  if (item.kind === "terminal") {
+  const [first, second] = p.images ?? [];
+  if (!first) return null;
+  if (first.width < first.height) {
     return (
-      <div className="ktw-stage-pad-terminal">
-        <TerminalFrame title={item.url ?? "history-mcp"}>
-          <div className="ktw-term-line mono">
-            <span className="ktw-term-prompt">$</span>
-            <span>search_history &quot;CLS regression vling&quot; --mode hybrid</span>
+      <figure>
+        <div className="ktw-case-panel ktw-case-phones">
+          <div className="ktw-phone-primary">
+            <PhoneFrame src={first.src} alt={first.alt} width={first.width} height={first.height} size="md" />
           </div>
-          <div className="ktw-term-stat">
-            <strong>540,000+</strong>
-            <span className="mono">INDEXED RECORDS (BM25 + VECTOR)</span>
-          </div>
-          <div className="ktw-term-rows mono">
-            <div><span>sessions</span><span>conversations + decisions</span></div>
-            <div><span>commits</span><span>git diffs + release notes</span></div>
-            <div><span>documents</span><span>notes + plans</span></div>
-          </div>
-        </TerminalFrame>
-      </div>
+          {second && (
+            <div className="ktw-phone-secondary">
+              <PhoneFrame src={second.src} alt={second.alt} width={second.width} height={second.height} size="sm" />
+            </div>
+          )}
+        </div>
+        <figcaption>Cheering and timeline screens, taken in a local environment with made-up data. Not the live service screens.</figcaption>
+      </figure>
     );
   }
-
   return (
-    <div className="ktw-stage-phones">
-      <PhoneFrame size="md" tone="dark">
-        <div className="ktw-ios-app-ui">
-          <div className="ktw-ios-status mono">
-            <span>9:41</span>
-            <span>5G</span>
-          </div>
-          <div className="ktw-ios-header">
-            <span className="ktw-ios-kicker mono">SWIFTUI / RELEASE GATE</span>
-            <strong>Hanpan</strong>
-            <p>App Store 1.0 approved</p>
-          </div>
-          <div className="ktw-ios-cards">
-            <div className="ktw-ios-card">
-              <span className="mono">SECURITY REVIEW</span>
-              <strong>13 -&gt; 0 hijacks / 20</strong>
-            </div>
-            <div className="ktw-ios-card">
-              <span className="mono">QA PIPELINE</span>
-              <strong>Build &amp; QA separated</strong>
-            </div>
-            <div className="ktw-ios-card">
-              <span className="mono">RELEASE STATUS</span>
-              <strong>Approved (Manual release)</strong>
-            </div>
-          </div>
-        </div>
-      </PhoneFrame>
-    </div>
+    <figure>
+      <a href={first.src2x ?? first.src} target="_blank" rel="noreferrer" aria-label={`${first.alt} (${enData.ui.openImage})`}>
+        <BrowserFrame
+          url={first.frame ?? "kimtaewoo.dev"}
+          src={first.src}
+          srcSet={first.src2x ? `${first.src} 1x, ${first.src2x} 2x` : undefined}
+          alt={first.alt}
+          width={first.width}
+          height={first.height}
+        />
+      </a>
+      <figcaption>{first.caption}</figcaption>
+    </figure>
+  );
+}
+
+function ExtLinks({ links }: { links: NonNullable<Project["links"]> }) {
+  return (
+    <>
+      {links.map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+      ))}
+    </>
   );
 }
 
 export default function EnPortfolio() {
-  const { site, hero, experience, projects, resume } = enData;
-  const byId = new Map(projects.map((p) => [p.id, p]));
-  const featuredIds = new Set(FEATURED_WORKS.map((f) => f.id));
-  const extraProjects = projects.filter((p) => SHOWN_IDS.has(p.id) && !featuredIds.has(p.id));
+  const { site, hero, experience, resume } = enData;
 
   const [seoulTime, setSeoulTime] = useState("");
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [showArchive, setShowArchive] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
@@ -246,8 +155,6 @@ export default function EnPortfolio() {
   const actExp = experience.tabs.find((t) => t.id === "activity");
   const awardExp = experience.tabs.find((t) => t.id === "award");
   const certExp = experience.tabs.find((t) => t.id === "cert");
-  const activeWork = FEATURED_WORKS[activeIdx] ?? FEATURED_WORKS[0];
-  const activeProject = byId.get(activeWork.id) ?? null;
 
   useEffect(() => {
     const tick = () => setSeoulTime(formatSeoulTime(new Date()));
@@ -317,13 +224,13 @@ export default function EnPortfolio() {
               <span className="sr-only">Work</span>
               <SlotText label="Work" />
             </a>
-            <a href="/lab/">
-              <span className="sr-only">Lab</span>
-              <SlotText label="Lab" />
-            </a>
             <a href="#experience">
               <span className="sr-only">Experience</span>
               <SlotText label="Experience" />
+            </a>
+            <a href="/lab/">
+              <span className="sr-only">Lab</span>
+              <SlotText label="Lab" />
             </a>
             <a href="#contact">
               <span className="sr-only">Contact</span>
@@ -352,10 +259,12 @@ export default function EnPortfolio() {
         <div className="ktw-mobile-sheet" role="dialog" aria-label="Mobile navigation">
           <nav className="ktw-mobile-nav">
             <a href="#work" onClick={() => setMenuOpen(false)}>01 / Work</a>
-            <a href="/lab/" onClick={() => setMenuOpen(false)}>02 / Interactive Lab</a>
-            <a href="#experience" onClick={() => setMenuOpen(false)}>03 / Experience</a>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>04 / Contact</a>
-            <a href="/" hrefLang="ko" onClick={() => setMenuOpen(false)}>05 / 한국어</a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>02 / Experience</a>
+            <a href="#more" onClick={() => setMenuOpen(false)}>03 / More work</a>
+            <a href="#background" onClick={() => setMenuOpen(false)}>04 / Background</a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>05 / Contact</a>
+            <a href="/lab/" onClick={() => setMenuOpen(false)}>Interactive Lab</a>
+            <a href="/" hrefLang="ko" onClick={() => setMenuOpen(false)}>한국어</a>
           </nav>
           <div className="ktw-mobile-foot mono">
             <span>Seoul, KR / {seoulTime || "GMT+9"}</span>
@@ -419,158 +328,60 @@ export default function EnPortfolio() {
           </div>
         </section>
 
-        {/* ==================== 2. SELECTED WORK (Device-Framed Split Stage) ==================== */}
+        {/* ==================== 2. CASES ==================== */}
         <section id="work" className="ktw-section ktw-wrap" aria-labelledby="ktw-work-heading">
           <div className="ktw-section-head">
             <div className="ktw-section-kicker mono">
               <span>01</span>
-              <h2 id="ktw-work-heading">SELECTED WORK</h2>
+              <h2 id="ktw-work-heading">PROBLEMS I SOLVED</h2>
             </div>
-            <p className="ktw-section-hint mono">SELECT ANY PROJECT FOR FULL CASE STUDY</p>
           </div>
 
-          <div className="ktw-work-split">
-            {/* Left Sticky Device-Framed Preview Stage */}
-            <div className="ktw-stage-col">
-              <div className="ktw-stage-sticky">
-                <button
-                  type="button"
-                  className="ktw-stage-frame"
-                  style={{ background: activeWork.surface }}
-                  onClick={() => activeProject && setOpenProject(activeProject)}
-                  aria-label={`Open ${activeWork.shortTitle} case study`}
-                >
-                  {FEATURED_WORKS.map((item, idx) => (
-                    <div
-                      key={item.id}
-                      className={`ktw-stage-slide ${idx === activeIdx ? "is-active" : ""}`}
-                      style={{ background: item.surface }}
-                      aria-hidden={idx !== activeIdx}
-                    >
-                      <WorkStageVisual item={item} isFirst={idx === 0} />
-                    </div>
-                  ))}
-                  <span className="ktw-stage-badge mono">
-                    Open case study ↗
-                  </span>
-                </button>
+          {hufscheer?.about && (
+            <div id="g-hufscheer" className="ktw-case-intro">
+              <h3>{hufscheer.name}</h3>
+              <div>
+                {hufscheer.about.map((t) => typeof t === "string" && <p key={t}><RichText text={t} /></p>)}
+                {hufscheer.links && <p className="ktw-case-links"><ExtLinks links={hufscheer.links} /></p>}
+              </div>
+            </div>
+          )}
 
-                <div className="ktw-stage-caption">
-                  <div>
-                    <span className="ktw-stage-metric mono">{activeWork.metric}</span>
-                    <p className="ktw-stage-detail">{activeWork.metricDetail}</p>
-                  </div>
-                  <div className="ktw-stage-nav">
-                    <button
-                      type="button"
-                      className="ktw-stage-step mono"
-                      aria-label="Previous project preview"
-                      onClick={() => setActiveIdx((i) => (i - 1 + FEATURED_WORKS.length) % FEATURED_WORKS.length)}
-                    >
-                      ←
-                    </button>
-                    <span className="ktw-stage-idx mono">
-                      {activeWork.index} / 0{FEATURED_WORKS.length}
-                    </span>
-                    <button
-                      type="button"
-                      className="ktw-stage-step mono"
-                      aria-label="Next project preview"
-                      onClick={() => setActiveIdx((i) => (i + 1) % FEATURED_WORKS.length)}
-                    >
-                      →
-                    </button>
+          <ol className="ktw-case-list">
+            {CASES.map((p, i) => (
+              <li key={p.id} id={`p-${p.id}`} className="ktw-case">
+                <div className="ktw-case-copy">
+                  <p className="ktw-case-meta mono">
+                    <span>{num(i + 1)}</span>
+                    <span>{p.lead?.service ?? p.org}</span>
+                    <span>{p.period}</span>
+                  </p>
+                  <h3 className="ktw-case-title">{p.lead?.title ?? p.title}</h3>
+                  <PsrList project={p} />
+                  <div className="ktw-case-links">
+                    {p.sections.length > 0 && (
+                      <button type="button" onClick={() => setOpenProject(p)}>
+                        Read the full case<span className="sr-only">: {p.title}</span>
+                      </button>
+                    )}
+                    {p.links && <ExtLinks links={p.links} />}
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Right Interactive Project Index */}
-            <div className="ktw-index-col">
-              <ul className="ktw-work-list">
-                {FEATURED_WORKS.map((item, idx) => {
-                  const proj = byId.get(item.id);
-                  if (!proj) return null;
-                  const isActive = idx === activeIdx;
-                  return (
-                    <li key={item.id} id={`p-${item.id}`} className={isActive ? "is-active" : ""}>
-                      <button
-                        type="button"
-                        className="ktw-work-row"
-                        onMouseEnter={() => setActiveIdx(idx)}
-                        onFocus={() => setActiveIdx(idx)}
-                        onClick={() => setOpenProject(proj)}
-                      >
-                        <span className="ktw-row-num mono">{item.index}</span>
-                        <span className="ktw-row-main">
-                          <span className="ktw-row-title">{item.shortTitle}</span>
-                          <span className="ktw-row-disc">{item.discipline}</span>
-                        </span>
-                        <span className="ktw-row-right">
-                          <span className="ktw-row-metric mono">{item.metric}</span>
-                          <span className="ktw-row-arrow" aria-hidden="true">↗</span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="ktw-archive-bar">
-                <button
-                  type="button"
-                  className="ktw-text-toggle"
-                  aria-expanded={showArchive}
-                  onClick={() => setShowArchive((v) => !v)}
-                >
-                  <span>{showArchive ? "Hide full archive" : `View remaining ${extraProjects.length} projects`}</span>
-                  <span className="mono">{showArchive ? "[-]" : "[+]"}</span>
-                </button>
-              </div>
-
-              {/* Remaining projects always rendered in DOM for SSR/SEO completeness */}
-              <div className={`ktw-archive ${showArchive ? "is-open" : ""}`}>
-                <ul className="ktw-archive-list">
-                  {extraProjects.map((p) => (
-                    <li key={p.id} id={`p-${p.id}`}>
-                      <button type="button" className="ktw-archive-row" onClick={() => setOpenProject(p)}>
-                        <span className="ktw-archive-title">{p.title}</span>
-                        <span className="ktw-archive-org">{p.org} ({p.period})</span>
-                        <span className="ktw-archive-stat mono">{p.stat?.value ?? p.key ?? ""}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
+                <div className="ktw-case-visual">
+                  <CaseVisual p={p} />
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* ==================== 3. LIVE LAB INVITATION BAND ==================== */}
-        <section className="ktw-lab-band" aria-label="Interactive Engineering Lab">
-          <div className="ktw-wrap ktw-lab-inner">
-            <div className="ktw-lab-copy">
-              <p className="ktw-lab-kicker mono">INTERACTIVE SANDBOX / NO SCREENSHOTS REQUIRED</p>
-              <h2>Inspect how I fix CLS, batch GraphQL, rescue AI MVPs, and virtualize 1,500 rows live.</h2>
-            </div>
-            <Magnetic strength={0.14}>
-              <a className="ktw-btn is-accent" href="/lab/">
-                <span className="sr-only">Launch Frontend Lab</span>
-                <SlotText label="Launch Frontend Lab" />
-                <span className="ktw-btn-arrow" aria-hidden="true">↗</span>
-              </a>
-            </Magnetic>
-          </div>
-        </section>
-
-        {/* ==================== 4. EXPERIENCE & BACKGROUND ==================== */}
+        {/* ==================== 3. EXPERIENCE ==================== */}
         <section id="experience" className="ktw-section ktw-wrap" aria-labelledby="ktw-exp-heading">
           <div className="ktw-section-head">
             <div className="ktw-section-kicker mono">
               <span>02</span>
-              <h2 id="ktw-exp-heading">EXPERIENCE &amp; BACKGROUND</h2>
+              <h2 id="ktw-exp-heading">EXPERIENCE</h2>
             </div>
-            <p className="ktw-section-hint mono">ENGLISH / KOREAN / PORTUGUESE</p>
           </div>
 
           {workExp && (
@@ -604,6 +415,59 @@ export default function EnPortfolio() {
               ))}
             </div>
           )}
+        </section>
+
+        {/* ==================== 4. MORE WORK ==================== */}
+        <section id="more" className="ktw-section ktw-wrap" aria-labelledby="ktw-more-heading">
+          <div className="ktw-section-head">
+            <div className="ktw-section-kicker mono">
+              <span>03</span>
+              <h2 id="ktw-more-heading">MORE WORK</h2>
+            </div>
+          </div>
+          <ol className="ktw-more-list" start={CASES.length + 1}>
+            {MORE.map((p, i) => (
+              <li key={p.id} id={`p-${p.id}`}>
+                <button type="button" className="ktw-more-row" onClick={() => setOpenProject(p)}>
+                  <span className="ktw-more-num mono">{num(CASES.length + i + 1)}</span>
+                  <span className="ktw-more-main">
+                    <span className="ktw-more-title">{p.title}</span>
+                    <span className="ktw-more-org">{p.org} ({p.period})</span>
+                  </span>
+                  <span className="ktw-more-stat">{p.metric ?? p.key ?? p.stat?.value ?? ""}</span>
+                  <span className="ktw-more-arrow" aria-hidden="true">↗</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ==================== 5. LIVE LAB INVITATION BAND ==================== */}
+        <section className="ktw-lab-band" aria-label="Interactive Engineering Lab">
+          <div className="ktw-wrap ktw-lab-inner">
+            <div className="ktw-lab-copy">
+              <p className="ktw-lab-kicker mono">INTERACTIVE SANDBOX / NO SCREENSHOTS REQUIRED</p>
+              <h2>Inspect how I fix CLS, batch GraphQL, rescue AI MVPs, and virtualize 1,500 rows live.</h2>
+            </div>
+            <Magnetic strength={0.14}>
+              <a className="ktw-btn is-accent" href="/lab/">
+                <span className="sr-only">Launch Frontend Lab</span>
+                <SlotText label="Launch Frontend Lab" />
+                <span className="ktw-btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </Magnetic>
+          </div>
+        </section>
+
+        {/* ==================== 6. BACKGROUND ==================== */}
+        <section id="background" className="ktw-section ktw-wrap" aria-labelledby="ktw-bg-heading">
+          <div className="ktw-section-head">
+            <div className="ktw-section-kicker mono">
+              <span>04</span>
+              <h2 id="ktw-bg-heading">BACKGROUND</h2>
+            </div>
+            <p className="ktw-section-hint mono">ENGLISH / KOREAN / PORTUGUESE</p>
+          </div>
 
           <div className="ktw-info-grid">
             {eduExp && (
@@ -664,12 +528,12 @@ export default function EnPortfolio() {
         </section>
       </main>
 
-      {/* ==================== 5. ARCHITECTURAL DARK FOOTER ==================== */}
+      {/* ==================== 7. ARCHITECTURAL DARK FOOTER ==================== */}
       <footer id="contact" className="ktw-footer">
         <div className="ktw-wrap ktw-footer-in">
           <div className="ktw-footer-top">
             <div>
-              <p className="ktw-footer-kicker mono">03 / CONTACT</p>
+              <p className="ktw-footer-kicker mono">05 / CONTACT</p>
               <h2 className="ktw-footer-title">
                 Have a product to ship,<br />speed up, or rescue?
               </h2>

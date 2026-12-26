@@ -472,8 +472,23 @@ ul, ol { list-style: none; }
 .dash .dash li { margin-top: 4px; }
 .dash strong, .summary strong, .psr dd strong, .detail-solution strong, .bg-summary strong { color: var(--ink); font-weight: 700; }
 
+/* ==================== CASE INTRO (service behind the first cases) ==================== */
+.case-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 10px 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 92px;
+}
+.case-intro h3 { font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; color: var(--ink); }
+.case-intro p { font-size: var(--fs-sm); line-height: 1.75; color: var(--body); }
+.case-intro p + p { margin-top: 6px; }
+.case-intro strong { color: var(--ink); font-weight: 700; }
+.case-intro .glinks { margin-top: 10px; font-size: var(--fs-xs); color: var(--sub); }
+
 /* ==================== FEATURED PROJECTS ==================== */
-.featured-list { display: flex; flex-direction: column; scroll-margin-top: 60px; }
+.featured-list { display: flex; flex-direction: column; }
 
 .service-context-slot {
   padding: 28px 0 0;
@@ -507,7 +522,7 @@ ul, ol { list-style: none; }
 .service-extra { margin-top: 8px; }
 
 .feat-card {
-  padding: clamp(32px, 4vw, 48px) 0;
+  padding: clamp(40px, 5vw, 64px) 0;
   border-bottom: 1px solid var(--rule);
   scroll-margin-top: 92px;
 }
@@ -529,8 +544,8 @@ ul, ol { list-style: none; }
 .pnum { color: var(--accent); font-weight: 600; }
 .pperiod { margin-left: auto; }
 .ptitle {
-  margin-top: 10px;
-  font-size: clamp(21px, 2vw, 26px);
+  margin-top: 12px;
+  font-size: clamp(23px, 2.3vw, 32px);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.32;
@@ -1006,6 +1021,7 @@ ul, ol { list-style: none; }
 
 @media (max-width: 980px) {
   .hero-grid,
+  .case-intro,
   .feat-grid,
   .bg-grid,
   .ko-footer-top { grid-template-columns: 1fr; }
@@ -1040,7 +1056,7 @@ ul, ol { list-style: none; }
   .hero { scroll-margin-top: 110px; }
   .section { scroll-margin-top: 132px; }
   .feat-card, .arch-item, .service-context { scroll-margin-top: 136px; }
-  .featured-list { scroll-margin-top: 104px; }
+  .case-intro { scroll-margin-top: 136px; }
   .topnav { gap: 0 8px; }
   .topnav a:not(.navlink), .theme-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
   .hero-cta, .hero-link, .num-title, .related a, .glinks a, .plinks a, .figlive, .more, .inline-toggle, .lab-strip-link, .ko-footer-links a, .ko-footer-nav a, .stage-tab {

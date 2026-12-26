@@ -1,11 +1,61 @@
 import { useEffect, useRef } from "react";
 import type { Project } from "../data";
+import { ui } from "../data.en";
 import { BrowserFrame, PhoneFrame } from "./DeviceFrame";
 import { RichText } from "./RichText";
 
 interface ProjectDrawerProps {
   project: Project | null;
   onClose: () => void;
+}
+
+export function PsrList({ project }: { project: Project }) {
+  const lines = [
+    [ui.labelProblem, project.problem],
+    [ui.labelSolution, project.solution],
+    [ui.labelReason, project.reason],
+    [ui.labelResult, project.result],
+  ].filter((l): l is [string, string] => !!l[1]);
+  if (lines.length === 0) return null;
+  return (
+    <dl className="ktw-psr">
+      {lines.map(([label, text]) => (
+        <div key={label} className={label === ui.labelResult ? "is-result" : undefined}>
+          <dt className="mono">{label}</dt>
+          <dd><RichText text={text} /></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function MeasuredBars({ bars, label = "Measured before and after" }: { bars: NonNullable<Project["bars"]>; label?: string }) {
+  return (
+    <div>
+      <p className="ktw-sub-label mono">{label}</p>
+      <div className="ktw-bars">
+        {bars.map((b) => {
+          const max = Math.max(b.before, b.after) || 1;
+          const beforePct = Math.max(4, Math.round((b.before / max) * 100));
+          const afterPct = Math.max(2, Math.round((b.after / max) * 100));
+          return (
+            <div key={b.label} className="ktw-bar-item">
+              <div className="ktw-bar-top">
+                <span>{b.label}</span>
+                <span className="mono">
+                  {b.before.toLocaleString("en-US")}{b.unit} → <strong>{b.after.toLocaleString("en-US")}{b.unit}</strong>
+                </span>
+              </div>
+              <div className="ktw-bar-tracks">
+                <span className="ktw-bar-before" style={{ width: `${beforePct}%` }} />
+                <span className="ktw-bar-after" style={{ width: `${afterPct}%` }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
@@ -56,9 +106,9 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
         </div>
 
         <div className="ktw-sheet-body">
-          <p className="ktw-sheet-org">{project.org}</p>
+          <p className="ktw-sheet-org">{project.lead ? `${project.lead.service} / ${project.title}` : project.org}</p>
           <h2 id="ktw-sheet-title" className="ktw-sheet-title">
-            {project.title}
+            {project.lead?.title ?? project.title}
           </h2>
 
           {project.stat && (
@@ -68,65 +118,16 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
             </div>
           )}
 
-          {(project.problem || project.solution || project.result) && (
-            <dl className="ktw-psr">
-              {project.problem && (
-                <div>
-                  <dt className="mono">Problem</dt>
-                  <dd><RichText text={project.problem} /></dd>
-                </div>
-              )}
-              {project.solution && (
-                <div>
-                  <dt className="mono">Solution</dt>
-                  <dd><RichText text={project.solution} /></dd>
-                </div>
-              )}
-              {project.result && (
-                <div className="is-result">
-                  <dt className="mono">Result</dt>
-                  <dd><RichText text={project.result} /></dd>
-                </div>
-              )}
-            </dl>
-          )}
+          <PsrList project={project} />
 
-          {project.bars && project.bars.length > 0 && (
-            <div className="ktw-sheet-bars">
-              <p className="ktw-sub-label mono">MEASURED BEFORE / AFTER</p>
-              <div className="ktw-bars">
-                {project.bars.map((b) => {
-                  const max = Math.max(b.before, b.after) || 1;
-                  const beforePct = Math.max(4, Math.round((b.before / max) * 100));
-                  const afterPct = Math.max(2, Math.round((b.after / max) * 100));
-                  return (
-                    <div key={b.label} className="ktw-bar-item">
-                      <div className="ktw-bar-top">
-                        <span>{b.label}</span>
-                        <span className="mono">
-                          {b.before}{b.unit} -&gt; <strong>{b.after}{b.unit}</strong>
-                        </span>
-                      </div>
-                      <div className="ktw-bar-tracks">
-                        <span className="ktw-bar-before" style={{ width: `${beforePct}%` }} />
-                        <span className="ktw-bar-after" style={{ width: `${afterPct}%` }} />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          {project.bars && project.bars.length > 0 && <MeasuredBars bars={project.bars} />}
 
           {project.images && project.images.length > 0 && (
             <div className={`ktw-sheet-images ${hasOnlyPortraitImages ? "is-phones-grid" : ""}`}>
               {project.images.map((img) => {
                 const isMobileShot = img.width < img.height;
-                const urlHint = img.src.includes("video-search")
-                  ? "vling.net/algorithm-score"
-                  : img.src.includes("channel-search")
-                    ? "vling.net/search"
-                    : "kimtaewoo.dev";
+                const urlHint =
+                  img.frame ?? (img.src.includes("channel-search") ? "vling.net/search" : "vling.net/algorithm-score");
                 return (
                   <figure key={img.src} className={isMobileShot ? "ktw-fig-phone" : "ktw-fig-desktop"}>
                     <div className="ktw-fig-stage">

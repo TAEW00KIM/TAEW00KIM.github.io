@@ -17,7 +17,7 @@ export const hero = {
   tagline: [
     "I build and run services that real users rely on.",
     "I work on Vling's frontend and US B2B lead generation automation at Buzz & Beyond, and on the live cheering server and deployments for Hufscheer, a live cheering service for university sports.",
-    "I also ship production AI workflows focused on measurement and control, from LLM output validation and hybrid MCP search to separate build and QA agent gates.",
+    "When I build AI features, I check the model's answers in code and compare before and after on the same questions.",
   ],
 };
 
@@ -152,31 +152,19 @@ const hufscheerRepo = { label: "GitHub", href: "https://github.com/hufscheer/spe
 const hufscheerWebRepo = { label: "GitHub (web)", href: "https://github.com/hufscheer/web" };
 
 const hufscheerOverview = [
-  "Hufscheer is a live cheering service for university sports. It shows scores, timelines, and lineups for on-campus soccer and basketball tournaments in real time. Users can also cheer together through cheer chat messages.",
-  "The service has been running since 2023, and I started working on its backend in February 2026.",
-  "From January to November 9, 2026 (GA), the service had **about 7,600 active users** and **about 210,000 views**, with up to **672 active users a day** during tournaments.",
-  "In quiet matches, spectators' WebSocket connections dropped every 2 minutes.",
-  [
-    "I measured that connections through Cloudflare closed after **126 seconds** while direct connections inside the server stayed open past **240 seconds**, and traced the cause to the server's STOMP heartbeat being disabled (0,0).",
-    "I turned the heartbeat on at 10 seconds and left a test that fails without the fix ([PR #753](https://github.com/hufscheer/spectator-server/pull/753)).",
-    "After the fix, a connection through Cloudflare on the dev server stayed up past **260 seconds**.",
-  ],
-  "Several schools began sharing the service, but teams and players were not tied to a school, so a manager from any school could edit them.",
-  [
-    "I first added a nullable school foreign key to teams and players so existing data was unaffected (Flyway).",
-    "Then I added a permission check to **7** update and delete APIs for teams and players that allows only managers of the same school ([PR #527](https://github.com/hufscheer/spectator-server/pull/527), [#543](https://github.com/hufscheer/spectator-server/pull/543)).",
-    "When a player is created, the manager's school is assigned automatically; for teams, the school was later set through the team's college unit instead ([PR #666](https://github.com/hufscheer/spectator-server/pull/666)).",
-  ],
+  "Hufscheer is a university sports service that shows scores, timelines and lineups for on-campus soccer and basketball tournaments in real time and lets spectators cheer together in a cheer chat. It had been running since 2023 when I joined as a backend developer in February 2026. I work on the live cheering server, deployments, and the desktop manager web for tournament organizers.",
+  "From January to November 9, 2026 (GA), it had **about 7,600 active users** and **about 210,000 views**, with up to **672 active users a day** during tournaments.",
 ];
 
 const aiOverview = [
-  "I integrate AI models and agents into products and engineering workflows while keeping quality bounded by output validation, quantitative benchmarks, and separate build and QA gates.",
-  "I design and run a hybrid MCP search server over conversations and commits.",
+  "I integrate AI models and agents into products and engineering workflows while keeping quality bounded by output validation, quantitative benchmarks, and separate build and QA roles.",
+  "I design and run a hybrid MCP search server that finds evidence in conversations and commits, and a Mac app that handles approvals and reviews for coding agents.",
 ];
 
 export const projects: Project[] = [
   {
     id: "cheer-spam",
+    lead: { service: "Hufscheer, backend", title: "7,617 identical cheer messages in under two hours" },
     images: [
       { src: "/hufscheer-cheer.png", width: 416, height: 900, alt: "Hufscheer match cheering screen", caption: "Cheering screen. Taken in a local environment with made-up data. This is not the live service screen." },
       { src: "/hufscheer-timeline.png", width: 416, height: 900, alt: "Hufscheer match timeline screen", caption: "Timeline screen. Taken in a local environment with made-up data." },
@@ -187,9 +175,10 @@ export const projects: Project[] = [
       "Floods of identical cheer chat messages could distort the team rankings, which are based on cheer counts. I layered several limits so students on a shared school network are not blocked together.",
     stat: { value: "Up to 626 / min", label: "Problem scale: peak rate of identical cheer messages on a match not yet started" },
     key: "Spam blocked, award rule rethought",
-    problem: "At 2 a.m., a match that had not started was flooded with identical cheer messages at **up to 626 per minute**, reaching **7,617** copies of the same message in under two hours. This could distort the team ranking based on cheer counts.",
-    solution: "I kept the IP limit high enough for shared school IPs so it only stops floods, and added a sliding-window limit per visitor cookie: 120 messages per 60 seconds, with the 4th identical message within 3 seconds blocked.",
-    result: "Layered limits now stop floods without blocking legitimate users behind shared school IPs. I also found that **97%** of cheer messages from the preset launch to mid-May came from the three preset buttons, mostly in that one flooded match, and proposed revisiting the award criteria.",
+    problem: "I saw the cheer count jump from the 1,000s to the 8,000s and checked the database. At 2 a.m., identical messages were arriving at **up to 626 per minute** on a match that had not started, and **7,617** piled up in under two hours. This could distort the team rankings, which are based on cheer counts.",
+    solution: "I limited each visitor cookie to 120 messages per 60 seconds and blocked the 4th identical message within 3 seconds. The PM set the thresholds. I left the IP limit high enough that it only stops floods.",
+    reason: "I first blocked by IP, but a teammate pointed out that students on the school network would be blocked together, so I switched to per-visitor limits. Production runs on one server, so I kept the records in an in-server cache (Caffeine) instead of adding Redis.",
+    result: "The layered limits do not block legitimate users behind a shared school IP. I also found that **97%** of cheer messages from the preset launch to mid-May came from the three preset buttons, mostly in that one flooded match, and proposed that the team revisit the award criteria.",
     bullets: [
       "Block at 120 requests per 60 seconds per visitor (cookie), and from the 4th identical message within 3 seconds (Caffeine)",
       "Abnormal requests that tried to inflate the cheer count (57 per minute) were all rejected by input range validation",
@@ -201,12 +190,10 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "I saw the cheer chat count jump **from the 1,000s to the 8,000s** and checked the pattern in the database.",
-          "At first I blocked by IP. A teammate pointed out that students on a school network share one IP and would be blocked together.",
-          "After discussing it with the team, we decided to issue a visitor cookie. This lets us tell individuals apart even in a service without login.",
+          "To tell individuals apart in a service without login, I discussed it with the team and we decided to issue a visitor cookie.",
           "I raised the nginx IP limit to 6,000 per minute so it only stops floods.",
-          "A fixed window lets through up to twice the limit if requests are sent right before and right after the boundary. So I implemented a sliding window that keeps request timestamps.",
-          "Production runs on one server, so I kept the window in a Caffeine local cache instead of adding Redis. It can be swapped for a Redis implementation if the service moves to multiple servers.",
+          "A fixed window lets through up to twice the limit if requests are sent right before and right after the boundary, so I implemented a sliding window that keeps request timestamps.",
+          "The cache can be swapped for a Redis implementation if the service moves to multiple servers.",
         ],
       },
       {
@@ -220,11 +207,50 @@ export const projects: Project[] = [
       {
         heading: "Limits",
         paras: [
-          "The PM set the cookie limit thresholds, and post-deploy block counts have not been measured yet.",
+          "Block counts after the change have not been measured yet.",
           "A client that does not store cookies is counted as a new visitor on every request and can avoid this limit.",
         ],
       },
     ],
+  },
+  {
+    id: "ws-heartbeat",
+    lead: { service: "Hufscheer, backend", title: "Live connections that dropped every two minutes in quiet matches" },
+    title: "WebSocket Disconnects Fixed",
+    org: "Hufscheer, backend", period: "2026.10",
+    summary: "In quiet matches, spectators' live connections (WebSocket) dropped every 2 minutes. The server's STOMP heartbeat was turned off, so I turned it on at 10 seconds.",
+    stat: { value: "126s → 260s+", label: "How long a connection through Cloudflare stayed open (the value after the fix was measured on the dev server)" },
+    facts: {
+      kicker: "How long a connection stayed open with no events",
+      rows: [
+        ["Before the fix, through Cloudflare", "dropped at 126s"],
+        ["Before the fix, direct inside the server", "over 240s"],
+        ["After the fix, through Cloudflare (dev server)", "over 260s"],
+      ],
+    },
+    key: "Connection held 126s → 260s+",
+    problem: "When a match was quiet, spectators' live connections (WebSocket) dropped every 2 minutes. They could miss cheers and scores that arrived in the 5 seconds before reconnecting.",
+    solution: "Connections through Cloudflare closed after **126 seconds**, while direct connections to the server stayed open past **240 seconds**. That difference led me to the keep-alive signal (STOMP heartbeat), which was turned off on the server. I turned it on at 10 seconds and added a test that fails on the code before the fix ([PR #753](https://github.com/hufscheer/spectator-server/pull/753)).",
+    reason: "The frontend was already asking for a signal every 10 seconds and only the server was declining to send one, so I left the frontend alone and fixed the server setting.",
+    result: "On the dev server, a connection through Cloudflare stayed open past **260 seconds**.",
+    bullets: [],
+    tags: ["Spring Boot", "WebSocket (STOMP)", "Cloudflare"],
+    links: [hufscheerRepo],
+    sections: [],
+  },
+  {
+    id: "school-auth",
+    title: "Per-School Manager Permissions",
+    org: "Hufscheer, backend", period: "2026.04 ~ 2026.05",
+    summary: "Teams and players were not tied to a school, so a manager from any school could edit them. I added the school and put a permission check on 7 update and delete APIs.",
+    key: "Permission checks on 7 update and delete APIs",
+    problem: "Several schools began sharing one service, but teams and players were not tied to a school, so a manager from any school could edit them.",
+    solution: "I first added a nullable school foreign key to teams and players so existing data was unaffected (Flyway), then added the permission check ([PR #527](https://github.com/hufscheer/spectator-server/pull/527), [#543](https://github.com/hufscheer/spectator-server/pull/543)). A new player gets the manager's school automatically; a team's school was later set through its college unit ([PR #666](https://github.com/hufscheer/spectator-server/pull/666)).",
+    result: "Only managers of the same school can use the **7** update and delete APIs for teams and players.",
+    bullets: [],
+    tags: ["Spring Boot", "JPA", "MySQL", "Flyway"],
+    links: [hufscheerRepo],
+    sections: [],
   },
   {
     id: "llm-masking",
@@ -234,9 +260,9 @@ export const projects: Project[] = [
       "The LLM that masks profanity sometimes returned an explanation instead of the masked sentence, and that explanation appeared on screen. I blocked this with an output check in code, and added steps that reduce LLM calls.",
     stat: { value: "0.5s / $0.18", label: "Median latency and cost per 1K requests for gemma-4-31b selected from 9 candidates" },
     key: "Output checks block leaked explanations",
-    problem: "The LLM that masks profanity returned an explanation instead of the masked sentence, and it went straight to the screen.",
-    solution: "Added an output validation layer in code on top of a teammate's LLM masking feature so abnormal outputs fall back to the original text, plus a static pre-filter and 5-minute cache in front of the LLM.",
-    result: "Responses containing leaked explanations are blocked at the output validation stage. After comparing 9 candidate models across 22 test sentences (2 runs each), switched to gemma-4-31b (88.6% → 100% on the selection set, **0.5s** median latency, **$0.18** per 1K requests).",
+    problem: "The LLM that masks profanity returned an explanation instead of the masked sentence, and the explanation went straight to the screen.",
+    solution: "I added an output check in code to a teammate's LLM masking feature so abnormal responses fall back to the original text, and put a static filter and a 5-minute cache in front of the LLM.",
+    result: "Responses that contain an explanation are blocked at the output check. I compared 9 candidate models on 22 test sentences (2 runs each) and switched to gemma-4-31b (88.6% → 100% on those sentences, **0.5s** median latency, **$0.18** per 1K requests).",
     bullets: [
       "Put a static filter and a result cache in front of the LLM to cut calls",
       "Split the provider behind an interface, so Gemini and OpenRouter can be switched by configuration alone",
@@ -248,24 +274,22 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "The hardest part was that model responses varied in format even for the same input.",
           "A regex profanity dictionary is fast and cheap but often masks normal sentences. So I left the judgment to the LLM and set the principle to not mask when in doubt.",
-          "Rather than leaving this principle only in the prompt, I enforced it in code at the output stage: when a check fails, the original text is used as is.",
+          "I enforced this principle in code at the output stage: when a check fails, the original text is used as is.",
           ["Responses are rejected if they grew abnormally long, include the model's explanation, change the sentence without a mask marker, or drop the consonant-only cheers of the original."],
         ],
       },
       {
         heading: "Measurements",
         paras: [
-          "The model I chose, gemma-4-31b, scored 100% on the 22 selection sentences, with a median response time of **0.5 seconds** and a cost of **$0.18 per 1,000 requests**.",
-          "Some reasoning models returned empty responses in other features, and some had high pass rates but produced broken output. So I chose the model by reading the outputs directly rather than relying only on pass rates.",
+          "Some models had high pass rates but produced broken output, so I read the outputs directly before choosing.",
         ],
       },
       {
         heading: "Limits",
         paras: [
           "The 88.6% → 100% score was measured on the same 22 sentences used for model selection, so it is not treated as production accuracy.",
-          "Call reduction from the static filter and cache and live calls to the new model in production have not been measured yet. Enforcing JSON responses also remains follow-up work.",
+          "Call reduction from the static filter and cache and live calls to the new model in production have not been measured yet.",
         ],
       },
     ],
@@ -287,7 +311,7 @@ export const projects: Project[] = [
       "Kept only the documentation tests in the deploy job instead of a duplicate full test run, **510s → 132s**",
       "Blue/Green deployment that swaps the nginx upstream after a health check (WebSocket reconnects after 5 seconds)",
     ],
-    tags: ["GitHub Actions", "MySQL", "nginx", "Docker", "Prometheus"],
+    tags: ["GitHub Actions", "AWS", "Docker", "nginx", "MySQL", "Prometheus"],
     links: [hufscheerRepo],
     sections: [
       {
@@ -310,7 +334,7 @@ export const projects: Project[] = [
     id: "manager-desktop",
     title: "Desktop Manager Web for Tournament Organizers",
     org: "Hufscheer, frontend", period: "2026.08 ~ 2026.11",
-    summary: "The manager screens were available only on mobile, so tournament organizers had no desktop interface. I built 19 desktop manager screens and shipped them to production; in production logs from 11/02 to 11/26, 97.3% of match records came from these screens. When two devices recorded the same match, neither saw the other's records; I fixed this by subscribing to the server's STOMP notifications.",
+    summary: "The manager screens were available only on mobile, so tournament organizers had no desktop interface. I built 19 desktop manager screens and shipped them to production; in production logs from 11/02 to 11/26, 97.3% of match records came from these screens.",
     stat: { value: "97.3% of match records", label: "share of the 2,149 match records in production logs (11/02 ~ 11/26) sent from the desktop screens" },
     key: "97.3% of production match records from desktop",
     problem: "The manager screens were mobile only, so organizers had no PC screen for registering tournaments and matches or entering records.",
@@ -329,42 +353,27 @@ export const projects: Project[] = [
         paras: [
           "I counted every nginx log line on the production API server from November 2 to 26, split by Referer path (/desktop).",
           [
-            "Of 2,900 manager write requests, **2,775 (95.7%)** came from the desktop screens, as did **2,092 (97.3%)** of 2,149 in-match records; phones sent 0 writes apart from logins.",
+            "Of 2,900 manager write requests, **2,775 (95.7%)** came from the desktop screens, as did **2,092 (97.3%)** of 2,149 in-match records.",
             "Records came in for **40 matches** across 3 tournaments. The desktop share of match records was **100%** for the 14 Gohwang Games basketball matches, **96.9%** for its 19 soccer matches, and 66.1% for the 7 Samgeonmul soccer matches.",
-            "Desktop match records had **0** server errors (5xx) and 15 failed requests (4xx, 0.7%).",
           ],
         ],
       },
       {
         heading: "Decisions and reasoning",
         paras: [
-          "The school-wide match list was incomplete when fetched as a single page, so it now follows the cursor through all pages.",
-          "At first I split the API layer into a shared package with a separate app.",
-          "A review pointed out that a separate app and package hurt maintainability and cohesion, so I merged it into the /desktop route of the mobile manager app ([PR #612](https://github.com/hufscheer/web/pull/612)).",
-          "I split the root layout into mobile and desktop route groups so the two screens' CSS would not mix.",
-          "After the merge I compared **26 mobile screens** at 375px with the previous version, checking element position, size, font, and color, and found no changes.",
-          "Substitutions, record deletions, and position changes did not refetch the playing lineup, so a substituted player stayed on the record sheet.",
-          ["I made write operations invalidate the keys of the lists they affect."],
-          "While applying PM feedback I also fixed **5 bugs**, such as a date input that did not change the start time.",
-        ],
-      },
-      {
-        heading: "Defects found in production logs",
-        paras: [
-          "On 11/23 two devices recorded two basketball matches at the same time, but the match console fetched server data only on entry, so neither saw the other's records. In each match, one of the two devices reloaded that screen (51 and 43 times).",
+          "I started with a separate app, but a review pointed out that this hurt maintainability and cohesion, so I merged it into the /desktop route of the mobile manager app ([PR #612](https://github.com/hufscheer/web/pull/612)). After the merge I compared **26 mobile screens** with the previous version and found no changes.",
+          "On 11/23 two devices recorded two basketball matches at the same time, but the match console fetched server data only on entry, so neither saw the other's records. In the production logs, one device in each match had reloaded that screen 51 and 43 times.",
           [
             "I first fixed it with 5-second polling, then switched to subscribing to server STOMP notifications because polling sent too many requests. In local measurements against polling, another device's record appeared in **0.9 s** instead of 3.9 ~ 4.8 s, and the viewing console's requests per 60 s fell from 72 to **18** ([PR #648](https://github.com/hufscheer/web/pull/648)).",
-            "Once another device's substitution arrived, the selected player could silently change and a score could be credited to the wrong player; I reproduced this locally and blocked the save before release ([PR #645](https://github.com/hufscheer/web/pull/645), [#646](https://github.com/hufscheer/web/pull/646)).",
-            "After the production release ([PR #647](https://github.com/hufscheer/web/pull/647)), production logs showed one match console connection that I opened staying open for 1,241 s and reconnecting 4 s after it dropped.",
+            "Once another device's substitution arrived, the selected player could change and a score could be credited to the wrong player; I reproduced this locally and blocked the save before release ([PR #645](https://github.com/hufscheer/web/pull/645), [#646](https://github.com/hufscheer/web/pull/646)).",
           ],
-          "Basketball fouls were counted by player name, so fouls of two same-named players on one team were combined. They are now counted by lineup id ([PR #642](https://github.com/hufscheer/web/pull/642)).",
         ],
       },
       {
         heading: "Limits",
         paras: [
           "Usage shares cover only 11/02 onward, where logs remain. Match records from Mac Safari (about 19%) may have come from iPads, and logs before 11/16 lack real IPs, so I could not count users.",
-          "Record latency was measured locally; in production I confirmed only that the connection stays open and reconnects. A teammate opened the first PR that brought it into the production branch.",
+          "Record latency was measured locally; in production I confirmed only that one connection I opened stays open and reconnects. A teammate opened the first PR that brought it into the production branch.",
         ],
       },
     ],
@@ -390,9 +399,8 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "The post table also had no latitude and longitude index.",
           "The map does not need individual posts. It needs the number of friends' posts in a cell and the latest thumbnail.",
-          "In case the new query was wrong, I made it switchable with the old query through a configuration flag. If the new query throws an exception, it falls back to the old query.",
+          "In case the new query was wrong, it falls back to the old query on an exception, and a configuration flag can switch it too.",
           "If the same user posted to the same cell almost at the same time, two aggregate rows could be created or a count could be lost.",
           ["I added a unique constraint and took a pessimistic row lock for updates. If concurrent attempts to create the first row hit the constraint, the operation retries."],
           "I fixed N+1 queries with JPA's @BatchSize and JOIN FETCH.",
@@ -484,6 +492,7 @@ export const projects: Project[] = [
   },
   {
     id: "vling-perf",
+    lead: { service: "Buzz & Beyond (Vling), frontend internship", title: "A search page that jumped around while loading" },
     metric: "CLS 0.246 → 0.003",
     title: "Vling Search Page Performance Measurement and Improvement",
     org: "Buzz & Beyond internship", period: "2026.08 ~ 2026.09",
@@ -496,8 +505,9 @@ export const projects: Project[] = [
       { label: "Candidates for one two-word query", before: 1330, after: 22, unit: "K" },
     ],
     key: "CLS 0.246 → 0.003, 2 requests per 10 cards via GraphQL aliases (sandbox)",
-    problem: "Only the search screen shifted heavily while loading (CLS 0.246), and changing the sort froze on old results for over 2 seconds. Channel search also fired 10 to 20 per-card video requests per scroll, triggering WAF captchas in production.",
-    solution: "Keyed skeleton slots to absolute grid indices, moved sort updates to shallow routing to skip redundant server round trips, and batched per-card video queries with standard GraphQL aliases instead of a custom proxy field.",
+    problem: "Vling is a search service for YouTube channel and video data. Measuring page by page, I found that only the search page shifted heavily while loading (CLS 0.246, against 0.002 on the home page), and changing the sort left old results on screen for over 2 seconds. Channel search also sent 10 to 20 requests per scroll, which looked automated and triggered captchas.",
+    solution: "I keyed the loading slots to their grid position so they are not pushed back as cards fill in, and removed an unnecessary server round trip on every sort change. Video lookups that went out once per card are now grouped into one request with GraphQL aliases.",
+    reason: "I built a dedicated batch API first, but it relied on fields that exist only in the proxy, so I reverted it and chose a standard GraphQL feature.",
     result: "CLS **0.246 → 0.003**, skeleton after sort **2,194ms → 40ms**, channel search requests **2 per 10 cards**, and 'vlog' search **8.6s → 2.4s** (6-month default period), all measured in a sandbox.",
     bullets: [
       "Search page CLS **0.246 → 0.003** (changed the skeleton key to the grid slot number)",
@@ -509,12 +519,8 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "Channel search (vling.net/search) fetched videos per card, firing 10 to 20 requests per scroll and triggering WAF captchas in production.",
-          [
-            "I reverted an initial custom batch API to avoid relying on proxy-only fields.",
-            "Instead, I grouped queries using standard GraphQL aliases and updated the proxy, cutting test-server traffic to **2 requests per 10 cards** (verified 18/18 videos for filter parity).",
-          ],
-          "The home page had a CLS of 0.002, while the search page had 0.246. The cause of the CLS was that the skeleton key was the array index.",
+          "Channel search video requests are grouped with standard GraphQL aliases, with the proxy adjusted to match, cutting them to **2 per 10 cards** on the test server (18/18 videos compared, no filter lost).",
+          "The page shifted because the skeleton key was the array index.",
           [
             "Each time a card was finalized, the remaining skeletons shifted to later slots.",
             "When several cards were finalized at once, the skeletons moved together, so a single shift exceeded 0.1.",
@@ -551,17 +557,19 @@ export const projects: Project[] = [
   },
   {
     id: "history-mcp",
+    lead: { service: "History, personal project", title: "Decisions that could not be found again after 30 days" },
     metric: "Answer in top 10: 25 → 29 of 35 questions",
     title: "History: Personal Work Record Pipeline",
     org: "Personal", period: "2026.10 ~ present",
     summary:
       "By default, Claude Code deletes conversations older than 30 days, so I could not find past decisions and their reasons. I built a pipeline that indexes conversations, commits and documents automatically at every work session and extracts each day's decisions and their reasons.",
-    stat: { value: "25 → 29", label: "of 35 questions with the answer in the top 10 (~540K full-text records, ~90K embedded)" },
+    stat: { value: "25 → 29", label: "of 35 questions with the answer in the top 10" },
     featured: true,
     key: "Answer in top 10: 25 → 29 of 35",
     problem: "By default, Claude Code deletes conversations after 30 days, so past decisions and their reasons could not be found again.",
-    solution: "Conversations, commits and documents are collected and indexed automatically when a work session starts or ends, and each day's decisions and reasons are extracted with their source records and served through a search server (MCP) that combines keyword and semantic search.",
-    result: "As of November 17, 2026, the full-text index held **about 540,000 records** (about 90,000 of them embedded), and there were **about 1,400 decision records** as of November 11. To reduce documents losing out to conversation messages on reworded questions, I added a channel that pulls document candidates separately: questions with the answer in the top 10 went **from 25 to 29 of 35**, and from 6 to 9 of 20 questions written after the design.",
+    solution: "Conversations, commits and documents are collected and indexed automatically, and each day's decisions and reasons are extracted with their source records and served through a search server (MCP). On reworded questions, documents were buried under tens of thousands of conversation messages, so I added a step that searches documents separately and merges them in.",
+    reason: "I also tried a larger embedding model. It answered more document questions correctly, but queries were about 4 times slower and the model was much larger, so I left it out.",
+    result: "Questions with the answer in the top 10 went **from 25 to 29 of 35**, and from 6 to 9 of 20 questions written after the design.",
     bullets: [
       "Indexes conversations, commits and documents automatically at every work session (as of November 17, 2026, **about 540,000** in full-text search, about 90,000 of them embedded) and extracts each day's decisions and reasons",
       "Serves **about 1,400 decision records** (as of November 11) through an MCP search server",
@@ -572,40 +580,77 @@ export const projects: Project[] = [
       {
         heading: "Decisions and reasoning",
         paras: [
-          "I solved the clustered similarity scores by taking the top 100 results by cosine similarity, then re-ranking them with a bonus for documents.",
-          "I also tried weight tuning and excluding short chunks, which had no effect. A larger embedding model answered more document questions correctly, but queries were about 4 times slower and the model was much larger, so I did not include it.",
-          "I measured the rate at which the answer is in the top 10, saved the baseline, and run the same benchmark every time I change search.",
-          "In November, decision records and documents were still losing out to conversation messages on reworded questions. So I added a channel that pulls semantic search candidates from documents only and merges them in.",
+          "I also tried weight tuning and excluding short chunks, which had no effect.",
+          "I saved the rate at which the answer is in the top 10 as a baseline, and run the same benchmark every time I change search.",
         ],
       },
       {
         heading: "Measurements",
         paras: [
-          "Even after adding semantic search, reworded questions only went from 0.333 to 0.417, which is 1 more out of 12.",
-          ["Looking at the cause, the embedding cosine similarities clustered at 0.86 to 0.91. So tens of thousands of conversation messages were pushing out the decision records and documents that should have been found."],
-          "In October, on 43 questions, the share with the answer in the top 10 went from 0.74 to 0.84, mostly because of the 2-character index; semantic search alone moved it from 0.81 to 0.84.",
-          [
-            "After adding the bonus, reworded questions went from 0.42 to 0.75 and the overall figure became 0.93.",
-            "Other categories did not drop, and response time stayed at a p50 of 27ms.",
-          ],
-          "The November document channel was measured on a separate set of 35 questions and on 20 reworded questions written after the channel was designed.",
+          "I measured on 35 questions written separately in November and on 20 reworded questions written after the document channel was designed.",
           [
             "On the same day and database, questions with the answer in the top 10 went **from 25 to 29 of 35** and MRR from 0.677 to 0.709 (same values in 2 runs).",
-            "Among 30 reworded questions (10 of the 35 plus the 20 new ones), found answers went **from 8 to 13**; on the 20 new ones alone, from 6 to 9.",
+            "Among 30 reworded questions (10 of the 35 plus the 20 new ones), found answers went **from 8 to 13**.",
             "The starting 25 already includes the 2-character index and semantic search, and response time stayed close to the baseline.",
           ],
+          "As of November 17, 2026 the index held about 540,000 records, about 90,000 of them embedded. There were about 1,400 decision records as of November 11.",
         ],
       },
       {
         heading: "Limits",
         paras: [
-          "The October figures (0.84, 0.93) were tuned and evaluated on the same 43 questions and may be overfitted, so in November I measured on separately written questions. The 10 reworded questions among the 35 were looked at while designing the channel, so they are not fully held out.",
-          "The evaluation questions were written by an agent. On reworded questions the results fell 1 to 3 short of the targets set in advance (9 against a target of 10 on the 20 new questions). The 20 new questions were also written by an agent that had read the design, so they are not fully held out.",
-          "I run the benchmark by hand when I change search; it fails if results drop below the baseline. It is not wired into CI or deploy.",
+          "The evaluation questions were written by an agent. I looked at the rankings of the 10 reworded questions among the 35 while designing the channel, and the 20 new ones were written by an agent that had read the design document, so none of them are fully independent of the design.",
+          "On reworded questions the results fell 1 to 3 short of the targets set in advance (9 against a target of 10 on the 20 new questions).",
+          "I run the benchmark by hand when I change search. It is not wired into CI or deploy.",
         ],
       },
     ],
   },
+  {
+    id: "bridge",
+    lead: { service: "Bridge, personal project", title: "Agents that could press Allow on the user's behalf" },
+    images: [
+      { src: "/bridge-desktop.webp", width: 1440, height: 900, frame: "Bridge", alt: "Bridge Mac app conversation screen", caption: "One session hands work to two others and gets their reports. Taken with sample data." },
+    ],
+    title: "Bridge: One Mac App for Coding Agents",
+    org: "Personal, Mac app and server", period: "2026.12 ~ present",
+    summary:
+      "A Mac app for using Claude Code, Codex and Antigravity in one window. So that an agent cannot press Allow for the user, it tells whether a request came from the user's window or from a program an agent started.",
+    visual: true,
+    key: "Source and notarized Mac app released",
+    problem: "Coding agents ask the user before running a command that needs permission. When three agents (Claude Code, Codex and Antigravity) share one local server, programs those agents run can reach the server too, so an agent misled by instructions hidden in a web page could **answer Allow in the user's place**.",
+    solution: "Bridge asks macOS which program is connecting and what started it, and tells the user's window apart from a program an agent started. In the Mac app, only the Bridge window and registered devices can allow commands or change settings.",
+    reason: "A program can change its own process name, so Bridge does not trust the name and judges by the actual executable path reported by the operating system.",
+    result: "In a security check before release, I found and closed a path where a program that disguised its process name as the installed app passed as the user. The source (MIT) and a Mac app notarized by Apple are public on GitHub.",
+    bullets: [],
+    tags: ["TypeScript", "React", "Node.js", "Electron", "SQLite", "MCP", "Swift", "SwiftUI"],
+    links: [
+      { label: "GitHub", href: "https://github.com/TAEW00KIM/bridge" },
+      { label: "Download for Mac", href: "https://github.com/TAEW00KIM/bridge/releases/latest" },
+    ],
+    sections: [
+      {
+        heading: "Decisions and reasoning",
+        paras: [
+          "If the executable path cannot be read, the program is not treated as the installed app.",
+          [
+            "If the app quits and only the server remains, another program can later receive the process ID the app had used. The check used to compare only that ID; it now also confirms that the process is still the parent that started the server.",
+            "A test that imitates this situation fails on the code before the fix.",
+          ],
+          "Resuming work that stopped because of an app restart or a lost connection can run the same command twice. Bridge records when each tool starts and ends, and if the work was cut off during a command that may have changed something, it asks the user instead of resuming on its own.",
+          "So that the agent that wrote the code does not approve its own result, there is a mode where a separate agent reads the changes and decides whether they pass or need fixes.",
+        ],
+      },
+      {
+        heading: "Limits",
+        paras: [
+          "I am the only confirmed user.",
+          "It cannot stop an agent that has been allowed every command from editing Bridge's files on disk or from opening and controlling another installed app.",
+        ],
+      },
+    ],
+  },
+  // hanpan and agent-env are left out of projectGroups below; add their ids there to show them again.
   {
     id: "hanpan",
     title: "Hanpan: Game Alert iOS App",
@@ -705,15 +750,16 @@ export const resume = {
 
 export const highlights: Highlight[] = [
   { value: "~210K views", label: "Hufscheer page views, 2026.01 to 11.09, with about 7,600 active users (GA)", href: "#g-hufscheer", linkText: "Hufscheer, live cheering for university sports" },
-  { value: "CLS 0.246 → 0.003", label: "Fixed search layout shift and cut sort skeleton delay from 2,194ms to 40ms (sandbox)", href: "#p-vling-perf", linkText: "Vling search performance" },
-  { value: "~540K records", label: "Personal work-record MCP hybrid search index; top-10 answer hits 25 → 29 of 35", href: "#p-history-mcp", linkText: "History: Personal Work Record Pipeline" },
+  { value: "CLS 0.246 → 0.003", label: "Fixed search layout shift and cut sort skeleton delay from 2,194ms to 40ms (sandbox)", href: "#p-vling-perf", linkText: "A search page that jumped around while loading" },
+  { value: "~540K records", label: "Personal work-record MCP hybrid search index; top-10 answer hits 25 → 29 of 35", href: "#p-history-mcp", linkText: "Decisions that could not be found again" },
 ];
 
 export const projectGroups: ProjectGroup[] = [
-  { id: "hufscheer", name: "Hufscheer", note: "live cheering service for university sports, backend and manager web", about: hufscheerOverview, links: [{ label: "Server on GitHub", href: "https://github.com/hufscheer/spectator-server" }, { label: "Web on GitHub", href: "https://github.com/hufscheer/web" }], ids: ["cheer-spam", "llm-masking", "ci-deploy", "manager-desktop"] },
+  { id: "hufscheer", name: "Hufscheer", note: "live cheering service for university sports, backend and manager web", about: hufscheerOverview, links: [{ label: "Server on GitHub", href: "https://github.com/hufscheer/spectator-server" }, { label: "Web on GitHub", href: "https://github.com/hufscheer/web" }], ids: ["ws-heartbeat", "cheer-spam", "ci-deploy", "manager-desktop", "llm-masking", "school-auth"] },
   { name: "Vling", note: "Buzz & Beyond internship, frontend", ids: ["vling-search", "vling-perf"] },
-  { id: "ai-personal", name: "AI Systems & Personal Projects", note: "LLM guardrails, MCP search, and AI agent QA workflows", about: aiOverview, ids: ["history-mcp"] },
-  { name: "Backend Side Projects", ids: ["loci", "pinta"], showOrg: true },
+  { id: "ai-personal", name: "AI Systems & Personal Projects", note: "work-record search server and a Mac app for coding agents", about: aiOverview, ids: ["history-mcp", "bridge"] },
+  // pinta is left out of the screen; add its id to show it again.
+  { name: "Backend Side Projects", ids: ["loci"], showOrg: true },
 ];
 
 export const ui = {
@@ -723,6 +769,7 @@ export const ui = {
   glanceTitle: "At a glance",
   labelProblem: "Problem",
   labelSolution: "Solution",
+  labelReason: "Why",
   labelResult: "Result",
   liveLink: "See the live page",
   more: "Read more",
