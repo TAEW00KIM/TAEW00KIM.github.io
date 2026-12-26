@@ -36,11 +36,8 @@
   background: #d5d2ca;
   transition: background 0.22s;
 }
-.ktw-stage-frame:hover .ktw-browser-dots i:nth-child(1),
 .ktw-device-browser:hover .ktw-browser-dots i:nth-child(1) { background: #ee6a5f; }
-.ktw-stage-frame:hover .ktw-browser-dots i:nth-child(2),
 .ktw-device-browser:hover .ktw-browser-dots i:nth-child(2) { background: #f4bf4f; }
-.ktw-stage-frame:hover .ktw-browser-dots i:nth-child(3),
 .ktw-device-browser:hover .ktw-browser-dots i:nth-child(3) { background: #61c554; }
 .ktw-browser-dots.is-dark i { background: rgba(255, 255, 255, 0.22); }
 .ktw-browser-url {

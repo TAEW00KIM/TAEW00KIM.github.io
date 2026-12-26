@@ -58,11 +58,11 @@ function EntryRow({ it, compactRelated }: { it: ExpItem; compactRelated: boolean
               <div className="related">
                 <p className="rel-label">{ui.relatedProjects}</p>
                 <ul>
-                  {it.related.map((rid) => (
+                  {[...it.related].sort((a, b) => numOf(a) - numOf(b)).map((rid) => (
                     <li key={rid}>
                       <a href={`#p-${rid}`}>
                         <span className="mono">{String(numOf(rid)).padStart(2, "0")}</span>
-                        <span>{byId.get(rid)?.title ?? rid}</span>
+                        <span>{byId.get(rid)?.lead?.title ?? byId.get(rid)?.title ?? rid}</span>
                       </a>
                     </li>
                   ))}

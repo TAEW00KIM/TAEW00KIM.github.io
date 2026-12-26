@@ -9,7 +9,7 @@ import path from "node:path";
 
 const ORIGIN = "https://kimtaewoo.dev";
 const LAB_URL = `${ORIGIN}/lab/`;
-const { render, renderLab, datasets, labData } = await import(pathToFileURL(path.resolve("dist-server/entry-server.js")).href);
+const { render, renderLab, datasets, featuredIds, labData } = await import(pathToFileURL(path.resolve("dist-server/entry-server.js")).href);
 
 const today = new Date().toISOString().slice(0, 10);
 let lastmod = today;
@@ -41,9 +41,11 @@ const ogImageUrl = (filename) => {
   return `${ORIGIN}/${filename}?v=${hash}`;
 };
 
+// Same order as the page: featured cases first, then the rest in group order.
 function projectsInOrder(d) {
   const byId = new Map(d.projects.map((p) => [p.id, p]));
-  return d.projectGroups.flatMap((g) => g.ids.filter((id) => byId.has(id)).map((id) => byId.get(id)));
+  const shown = d.projectGroups.flatMap((g) => g.ids).filter((id) => byId.has(id));
+  return [...featuredIds.filter((id) => shown.includes(id)), ...shown.filter((id) => !featuredIds.includes(id))].map((id) => byId.get(id));
 }
 // Data strings mark emphasis with **...** and links with [text](url) for the page; JSON-LD, llms.txt and meta get plain text.
 const plain = (s) => s.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
