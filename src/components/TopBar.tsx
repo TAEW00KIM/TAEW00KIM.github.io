@@ -6,8 +6,9 @@ export default function TopBar() {
   const { experience, resume, site, ui } = useData();
   const label = (id: string) => experience.tabs.find((t) => t.id === id)?.label;
   const links: [string, string][] = [
+    ["projects", "사례"],
     ["work", label("work") ?? "경력"],
-    ["projects", ui.projectsTitle],
+    ["more", "그 밖의 작업"],
     ["background", "학력과 활동"],
     ["skills", resume.title],
   ];

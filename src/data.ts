@@ -178,6 +178,8 @@ export type Project = {
   // 묶음에서 대표 프로젝트로 첫 줄 전체 폭을 쓸 때 true
   featured?: boolean;
   visual?: boolean;
+  // 문제 해결 사례로 크게 보일 때 쓰는 서비스 설명과 제목
+  lead?: { service: string; title: string };
   // 측정값 몇 줄을 그림 자리에 표로 보여 줄 때
   facts?: { kicker: string; rows: [string, string][] };
   bars?: { label: string; before: number; after: number; unit: string }[];
@@ -198,18 +200,6 @@ const hufscheerOverview = [
   "Hufscheer는 교내 축구와 농구 대회의 점수, 타임라인, 라인업을 실시간으로 보여 주는 대학 스포츠 라이브 응원 서비스입니다. 응원톡으로 함께 응원할 수도 있습니다.",
   "2023년부터 운영되던 서비스에 2026년 2월 백엔드로 합류했습니다.",
   "2026년 1월부터 11월 9일까지 GA 기준 활성 사용자는 **약 7,600명**, **조회는 약 21만**이고, 대회 기간에는 하루 최대 **672명**이 찾았습니다.",
-  "조용한 경기에서 관객 WebSocket이 2분마다 끊겼습니다.",
-  [
-    "Cloudflare를 거친 연결은 **126초** 만에 끊겼고, 서버 안에서 직접 붙은 연결은 **240초** 넘게 유지됐습니다. 이 차이를 실측해, 서버 STOMP 하트비트가 꺼져 있던 것(0,0)을 원인으로 찾았습니다.",
-    "하트비트를 10초로 켜고, 수정 전 코드에서는 실패하는 테스트를 추가했습니다([PR #753](https://github.com/hufscheer/spectator-server/pull/753)).",
-    "수정 뒤에는 개발 서버에서 Cloudflare를 거친 연결이 **260초** 넘게 유지되는 것을 확인했습니다.",
-  ],
-  "여러 학교가 한 서비스를 함께 쓰게 됐는데 팀과 선수에는 소속 학교 정보가 없어, 어느 학교 매니저든 수정할 수 있었습니다.",
-  [
-    "기존 데이터에 영향이 없도록 팀과 선수에 nullable 학교 FK를 먼저 넣었습니다(Flyway).",
-    "이어서 팀과 선수의 수정과 삭제 API **7개**에 같은 학교 매니저만 허용하는 권한 검증을 붙였습니다([PR #527](https://github.com/hufscheer/spectator-server/pull/527), [#543](https://github.com/hufscheer/spectator-server/pull/543)).",
-    "선수를 만들 때는 매니저의 학교가 자동으로 지정되고, 팀의 학교는 이후 단과대를 거쳐 정해지도록 했습니다([PR #666](https://github.com/hufscheer/spectator-server/pull/666)).",
-  ],
 ];
 
 const aiOverview = [
@@ -220,6 +210,7 @@ const aiOverview = [
 export const projects: Project[] = [
   {
     id: "cheer-spam",
+    lead: { service: "훕치치, 대학 스포츠 응원 서비스", title: "두 시간도 안 돼 7,617건이 쌓인 응원톡 도배" },
     images: [
       { src: "/hufscheer-cheer.png", width: 416, height: 900, alt: "Hufscheer 경기 응원 화면", caption: "응원 화면. 로컬 환경에서 가짜 데이터로 찍은 화면입니다. 실제 서비스 화면이 아닙니다." },
       { src: "/hufscheer-timeline.png", width: 416, height: 900, alt: "Hufscheer 경기 타임라인 화면", caption: "타임라인 화면. 로컬 환경에서 가짜 데이터로 찍은 화면입니다." },
@@ -271,7 +262,8 @@ export const projects: Project[] = [
   },
   {
     id: "ws-heartbeat",
-    title: "조용한 경기에서 끊기던 WebSocket",
+    lead: { service: "훕치치, 대학 스포츠 응원 서비스", title: "조용한 경기마다 2분 만에 끊기던 실시간 연결" },
+    title: "WebSocket 끊김 해결",
     org: "Hufscheer, 백엔드", period: "2026.10",
     summary: "조용한 경기에서 관객 WebSocket이 2분마다 끊겼습니다. 서버 STOMP 하트비트가 꺼져 있던 것이 원인이어서 10초로 켰습니다.",
     stat: { value: "126초 → 260초 이상", label: "Cloudflare를 거친 연결이 유지된 시간(고친 뒤 값은 개발 서버에서 측정)" },
@@ -283,7 +275,7 @@ export const projects: Project[] = [
         ["고친 뒤, Cloudflare를 거친 연결(개발 서버)", "260초 이상"],
       ],
     },
-    key: "126초 → 260초 이상",
+    key: "연결 유지 126초 → 260초 이상",
     problem: "조용한 경기에서 관객 WebSocket이 2분마다 끊겼습니다.",
     solution: "Cloudflare를 거친 연결은 **126초** 만에 끊기고 서버 안에서 직접 붙은 연결은 **240초** 넘게 유지되는 차이를 측정해, 서버 STOMP 하트비트가 꺼져 있던 것(0,0)을 원인으로 찾았습니다. 하트비트를 10초로 켜고, 수정 전 코드에서는 실패하는 테스트를 추가했습니다([PR #753](https://github.com/hufscheer/spectator-server/pull/753)).",
     result: "개발 서버에서 Cloudflare를 거친 연결이 **260초** 넘게 유지되는 것을 확인했습니다.",
@@ -564,6 +556,7 @@ export const projects: Project[] = [
   },
   {
     id: "vling-perf",
+    lead: { service: "버즈앤비 Vling, 유튜브 데이터 SaaS", title: "로딩할 때마다 흔들리던 검색 화면" },
     metric: "CLS 0.246 → 0.003",
     title: "Vling 검색 화면 성능 측정과 개선",
     org: "버즈앤비 현장실습", period: "2026.08 ~ 2026.09",
@@ -631,6 +624,7 @@ export const projects: Project[] = [
   },
   {
     id: "history-mcp",
+    lead: { service: "History, 직접 쓰는 작업 기록 검색 서버", title: "30일이 지나면 다시 찾을 수 없던 결정과 이유" },
     metric: "상위 10건 안 정답 25 → 29개 (질문 35개)",
     title: "History 개인 작업 기록 파이프라인",
     org: "개인", period: "2026.10 ~ 현재",
@@ -688,6 +682,7 @@ export const projects: Project[] = [
   },
   {
     id: "bridge",
+    lead: { service: "Bridge, 직접 만들어 공개한 맥 앱", title: "에이전트가 자기 승인을 스스로 허용할 수 있던 구조" },
     images: [
       { src: "/bridge-desktop.webp", width: 1440, height: 900, frame: "Bridge", alt: "Bridge 맥 앱의 대화 화면", caption: "한 세션이 다른 두 세션에 일을 나눠 주고 보고를 받는 화면. 예시 데이터로 찍었습니다." },
     ],
@@ -839,7 +834,7 @@ export const highlights: Highlight[] = [
 ];
 
 export const projectGroups: ProjectGroup[] = [
-  { id: "hufscheer", name: "훕치치 (Hufscheer)", note: "대학 스포츠 응원 서비스, 백엔드와 매니저 웹", about: hufscheerOverview, links: [{ label: "서버 GitHub", href: "https://github.com/hufscheer/spectator-server" }, { label: "웹 GitHub", href: "https://github.com/hufscheer/web" }], ids: ["cheer-spam", "llm-masking", "ci-deploy", "manager-desktop"] },
+  { id: "hufscheer", name: "훕치치 (Hufscheer)", note: "대학 스포츠 응원 서비스, 백엔드와 매니저 웹", about: hufscheerOverview, links: [{ label: "서버 GitHub", href: "https://github.com/hufscheer/spectator-server" }, { label: "웹 GitHub", href: "https://github.com/hufscheer/web" }], ids: ["ws-heartbeat", "cheer-spam", "ci-deploy", "manager-desktop", "llm-masking", "school-auth"] },
   { name: "Vling", note: "버즈앤비 현장실습, 프론트엔드", ids: ["vling-search", "vling-perf"] },
   { id: "ai-personal", name: "AI 시스템과 개인 프로젝트", note: "작업 기록 검색 서버와 코딩 에이전트 맥 앱", about: aiOverview, ids: ["history-mcp", "bridge"] },
   { name: "백엔드 사이드 프로젝트", ids: ["loci", "pinta"], showOrg: true },

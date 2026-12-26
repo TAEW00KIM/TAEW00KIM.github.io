@@ -2,7 +2,7 @@ import { useState } from "react";
 import TopBar from "./components/TopBar";
 import Hero from "./components/Hero";
 import Entries from "./components/Entries";
-import Projects, { DashList, emph } from "./components/Projects";
+import Projects, { DashList, MoreProjects, emph } from "./components/Projects";
 import Skills from "./components/Skills";
 import { Magnetic } from "./en/Magnetic";
 import { useData } from "./i18n";
@@ -59,8 +59,9 @@ export default function App() {
       <div className="wrap page">
         <Hero />
         <main>
-          {work && <Entries id="work" title={work.label} items={work.items} compactRelated />}
           <Projects />
+          {work && <Entries id="work" title={work.label} items={work.items} compactRelated />}
+          <MoreProjects />
 
           <section className="section" id="background" aria-labelledby="bg-h">
             <div className="section-head">

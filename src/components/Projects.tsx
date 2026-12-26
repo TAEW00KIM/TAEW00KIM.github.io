@@ -3,7 +3,8 @@ import type { Bullet, Project } from "../data";
 import { BrowserFrame, PhoneFrame } from "../en/DeviceFrame";
 import { useData } from "../i18n";
 
-export const FEATURED_IDS = ["vling-search", "vling-perf", "cheer-spam", "history-mcp", "bridge"] as const;
+// 문제 해결 사례로 크게 보여 줄 프로젝트, 보이는 순서
+export const FEATURED_IDS = ["ws-heartbeat", "cheer-spam", "vling-perf", "bridge", "history-mcp"] as const;
 
 // [글](주소)는 새 창 링크로 바꾼다(PR 번호 등).
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
@@ -238,10 +239,16 @@ function MetricShowcase({ p }: { p: Project }) {
   );
 }
 
-function FactsShowcase({ facts }: { facts: NonNullable<Project["facts"]> }) {
+function FactsShowcase({ facts, stat }: { facts: NonNullable<Project["facts"]>; stat?: Project["stat"] }) {
   return (
     <div className="stage-panel stage-metric">
       <p className="stage-kicker">{facts.kicker}</p>
+      {stat && (
+        <div className="stage-big-stat">
+          <span className="stage-big-val tnum">{stat.value}</span>
+          <span className="stage-big-label">{stat.label}</span>
+        </div>
+      )}
       <dl className="stage-metric-rows">
         {facts.rows.map(([label, value]) => (
           <div key={label}>
@@ -255,14 +262,14 @@ function FactsShowcase({ facts }: { facts: NonNullable<Project["facts"]> }) {
 }
 
 function FeaturedVisual({ p }: { p: Project }) {
-  if (p.facts) return <FactsShowcase facts={p.facts} />;
+  if (p.facts) return <FactsShowcase facts={p.facts} stat={p.stat} />;
   if (p.visual) return <BrowserShowcase p={p} />;
   if (p.bars && p.bars.length > 0) return <Bars bars={p.bars} />;
   if (p.id === "cheer-spam") return <PhonesShowcase p={p} />;
   return <MetricShowcase p={p} />;
 }
 
-function DetailBody({ p, includeSolution, includeAllLines }: { p: Project; includeSolution: boolean; includeAllLines?: boolean }) {
+function DetailBody({ p, includeAllLines }: { p: Project; includeAllLines?: boolean }) {
   const { ui } = useData();
   const fullLines = includeAllLines
     ? [
@@ -283,12 +290,6 @@ function DetailBody({ p, includeSolution, includeAllLines }: { p: Project; inclu
             </div>
           ))}
         </dl>
-      )}
-      {!includeAllLines && includeSolution && p.solution && (
-        <div className="detail-solution">
-          <h4>{ui.labelSolution}</h4>
-          <p>{emph(p.solution)}</p>
-        </div>
       )}
       <div className="detail-text">
         {p.sections.map((s) => (
@@ -347,6 +348,7 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
 
   const frontLines = [
     [ui.labelProblem, p.problem],
+    [ui.labelSolution, p.solution],
     [ui.labelResult, p.result],
   ].filter((l): l is [string, string] => !!l[1]);
 
@@ -356,16 +358,10 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
         <div className="feat-copy">
           <div className="pmeta mono">
             <span className="pnum">{num(n)}</span>
-            <span>{p.org}</span>
+            <span>{p.lead?.service ?? p.org}</span>
             <span className="pperiod">{p.period}</span>
           </div>
-          <h3 className="ptitle">{p.title}</h3>
-          {p.stat && p.id !== "history-mcp" && (
-            <p className="pstat-inline">
-              <span className="pstat-val tnum">{p.stat.value}</span>
-              <span className="pstat-desc">{p.stat.label}</span>
-            </p>
-          )}
+          <h3 className="ptitle">{p.lead?.title ?? p.title}</h3>
           <dl className="psr">
             {frontLines.map(([label, text]) => (
               <div key={label} className={label === ui.labelResult ? "is-result" : undefined}>
@@ -375,10 +371,12 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
             ))}
           </dl>
           <div className="feat-actions">
-            <button type="button" className="more" aria-expanded={open} aria-controls={panel} onClick={toggle}>
-              <span>{open ? ui.less : ui.more}</span>
-              <span className="plus-icon" aria-hidden="true" />
-            </button>
+            {p.sections.length > 0 && (
+              <button type="button" className="more" aria-expanded={open} aria-controls={panel} onClick={toggle}>
+                <span>{open ? ui.less : ui.more}</span>
+                <span className="plus-icon" aria-hidden="true" />
+              </button>
+            )}
             {p.links && p.links.length > 0 && (
               <span className="feat-ext-links">
                 {p.links.map((l, i) => (
@@ -399,97 +397,22 @@ function FeaturedCard({ p, n, open, onToggle }: { p: Project; n: number; open: b
         </div>
       </div>
 
-      <div id={panel} className={`collapse${open ? " is-open" : ""}`} aria-hidden={!open}>
-        <div className="collapse-inner">
-          <div className="detail">
-            <DetailBody p={p} includeSolution />
-          </div>
-        </div>
-      </div>
-    </li>
-  );
-}
-
-function HufscheerContext() {
-  const { projectGroups } = useData();
-  const [open, setOpen] = useState(false);
-  const group = projectGroups.find((g) => g.id === "hufscheer");
-  if (!group || !group.about) return null;
-
-  // 앞 3줄(서비스 소개, 합류 시점, GA 조회와 사용자 수)만 기본 노출하고, WebSocket과 권한 사례는 펼침에 둔다.
-  const lead = group.about.slice(0, 3);
-  const extra = group.about.slice(3);
-
-  return (
-    <div className="service-context" id="g-hufscheer">
-      <div className="service-context-head">
-        <div>
-          <span className="service-kicker">운영 서비스 배경</span>
-          <h3 className="service-title">{group.name}</h3>
-          {group.note && <p className="service-note">{group.note}</p>}
-        </div>
-        {group.links && (
-          <p className="glinks">
-            {group.links.map((l, i) => (
-              <span key={l.href}>
-                {i > 0 && " / "}
-                <a href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label}
-                  <span className="ext-arrow" aria-hidden="true"> ↗</span>
-                </a>
-              </span>
-            ))}
-          </p>
-        )}
-      </div>
-      <DashList items={lead} className="dash service-lead" />
-      {extra.length > 0 && (
-        <>
-          <button
-            type="button"
-            className={`inline-toggle${open ? " is-open" : ""}`}
-            aria-expanded={open}
-            aria-controls="hufscheer-extra"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span>{open ? "WebSocket과 권한 사례 접기" : "WebSocket 126초 끊김과 권한 분리 사례 보기"}</span>
-            <span className="plus-icon" aria-hidden="true" />
-          </button>
-          <div id="hufscheer-extra" className={`collapse${open ? " is-open" : ""}`} aria-hidden={!open}>
-            <div className="collapse-inner">
-              <div className="service-extra">
-                <DashList items={extra} />
-              </div>
+      {p.sections.length > 0 && (
+        <div id={panel} className={`collapse${open ? " is-open" : ""}`} aria-hidden={!open}>
+          <div className="collapse-inner">
+            <div className="detail">
+              <DetailBody p={p} />
             </div>
           </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-function AiContext() {
-  const { projectGroups } = useData();
-  const group = projectGroups.find((g) => g.id === "ai-personal");
-  if (!group || !group.about) return null;
-
-  return (
-    <div className="service-context" id="g-ai-personal">
-      <div className="service-context-head">
-        <div>
-          <span className="service-kicker">AI 워크플로우와 개인 시스템</span>
-          <h3 className="service-title">{group.name}</h3>
-          {group.note && <p className="service-note">{group.note}</p>}
         </div>
-      </div>
-      <DashList items={group.about} className="dash service-lead" />
-    </div>
+      )}
+    </li>
   );
 }
 
 function ArchiveRow({ p, n, open, onToggle }: { p: Project; n: number; open: boolean; onToggle: () => void }) {
   const panel = `proj-${p.id}`;
-  const statText = p.stat?.value ?? p.key ?? p.metric ?? "";
+  const statText = p.metric ?? p.key ?? p.stat?.value ?? "";
   return (
     <li className={`arch-item${open ? " is-open" : ""}`} id={`p-${p.id}`}>
       <h4 className="arch-heading">
@@ -514,7 +437,7 @@ function ArchiveRow({ p, n, open, onToggle }: { p: Project; n: number; open: boo
                 <span className="pstat-desc">{p.stat.label}</span>
               </p>
             )}
-            <DetailBody p={p} includeSolution={false} includeAllLines />
+            <DetailBody p={p} includeAllLines />
           </div>
         </div>
       </div>
@@ -522,26 +445,44 @@ function ArchiveRow({ p, n, open, onToggle }: { p: Project; n: number; open: boo
   );
 }
 
+// 문제 해결 사례. 크게 보여 줄 것만 문제, 해결, 결과를 펼쳐 둔다.
 export default function Projects() {
-  const { ui } = useData();
-  const { byId, featured, rest, numOf } = useOrder();
+  const { byId, featured, numOf } = useOrder();
   const [openIds, setOpenIds] = useState<string[]>([]);
+  const toggle = (id: string) =>
+    setOpenIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
+  return (
+    <section className="section" id="projects" aria-labelledby="proj-h">
+      <div className="section-head">
+        <h2 id="proj-h">문제 해결 사례</h2>
+      </div>
+      <ol className="featured-list" id="g-hufscheer">
+        {featured.map((id) => (
+          <FeaturedCard key={id} p={byId.get(id)!} n={numOf(id)} open={openIds.includes(id)} onToggle={() => toggle(id)} />
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+// 사례로 크게 보이지 않은 나머지 작업의 한 줄 목록
+export function MoreProjects() {
+  const { byId, rest, numOf } = useOrder();
+  const [openIds, setOpenIds] = useState<string[]>([]);
   const toggle = (id: string) =>
     setOpenIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
   const restRef = useRef(rest);
   restRef.current = rest;
 
-  // 처음 진입 시와 해시 변경(#p-xxx) 시에만 접힌 색인 항목을 자동으로 펼친다(닫은 항목이 다시 열리지 않게).
+  // 처음 진입 시와 해시 변경(#p-xxx) 시에만 접힌 항목을 자동으로 펼친다(닫은 항목이 다시 열리지 않게).
   useEffect(() => {
     const syncHash = () => {
       const h = location.hash;
       if (!h.startsWith("#p-")) return;
       const id = h.slice(3);
-      if (restRef.current.includes(id)) {
-        setOpenIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
-      }
+      if (restRef.current.includes(id)) setOpenIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
     };
     syncHash();
     window.addEventListener("hashchange", syncHash);
@@ -549,64 +490,15 @@ export default function Projects() {
   }, []);
 
   return (
-    <section className="section" id="projects" aria-labelledby="proj-h">
+    <section className="section" id="more" aria-labelledby="more-h">
       <div className="section-head">
-        <h2 id="proj-h">{ui.projectsTitle}</h2>
-        <span className="section-meta tnum">대표작 {featured.length}건 / 전체 {featured.length + rest.length}건</span>
+        <h2 id="more-h">그 밖의 작업</h2>
       </div>
-
-      <ol className="featured-list">
-        {featured.map((id) => {
-          const p = byId.get(id)!;
-          return (
-            <Fragment key={id}>
-              {id === "cheer-spam" && (
-                <li className="service-context-slot">
-                  <HufscheerContext />
-                </li>
-              )}
-              {id === "history-mcp" && (
-                <li className="service-context-slot">
-                  <AiContext />
-                </li>
-              )}
-              <FeaturedCard p={p} n={numOf(id)} open={openIds.includes(id)} onToggle={() => toggle(id)} />
-            </Fragment>
-          );
-        })}
+      <ol className="archive-list">
+        {rest.map((id) => (
+          <ArchiveRow key={id} p={byId.get(id)!} n={numOf(id)} open={openIds.includes(id)} onToggle={() => toggle(id)} />
+        ))}
       </ol>
-
-      <div className="lab-strip">
-        <div className="lab-strip-copy">
-          <span className="lab-strip-title">프론트엔드 실험실 (영문)</span>
-          <span className="lab-strip-desc">CLS 재현, GraphQL alias 배치, 1,500행 가상화 테이블을 브라우저에서 직접 확인할 수 있습니다.</span>
-        </div>
-        <a className="lab-strip-link" href="/lab/" hrefLang="en">
-          <span>열어 보기</span>
-          <span className="ext-arrow" aria-hidden="true"> ↗</span>
-        </a>
-      </div>
-
-      <div className="archive-wrap">
-        <div className="archive-head">
-          <h3>나머지 프로젝트 색인</h3>
-          <span className="archive-count tnum">{rest.length}건, 누르면 그 자리에서 펼쳐집니다</span>
-        </div>
-        <ol className="archive-list">
-          {rest.map((id) => {
-            const p = byId.get(id)!;
-            return (
-              <ArchiveRow
-                key={id}
-                p={p}
-                n={numOf(id)}
-                open={openIds.includes(id)}
-                onToggle={() => toggle(id)}
-              />
-            );
-          })}
-        </ol>
-      </div>
     </section>
   );
 }
