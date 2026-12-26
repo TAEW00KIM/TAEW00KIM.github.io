@@ -24,12 +24,12 @@ const HERO_METRICS = [
   {
     value: "~210K",
     delta: "~7.6K active users",
-    label: "Hufscheer live GA views (Jan - Nov 2026)",
+    label: "Hufscheer GA views (Jan - Nov 9, 2026)",
   },
   {
     value: "0.003",
     delta: "from 0.246 CLS",
-    label: "Vling staging search layout stability",
+    label: "Vling search layout stability (sandbox)",
   },
   {
     value: "~540K",
@@ -110,7 +110,7 @@ function CaseVisual({ p }: { p: Project }) {
             </div>
           )}
         </div>
-        <figcaption>Cheering and timeline screens, taken in a local environment with made-up data. Not the live service screens.</figcaption>
+        <figcaption>Cheering and timeline screens, captured locally with mock data. Not the live service screens.</figcaption>
       </figure>
     );
   }
@@ -314,7 +314,7 @@ export default function EnPortfolio() {
               </div>
             </div>
 
-            <dl className="ktw-hero-metrics" aria-label="Selected production metrics">
+            <dl className="ktw-hero-metrics" aria-label="Key metrics">
               {HERO_METRICS.map((m) => (
                 <div key={m.label} className="ktw-metric-item">
                   <dt>{m.label}</dt>
@@ -497,6 +497,7 @@ export default function EnPortfolio() {
                     <li key={`${item.org}-${item.title}`}>
                       <strong>{item.title}</strong>
                       <span>{item.org} ({item.period})</span>
+                      {item.bullets.map((b) => typeof b === "string" && <p key={b}><RichText text={b} /></p>)}
                     </li>
                   ))}
                 </ul>

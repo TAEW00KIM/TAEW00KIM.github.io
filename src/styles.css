@@ -881,6 +881,7 @@ ul, ol { list-style: none; }
 .arch-meta { font-size: 13.5px; color: var(--sub); }
 .arch-stat { font-size: 13.5px; font-weight: 600; color: var(--accent); text-align: right; }
 .arch-sign { display: inline-flex; align-items: center; justify-content: flex-end; color: var(--sub); }
+.arch-detail > .stage-panel { margin-top: 24px; }
 .arch-detail { margin-top: 0; padding: 18px 0 26px 56px; border-top: 1px solid var(--rule); }
 
 /* ==================== BACKGROUND (EDU, CERT, AWARD, ACTIVITY) ==================== */

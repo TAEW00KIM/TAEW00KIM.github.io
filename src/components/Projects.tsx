@@ -166,7 +166,6 @@ function BrowserShowcase({ p }: { p: Project }) {
                 alt={im.alt}
                 width={im.width}
                 height={im.height}
-                eager={i === 0}
               />
             </a>
             <p className="stage-caption">
@@ -440,6 +439,7 @@ function ArchiveRow({ p, n, open, onToggle }: { p: Project; n: number; open: boo
               </p>
             )}
             <DetailBody p={p} includeAllLines />
+            {p.visual && <BrowserShowcase p={p} />}
           </div>
         </div>
       </div>
