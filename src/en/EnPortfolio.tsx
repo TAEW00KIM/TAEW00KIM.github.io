@@ -286,9 +286,9 @@ export default function EnPortfolio() {
           </div>
 
           <h1 className="ktw-headline">
-            <span className="ktw-line"><span style={{ animationDelay: "0ms" }}>I engineer fast,</span></span>
-            <span className="ktw-line"><span style={{ animationDelay: "80ms" }}>resilient web products</span></span>
-            <span className="ktw-line"><span style={{ animationDelay: "160ms" }}>backed by <em>measurements</em>.</span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "0ms" }}>I build and run</span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "80ms" }}>services that <em>real users</em></span></span>
+            <span className="ktw-line"><span style={{ animationDelay: "160ms" }}>rely on.</span></span>
           </h1>
 
           <div className="ktw-hero-grid">
@@ -536,7 +536,7 @@ export default function EnPortfolio() {
             <div>
               <p className="ktw-footer-kicker mono">05 / CONTACT</p>
               <h2 className="ktw-footer-title">
-                Have a product to ship,<br />speed up, or rescue?
+                Questions about a role<br />or my work? Get in touch.
               </h2>
             </div>
 

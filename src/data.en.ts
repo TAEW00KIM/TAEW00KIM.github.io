@@ -152,7 +152,7 @@ const hufscheerRepo = { label: "GitHub", href: "https://github.com/hufscheer/spe
 const hufscheerWebRepo = { label: "GitHub (web)", href: "https://github.com/hufscheer/web" };
 
 const hufscheerOverview = [
-  "Hufscheer is a university sports service that shows scores, timelines and lineups for on-campus soccer and basketball tournaments in real time and lets spectators cheer together in a cheer chat. It had been running since 2023 when I joined as a backend developer in February 2026. I work on the live cheering server, deployments, and the desktop manager web for tournament organizers.",
+  "Hufscheer is a university sports service that shows scores, timelines and lineups for on-campus soccer and basketball tournaments in real time and lets spectators cheer together in a cheer chat. The team is one PM, one designer, two frontend developers and two backend developers. It had been running since 2023 when I joined as a backend developer in February 2026. I work on the live cheering server, deployments, and the desktop manager web for tournament organizers.",
   "From January to November 9, 2026 (GA), it had **about 7,600 active users** and **about 210,000 views**, with up to **672 active users a day** during tournaments.",
 ];
 

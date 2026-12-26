@@ -100,3 +100,4 @@
 45. 12/25 한글 페이지 절제된 인터랙션 A안 추가(태우님 "Aㄱㄱ" 승인).
     - 상단 바 `1.5px` 스크롤 진행선(`TopBar.tsx`, `scaleX` ref 직접 갱신), 인라인 펼침 4곳(대표작, 색인, 경력 상세, 훕치치 배경) `grid-template-rows` 부드러운 전환 + `visibility: hidden` 포커스 차단(DOM과 인쇄 유지) + 기하학적 `+`/`−` 아이콘, Vling 성능 막대 `IntersectionObserver` 진입 시 순차 채움(SSR 기본 표시), 브라우저 목업 호버 리프트와 탭 전환 페이드, 훕치치 폰 목업 호버 시 뒤 폰 미세 전개, 색인 행 호버 4px 이동과 외부 화살표(`↗`) 반응, `이력서 PDF`와 푸터 이메일 복사 버튼에 약한 `Magnetic`(0.12) 적용. `prefers-reduced-motion: reduce` 전체 비활성화.
     - 백업 태그: `backup/pre-ko-motion-20261225`. 되돌리기: 이번 커밋 `git revert` 후 push.
+47. 12/26 태우님 확인("1. 맞음 2. 바꿔"): 훕치치 소개에 팀 구성(PM 1, 디자이너 1, 프론트엔드 2, 백엔드 2)을 넣고, 외주를 받는 말투로 읽히던 영문 첫 문장과 끝 문장을 바꿨다. 첫 문장은 국문과 같은 뜻인 "I build and run services that real users rely on."(hero.tagline[0]과 같음), 끝 문장은 "Questions about a role or my work? Get in touch."다. og-en.png도 같은 문장으로 다시 그렸다. 되돌리기: 이번 커밋 `git revert` 후 push.
