@@ -473,7 +473,7 @@ ul, ol { list-style: none; }
 .dash strong, .summary strong, .psr dd strong, .detail-solution strong, .bg-summary strong { color: var(--ink); font-weight: 700; }
 
 /* ==================== FEATURED PROJECTS ==================== */
-.featured-list { display: flex; flex-direction: column; }
+.featured-list { display: flex; flex-direction: column; scroll-margin-top: 60px; }
 
 .service-context-slot {
   padding: 28px 0 0;
@@ -1040,6 +1040,7 @@ ul, ol { list-style: none; }
   .hero { scroll-margin-top: 110px; }
   .section { scroll-margin-top: 132px; }
   .feat-card, .arch-item, .service-context { scroll-margin-top: 136px; }
+  .featured-list { scroll-margin-top: 104px; }
   .topnav { gap: 0 8px; }
   .topnav a:not(.navlink), .theme-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
   .hero-cta, .hero-link, .num-title, .related a, .glinks a, .plinks a, .figlive, .more, .inline-toggle, .lab-strip-link, .ko-footer-links a, .ko-footer-nav a, .stage-tab {
