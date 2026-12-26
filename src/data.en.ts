@@ -507,7 +507,7 @@ export const projects: Project[] = [
     key: "CLS 0.246 → 0.003, 2 requests per 10 cards via GraphQL aliases (sandbox)",
     problem: "Vling is a search service for YouTube channel and video data. Measuring page by page, I found that only the search page shifted heavily while loading (CLS 0.246, against 0.002 on the home page), and changing the sort left old results on screen for over 2 seconds. Channel search also sent 10 to 20 requests per scroll, which looked automated and triggered captchas.",
     solution: "I keyed the loading slots to their grid position so they are not displaced as cards load, and removed an unnecessary server round trip on every sort change. Video lookups that went out once per card are now grouped into one request with GraphQL aliases, and searches default to the last 6 months.",
-    reason: "I built a dedicated batch API first, but it relied on fields that exist only in the proxy in front of the server, so I reverted it and chose a standard GraphQL feature.",
+    reason: "I built a dedicated batch API first, but it relied on fields that exist only in the proxy, so I reverted it and chose a standard GraphQL feature.",
     result: "CLS **0.246 → 0.003**, skeleton after sort **2,194ms → 40ms**, channel search requests **2 per 10 cards**, and 'vlog' search **8.6s → 2.4s**, all measured in a sandbox.",
     bullets: [
       "Search page CLS **0.246 → 0.003** (changed the skeleton key to the grid slot number)",
@@ -567,7 +567,7 @@ export const projects: Project[] = [
     featured: true,
     key: "Answer in top 10: 25 → 29 of 35",
     problem: "By default, Claude Code deletes conversations after 30 days, so past decisions and their reasons could not be found again.",
-    solution: "Conversations, commits and documents are collected automatically and indexed for both keyword and semantic (embedding) search, and each day's decisions and reasons are extracted with their source records and served through a search server (MCP). On reworded questions, documents were buried under tens of thousands of conversation messages, so I added a step that searches documents separately and merges them in.",
+    solution: "Conversations, commits and documents are collected automatically and indexed for full-text search, with embeddings for part of them so they can also be found by meaning. Each day's decisions and reasons are extracted with their source records and served through a search server (MCP). On reworded questions, documents were buried under tens of thousands of conversation messages, so I added a step that searches documents separately and merges them in.",
     reason: "I also tried a larger embedding model. It answered more document questions correctly, but queries were about 4 times slower and the model was much larger, so I left it out.",
     result: "Questions with the answer in the top 10 went **from 25 to 29 of 35**, and from 6 to 9 of 20 new questions written after this step was designed. An agent wrote the questions, so this is not a fully independent evaluation.",
     bullets: [
