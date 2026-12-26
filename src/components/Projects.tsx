@@ -4,7 +4,7 @@ import { BrowserFrame, PhoneFrame } from "../en/DeviceFrame";
 import { useData } from "../i18n";
 
 // 문제 해결 사례로 크게 보여 줄 프로젝트, 보이는 순서
-export const FEATURED_IDS = ["ws-heartbeat", "cheer-spam", "vling-perf", "bridge", "history-mcp"] as const;
+export const FEATURED_IDS = ["cheer-spam", "ws-heartbeat", "vling-perf", "bridge", "history-mcp"] as const;
 
 // [글](주소)는 새 창 링크로 바꾼다(PR 번호 등).
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;

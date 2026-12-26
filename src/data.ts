@@ -682,7 +682,7 @@ export const projects: Project[] = [
   },
   {
     id: "bridge",
-    lead: { service: "Bridge, 직접 만들어 공개한 맥 앱", title: "에이전트가 자기 승인을 스스로 허용할 수 있던 구조" },
+    lead: { service: "Bridge, 직접 만들어 공개한 맥 앱", title: "에이전트가 사용자 대신 '허용'을 누를 수 있던 문제" },
     images: [
       { src: "/bridge-desktop.webp", width: 1440, height: 900, frame: "Bridge", alt: "Bridge 맥 앱의 대화 화면", caption: "한 세션이 다른 두 세션에 일을 나눠 주고 보고를 받는 화면. 예시 데이터로 찍었습니다." },
     ],
@@ -829,8 +829,8 @@ export type Highlight = { value: string; label: string; href: string; linkText: 
 
 export const highlights: Highlight[] = [
   { value: "조회 약 21만", label: "2026.01 ~ 11.09 훕치치(Hufscheer) 조회수, 활성 사용자 약 7,600명(GA)", href: "#g-hufscheer", linkText: "훕치치 대학 스포츠 응원 서비스" },
-  { value: "CLS 0.246 → 0.003", label: "Vling 검색 화면 레이아웃 흔들림 해결, 정렬 스켈레톤 2,194ms → 40ms(샌드박스 측정)", href: "#p-vling-perf", linkText: "Vling 검색 화면 성능 측정과 개선" },
-  { value: "약 54만 건", label: "개인 작업 기록 MCP 하이브리드 검색 색인, 상위 10건 안 정답 35개 중 25개 → 29개", href: "#p-history-mcp", linkText: "History 개인 작업 기록 파이프라인" },
+  { value: "CLS 0.246 → 0.003", label: "Vling 검색 화면 레이아웃 흔들림 해결, 정렬 스켈레톤 2,194ms → 40ms(샌드박스 측정)", href: "#p-vling-perf", linkText: "로딩할 때마다 흔들리던 검색 화면" },
+  { value: "약 54만 건", label: "개인 작업 기록 MCP 하이브리드 검색 색인, 상위 10건 안 정답 35개 중 25개 → 29개", href: "#p-history-mcp", linkText: "다시 찾을 수 없던 결정과 이유" },
 ];
 
 export const projectGroups: ProjectGroup[] = [
